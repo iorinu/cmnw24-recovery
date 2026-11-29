@@ -1,0 +1,11 @@
+[project]
+name = "cmnw24-recovery"
+version = "0.1.0"
+description = "CMNW24 §5.1 (Fig. 6) 基本対話型評価証明の反復観測による witness 復元実験"
+requires-python = ">=3.11"
+# 標準ライブラリのみで動かす（外部依存なし）
+dependencies = []
+
+[tool.uv]
+# パッケージとしてビルドせず、`uv run python -m ...` で直接実行する
+package = false

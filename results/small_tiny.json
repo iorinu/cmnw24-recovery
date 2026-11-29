@@ -1,0 +1,14274 @@
+{
+ "params": {
+  "q_bits": 9,
+  "n": 1,
+  "r": 2,
+  "kappa": 1,
+  "tau": 1,
+  "ell": 2,
+  "delta": 2,
+  "alpha": 9,
+  "L": 8,
+  "log2_L": 3.0
+ },
+ "rows": [
+  {
+   "seed": 0,
+   "m": 1,
+   "full": {
+    "system_rank": 52,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     19,
+     36
+    ],
+    "s2": [
+     5,
+     72
+    ],
+    "f": [
+     3,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 44,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     18,
+     36
+    ],
+    "s2": [
+     0,
+     72
+    ],
+    "f": [
+     0,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    1,
+    0
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 0,
+   "m": 2,
+   "full": {
+    "system_rank": 86,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     24,
+     72
+    ],
+    "f": [
+     5,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 80,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     18,
+     72
+    ],
+    "f": [
+     2,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    1
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 0,
+   "m": 3,
+   "full": {
+    "system_rank": 102,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     40,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 98,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     36,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    2
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 0,
+   "m": 4,
+   "full": {
+    "system_rank": 102,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     40,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 98,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     36,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    2
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 0,
+   "m": 5,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 0,
+   "m": 6,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 0,
+   "m": 8,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 0,
+   "m": 10,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 0,
+   "m": 12,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 0,
+   "m": 16,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 0,
+   "m": 24,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 0,
+   "m": 32,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 0,
+   "first_full_at_structured": 14
+  },
+  {
+   "seed": 1,
+   "m": 1,
+   "full": {
+    "system_rank": 34,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     2,
+     36
+    ],
+    "s2": [
+     2,
+     72
+    ],
+    "f": [
+     2,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 26,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     0,
+     36
+    ],
+    "s2": [
+     0,
+     72
+    ],
+    "f": [
+     0,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    0,
+    0
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 1,
+   "m": 2,
+   "full": {
+    "system_rank": 52,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     19,
+     36
+    ],
+    "s2": [
+     5,
+     72
+    ],
+    "f": [
+     3,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 44,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     18,
+     36
+    ],
+    "s2": [
+     0,
+     72
+    ],
+    "f": [
+     0,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    1,
+    0
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 1,
+   "m": 3,
+   "full": {
+    "system_rank": 86,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     24,
+     72
+    ],
+    "f": [
+     5,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 80,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     18,
+     72
+    ],
+    "f": [
+     2,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    1
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 1,
+   "m": 4,
+   "full": {
+    "system_rank": 86,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     24,
+     72
+    ],
+    "f": [
+     5,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 80,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     18,
+     72
+    ],
+    "f": [
+     2,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    1
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 1,
+   "m": 5,
+   "full": {
+    "system_rank": 86,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     24,
+     72
+    ],
+    "f": [
+     5,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 80,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     18,
+     72
+    ],
+    "f": [
+     2,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    1
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 1,
+   "m": 6,
+   "full": {
+    "system_rank": 102,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     40,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 98,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     36,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    2
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 1,
+   "m": 8,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 1,
+   "m": 10,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 1,
+   "m": 12,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 1,
+   "m": 16,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 1,
+   "m": 24,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 1,
+   "m": 32,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 1,
+   "first_full_at_structured": 8
+  },
+  {
+   "seed": 2,
+   "m": 1,
+   "full": {
+    "system_rank": 52,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     19,
+     36
+    ],
+    "s2": [
+     5,
+     72
+    ],
+    "f": [
+     3,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 44,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     18,
+     36
+    ],
+    "s2": [
+     0,
+     72
+    ],
+    "f": [
+     0,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    1,
+    0
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 2,
+   "m": 2,
+   "full": {
+    "system_rank": 86,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     24,
+     72
+    ],
+    "f": [
+     5,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 80,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     18,
+     72
+    ],
+    "f": [
+     2,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    1
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 2,
+   "m": 3,
+   "full": {
+    "system_rank": 102,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     40,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 98,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     36,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    2
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 2,
+   "m": 4,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 2,
+   "m": 5,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 2,
+   "m": 6,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 2,
+   "m": 8,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 2,
+   "m": 10,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 2,
+   "m": 12,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 2,
+   "m": 16,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 2,
+   "m": 24,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 2,
+   "m": 32,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 2,
+   "first_full_at_structured": 7
+  },
+  {
+   "seed": 3,
+   "m": 1,
+   "full": {
+    "system_rank": 68,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     19,
+     36
+    ],
+    "s2": [
+     21,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 62,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     18,
+     36
+    ],
+    "s2": [
+     18,
+     72
+    ],
+    "f": [
+     2,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    1,
+    1
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 3,
+   "m": 2,
+   "full": {
+    "system_rank": 68,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     19,
+     36
+    ],
+    "s2": [
+     21,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 62,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     18,
+     36
+    ],
+    "s2": [
+     18,
+     72
+    ],
+    "f": [
+     2,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    1,
+    1
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 3,
+   "m": 3,
+   "full": {
+    "system_rank": 102,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     40,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 98,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     36,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    2
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 3,
+   "m": 4,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 3,
+   "m": 5,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 3,
+   "m": 6,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 3,
+   "m": 8,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 3,
+   "m": 10,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 3,
+   "m": 12,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 3,
+   "m": 16,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 3,
+   "m": 24,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 3,
+   "m": 32,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 3,
+   "first_full_at_structured": 5
+  },
+  {
+   "seed": 4,
+   "m": 1,
+   "full": {
+    "system_rank": 68,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     19,
+     36
+    ],
+    "s2": [
+     21,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 62,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     18,
+     36
+    ],
+    "s2": [
+     18,
+     72
+    ],
+    "f": [
+     2,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    1,
+    1
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 4,
+   "m": 2,
+   "full": {
+    "system_rank": 68,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     19,
+     36
+    ],
+    "s2": [
+     21,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 62,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     18,
+     36
+    ],
+    "s2": [
+     18,
+     72
+    ],
+    "f": [
+     2,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    1,
+    1
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 4,
+   "m": 3,
+   "full": {
+    "system_rank": 84,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     19,
+     36
+    ],
+    "s2": [
+     37,
+     72
+    ],
+    "f": [
+     5,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 80,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     18,
+     36
+    ],
+    "s2": [
+     36,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    1,
+    2
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 4,
+   "m": 4,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 4,
+   "m": 5,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 4,
+   "m": 6,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 4,
+   "m": 8,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 4,
+   "m": 10,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 4,
+   "m": 12,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 4,
+   "m": 16,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 4,
+   "m": 24,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 4,
+   "m": 32,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 4,
+   "first_full_at_structured": 5
+  },
+  {
+   "seed": 5,
+   "m": 1,
+   "full": {
+    "system_rank": 34,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     2,
+     36
+    ],
+    "s2": [
+     2,
+     72
+    ],
+    "f": [
+     2,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 26,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     0,
+     36
+    ],
+    "s2": [
+     0,
+     72
+    ],
+    "f": [
+     0,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    0,
+    0
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 5,
+   "m": 2,
+   "full": {
+    "system_rank": 68,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     19,
+     36
+    ],
+    "s2": [
+     21,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 62,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     18,
+     36
+    ],
+    "s2": [
+     18,
+     72
+    ],
+    "f": [
+     2,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    1,
+    1
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 5,
+   "m": 3,
+   "full": {
+    "system_rank": 68,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     19,
+     36
+    ],
+    "s2": [
+     21,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 62,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     18,
+     36
+    ],
+    "s2": [
+     18,
+     72
+    ],
+    "f": [
+     2,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    1,
+    1
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 5,
+   "m": 4,
+   "full": {
+    "system_rank": 102,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     40,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 98,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     36,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    2
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 5,
+   "m": 5,
+   "full": {
+    "system_rank": 102,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     40,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 98,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     36,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    2
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 5,
+   "m": 6,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 5,
+   "m": 8,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 5,
+   "m": 10,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 5,
+   "m": 12,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 5,
+   "m": 16,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 5,
+   "m": 24,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 5,
+   "m": 32,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 5,
+   "first_full_at_structured": 7
+  },
+  {
+   "seed": 6,
+   "m": 1,
+   "full": {
+    "system_rank": 52,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     19,
+     36
+    ],
+    "s2": [
+     5,
+     72
+    ],
+    "f": [
+     3,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 44,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     18,
+     36
+    ],
+    "s2": [
+     0,
+     72
+    ],
+    "f": [
+     0,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    1,
+    0
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 6,
+   "m": 2,
+   "full": {
+    "system_rank": 70,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     8,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 62,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     0,
+     72
+    ],
+    "f": [
+     0,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    0
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 6,
+   "m": 3,
+   "full": {
+    "system_rank": 86,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     24,
+     72
+    ],
+    "f": [
+     5,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 80,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     18,
+     72
+    ],
+    "f": [
+     2,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    1
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 6,
+   "m": 4,
+   "full": {
+    "system_rank": 86,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     24,
+     72
+    ],
+    "f": [
+     5,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 80,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     18,
+     72
+    ],
+    "f": [
+     2,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    1
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 6,
+   "m": 5,
+   "full": {
+    "system_rank": 102,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     40,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 98,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     36,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    2
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 6,
+   "m": 6,
+   "full": {
+    "system_rank": 102,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     40,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 98,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     36,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    2
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 6,
+   "m": 8,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 6,
+   "m": 10,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 6,
+   "m": 12,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 6,
+   "m": 16,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 6,
+   "m": 24,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 6,
+   "m": 32,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 6,
+   "first_full_at_structured": 9
+  },
+  {
+   "seed": 7,
+   "m": 1,
+   "full": {
+    "system_rank": 68,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     19,
+     36
+    ],
+    "s2": [
+     21,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 62,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     18,
+     36
+    ],
+    "s2": [
+     18,
+     72
+    ],
+    "f": [
+     2,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    1,
+    1
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 7,
+   "m": 2,
+   "full": {
+    "system_rank": 68,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     19,
+     36
+    ],
+    "s2": [
+     21,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 62,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     18,
+     36
+    ],
+    "s2": [
+     18,
+     72
+    ],
+    "f": [
+     2,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    1,
+    1
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 7,
+   "m": 3,
+   "full": {
+    "system_rank": 68,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     19,
+     36
+    ],
+    "s2": [
+     21,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 62,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     18,
+     36
+    ],
+    "s2": [
+     18,
+     72
+    ],
+    "f": [
+     2,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    1,
+    1
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 7,
+   "m": 4,
+   "full": {
+    "system_rank": 102,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     40,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 98,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     36,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    2
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 7,
+   "m": 5,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 7,
+   "m": 6,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 7,
+   "m": 8,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 7,
+   "m": 10,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 7,
+   "m": 12,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 7,
+   "m": 16,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 7,
+   "m": 24,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 7,
+   "m": 32,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 7,
+   "first_full_at_structured": 9
+  },
+  {
+   "seed": 8,
+   "m": 1,
+   "full": {
+    "system_rank": 52,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     19,
+     36
+    ],
+    "s2": [
+     5,
+     72
+    ],
+    "f": [
+     3,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 44,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     18,
+     36
+    ],
+    "s2": [
+     0,
+     72
+    ],
+    "f": [
+     0,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    1,
+    0
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 8,
+   "m": 2,
+   "full": {
+    "system_rank": 70,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     8,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 62,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     0,
+     72
+    ],
+    "f": [
+     0,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    0
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 8,
+   "m": 3,
+   "full": {
+    "system_rank": 86,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     24,
+     72
+    ],
+    "f": [
+     5,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 80,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     18,
+     72
+    ],
+    "f": [
+     2,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    1
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 8,
+   "m": 4,
+   "full": {
+    "system_rank": 86,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     24,
+     72
+    ],
+    "f": [
+     5,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 80,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     18,
+     72
+    ],
+    "f": [
+     2,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    1
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 8,
+   "m": 5,
+   "full": {
+    "system_rank": 86,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     24,
+     72
+    ],
+    "f": [
+     5,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 80,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     18,
+     72
+    ],
+    "f": [
+     2,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    1
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 8,
+   "m": 6,
+   "full": {
+    "system_rank": 102,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     40,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 98,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     36,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    2
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 8,
+   "m": 8,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 8,
+   "m": 10,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 8,
+   "m": 12,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 8,
+   "m": 16,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 8,
+   "m": 24,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 8,
+   "m": 32,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 8,
+   "first_full_at_structured": 9
+  },
+  {
+   "seed": 9,
+   "m": 1,
+   "full": {
+    "system_rank": 68,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     19,
+     36
+    ],
+    "s2": [
+     21,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 62,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     18,
+     36
+    ],
+    "s2": [
+     18,
+     72
+    ],
+    "f": [
+     2,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    1,
+    1
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 9,
+   "m": 2,
+   "full": {
+    "system_rank": 102,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     40,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 98,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     36,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    2
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 9,
+   "m": 3,
+   "full": {
+    "system_rank": 102,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     40,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 98,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     36,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    2
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 9,
+   "m": 4,
+   "full": {
+    "system_rank": 102,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     40,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 98,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     36,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    2
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 9,
+   "m": 5,
+   "full": {
+    "system_rank": 102,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     40,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 98,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     36,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    2
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 9,
+   "m": 6,
+   "full": {
+    "system_rank": 102,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     40,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 98,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     36,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    2
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 9,
+   "m": 8,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 9,
+   "m": 10,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 9,
+   "m": 12,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 9,
+   "m": 16,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 9,
+   "m": 24,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 9,
+   "m": 32,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 9,
+   "first_full_at_structured": 15
+  },
+  {
+   "seed": 10,
+   "m": 1,
+   "full": {
+    "system_rank": 68,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     19,
+     36
+    ],
+    "s2": [
+     21,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 62,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     18,
+     36
+    ],
+    "s2": [
+     18,
+     72
+    ],
+    "f": [
+     2,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    1,
+    1
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 10,
+   "m": 2,
+   "full": {
+    "system_rank": 86,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     24,
+     72
+    ],
+    "f": [
+     5,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 80,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     18,
+     72
+    ],
+    "f": [
+     2,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    1
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 10,
+   "m": 3,
+   "full": {
+    "system_rank": 86,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     24,
+     72
+    ],
+    "f": [
+     5,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 80,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     18,
+     72
+    ],
+    "f": [
+     2,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    1
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 10,
+   "m": 4,
+   "full": {
+    "system_rank": 102,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     40,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 98,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     36,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    2
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 10,
+   "m": 5,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 10,
+   "m": 6,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 10,
+   "m": 8,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 10,
+   "m": 10,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 10,
+   "m": 12,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 10,
+   "m": 16,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 10,
+   "m": 24,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 10,
+   "m": 32,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 10,
+   "first_full_at_structured": 11
+  },
+  {
+   "seed": 11,
+   "m": 1,
+   "full": {
+    "system_rank": 68,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     19,
+     36
+    ],
+    "s2": [
+     21,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 62,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     18,
+     36
+    ],
+    "s2": [
+     18,
+     72
+    ],
+    "f": [
+     2,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    1,
+    1
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 11,
+   "m": 2,
+   "full": {
+    "system_rank": 84,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     19,
+     36
+    ],
+    "s2": [
+     37,
+     72
+    ],
+    "f": [
+     5,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 80,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     18,
+     36
+    ],
+    "s2": [
+     36,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    1,
+    2
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 11,
+   "m": 3,
+   "full": {
+    "system_rank": 84,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     19,
+     36
+    ],
+    "s2": [
+     37,
+     72
+    ],
+    "f": [
+     5,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 80,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     18,
+     36
+    ],
+    "s2": [
+     36,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    1,
+    2
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 11,
+   "m": 4,
+   "full": {
+    "system_rank": 102,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     40,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 98,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     36,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    2
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 11,
+   "m": 5,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 11,
+   "m": 6,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 11,
+   "m": 8,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 11,
+   "m": 10,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 11,
+   "m": 12,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 11,
+   "m": 16,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 11,
+   "m": 24,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 11,
+   "m": 32,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 11,
+   "first_full_at_structured": 9
+  },
+  {
+   "seed": 12,
+   "m": 1,
+   "full": {
+    "system_rank": 68,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     19,
+     36
+    ],
+    "s2": [
+     21,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 62,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     18,
+     36
+    ],
+    "s2": [
+     18,
+     72
+    ],
+    "f": [
+     2,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    1,
+    1
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 12,
+   "m": 2,
+   "full": {
+    "system_rank": 102,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     40,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 98,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     36,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    2
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 12,
+   "m": 3,
+   "full": {
+    "system_rank": 102,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     40,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 98,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     36,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    2
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 12,
+   "m": 4,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 12,
+   "m": 5,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 12,
+   "m": 6,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 12,
+   "m": 8,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 12,
+   "m": 10,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 12,
+   "m": 12,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 12,
+   "m": 16,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 12,
+   "m": 24,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 12,
+   "m": 32,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 12,
+   "first_full_at_structured": 7
+  },
+  {
+   "seed": 13,
+   "m": 1,
+   "full": {
+    "system_rank": 68,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     19,
+     36
+    ],
+    "s2": [
+     21,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 62,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     18,
+     36
+    ],
+    "s2": [
+     18,
+     72
+    ],
+    "f": [
+     2,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    1,
+    1
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 13,
+   "m": 2,
+   "full": {
+    "system_rank": 68,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     19,
+     36
+    ],
+    "s2": [
+     21,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 62,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     18,
+     36
+    ],
+    "s2": [
+     18,
+     72
+    ],
+    "f": [
+     2,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    1,
+    1
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 13,
+   "m": 3,
+   "full": {
+    "system_rank": 84,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     19,
+     36
+    ],
+    "s2": [
+     37,
+     72
+    ],
+    "f": [
+     5,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 80,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     18,
+     36
+    ],
+    "s2": [
+     36,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    1,
+    2
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 13,
+   "m": 4,
+   "full": {
+    "system_rank": 84,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     19,
+     36
+    ],
+    "s2": [
+     37,
+     72
+    ],
+    "f": [
+     5,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 80,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     18,
+     36
+    ],
+    "s2": [
+     36,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    1,
+    2
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 13,
+   "m": 5,
+   "full": {
+    "system_rank": 84,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     19,
+     36
+    ],
+    "s2": [
+     37,
+     72
+    ],
+    "f": [
+     5,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 80,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     18,
+     36
+    ],
+    "s2": [
+     36,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    1,
+    2
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 13,
+   "m": 6,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 13,
+   "m": 8,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 13,
+   "m": 10,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 13,
+   "m": 12,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 13,
+   "m": 16,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 13,
+   "m": 24,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 13,
+   "m": 32,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 13,
+   "first_full_at_structured": 8
+  },
+  {
+   "seed": 14,
+   "m": 1,
+   "full": {
+    "system_rank": 68,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     19,
+     36
+    ],
+    "s2": [
+     21,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 62,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     18,
+     36
+    ],
+    "s2": [
+     18,
+     72
+    ],
+    "f": [
+     2,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    1,
+    1
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 14,
+   "m": 2,
+   "full": {
+    "system_rank": 86,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     24,
+     72
+    ],
+    "f": [
+     5,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 80,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     18,
+     72
+    ],
+    "f": [
+     2,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    1
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 14,
+   "m": 3,
+   "full": {
+    "system_rank": 102,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     40,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 98,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     36,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    2
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 14,
+   "m": 4,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 14,
+   "m": 5,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 14,
+   "m": 6,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 14,
+   "m": 8,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 14,
+   "m": 10,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 14,
+   "m": 12,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 14,
+   "m": 16,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 14,
+   "m": 24,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 14,
+   "m": 32,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 14,
+   "first_full_at_structured": 5
+  },
+  {
+   "seed": 15,
+   "m": 1,
+   "full": {
+    "system_rank": 68,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     19,
+     36
+    ],
+    "s2": [
+     21,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 62,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     18,
+     36
+    ],
+    "s2": [
+     18,
+     72
+    ],
+    "f": [
+     2,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    1,
+    1
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 15,
+   "m": 2,
+   "full": {
+    "system_rank": 84,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     19,
+     36
+    ],
+    "s2": [
+     37,
+     72
+    ],
+    "f": [
+     5,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 80,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     18,
+     36
+    ],
+    "s2": [
+     36,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    1,
+    2
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 15,
+   "m": 3,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 15,
+   "m": 4,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 15,
+   "m": 5,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 15,
+   "m": 6,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 15,
+   "m": 8,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 15,
+   "m": 10,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 15,
+   "m": 12,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 15,
+   "m": 16,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 15,
+   "m": 24,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 15,
+   "m": 32,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 15,
+   "first_full_at_structured": 12
+  },
+  {
+   "seed": 16,
+   "m": 1,
+   "full": {
+    "system_rank": 68,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     19,
+     36
+    ],
+    "s2": [
+     21,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 62,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     18,
+     36
+    ],
+    "s2": [
+     18,
+     72
+    ],
+    "f": [
+     2,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    1,
+    1
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 16,
+   "m": 2,
+   "full": {
+    "system_rank": 102,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     40,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 98,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     36,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    2
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 16,
+   "m": 3,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 16,
+   "m": 4,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 16,
+   "m": 5,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 16,
+   "m": 6,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 16,
+   "m": 8,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 16,
+   "m": 10,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 16,
+   "m": 12,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 16,
+   "m": 16,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 16,
+   "m": 24,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 16,
+   "m": 32,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 16,
+   "first_full_at_structured": 5
+  },
+  {
+   "seed": 17,
+   "m": 1,
+   "full": {
+    "system_rank": 68,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     19,
+     36
+    ],
+    "s2": [
+     21,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 62,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     18,
+     36
+    ],
+    "s2": [
+     18,
+     72
+    ],
+    "f": [
+     2,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    1,
+    1
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 17,
+   "m": 2,
+   "full": {
+    "system_rank": 102,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     40,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 98,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     36,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    2
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 17,
+   "m": 3,
+   "full": {
+    "system_rank": 102,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     40,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 98,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     36,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    2
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 17,
+   "m": 4,
+   "full": {
+    "system_rank": 102,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     40,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 98,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     36,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    2
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 17,
+   "m": 5,
+   "full": {
+    "system_rank": 102,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     40,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 98,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     36,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    2
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 17,
+   "m": 6,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 17,
+   "m": 8,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 17,
+   "m": 10,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 17,
+   "m": 12,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 17,
+   "m": 16,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 17,
+   "m": 24,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 17,
+   "m": 32,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 17,
+   "first_full_at_structured": 7
+  },
+  {
+   "seed": 18,
+   "m": 1,
+   "full": {
+    "system_rank": 68,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     19,
+     36
+    ],
+    "s2": [
+     21,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 62,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     18,
+     36
+    ],
+    "s2": [
+     18,
+     72
+    ],
+    "f": [
+     2,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    1,
+    1
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 18,
+   "m": 2,
+   "full": {
+    "system_rank": 102,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     40,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 98,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     36,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    2
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 18,
+   "m": 3,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 18,
+   "m": 4,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 18,
+   "m": 5,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 18,
+   "m": 6,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 18,
+   "m": 8,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 18,
+   "m": 10,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 18,
+   "m": 12,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 18,
+   "m": 16,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 18,
+   "m": 24,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 18,
+   "m": 32,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 18,
+   "first_full_at_structured": 4
+  },
+  {
+   "seed": 19,
+   "m": 1,
+   "full": {
+    "system_rank": 68,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     19,
+     36
+    ],
+    "s2": [
+     21,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 62,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     18,
+     36
+    ],
+    "s2": [
+     18,
+     72
+    ],
+    "f": [
+     2,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    1,
+    1
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 19,
+   "m": 2,
+   "full": {
+    "system_rank": 102,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     40,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 98,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     36,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    2
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 19,
+   "m": 3,
+   "full": {
+    "system_rank": 102,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     40,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 98,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     36,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    2
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 19,
+   "m": 4,
+   "full": {
+    "system_rank": 102,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     40,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 98,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     36,
+     72
+    ],
+    "f": [
+     4,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    2
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 19,
+   "m": 5,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 19,
+   "m": 6,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 19,
+   "m": 8,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 19,
+   "m": 10,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 19,
+   "m": 12,
+   "full": {
+    "system_rank": 118,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     56,
+     72
+    ],
+    "f": [
+     7,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 116,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     54,
+     72
+    ],
+    "f": [
+     6,
+     8
+    ]
+   },
+   "structured_status": "rank_deficient",
+   "structured_layer_ranks": [
+    1,
+    2,
+    3
+   ],
+   "truth_match": {
+    "status": "rank_deficient",
+    "partial_s_equal": [
+     true,
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "seed": 19,
+   "m": 16,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 19,
+   "m": 24,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 19,
+   "m": 32,
+   "full": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "full_consistent_with_truth": true,
+   "y_only": {
+    "system_rank": 134,
+    "s0": [
+     18,
+     18
+    ],
+    "s1": [
+     36,
+     36
+    ],
+    "s2": [
+     72,
+     72
+    ],
+    "f": [
+     8,
+     8
+    ]
+   },
+   "structured_status": "recovered",
+   "structured_layer_ranks": [
+    1,
+    2,
+    4
+   ],
+   "truth_match": {
+    "status": "recovered",
+    "f_equal": true,
+    "s_equal": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "seed": 19,
+   "first_full_at_structured": 13
+  }
+ ],
+ "aggregate": [
+  {
+   "m": 1,
+   "full_f": [
+    2,
+    4.0,
+    4,
+    8
+   ],
+   "full_s_ell": [
+    2,
+    21.0,
+    21,
+    72
+   ],
+   "y_only_f": [
+    0,
+    2.0,
+    2,
+    8
+   ],
+   "y_only_s_ell": [
+    0,
+    18.0,
+    18,
+    72
+   ],
+   "recovered_fraction": 0.0,
+   "all_recovered_match_truth": true,
+   "full_model_unique_f_fraction": 0.0
+  },
+  {
+   "m": 2,
+   "full_f": [
+    3,
+    5.0,
+    6,
+    8
+   ],
+   "full_s_ell": [
+    5,
+    24.0,
+    40,
+    72
+   ],
+   "y_only_f": [
+    0,
+    2.0,
+    4,
+    8
+   ],
+   "y_only_s_ell": [
+    0,
+    18.0,
+    36,
+    72
+   ],
+   "recovered_fraction": 0.0,
+   "all_recovered_match_truth": true,
+   "full_model_unique_f_fraction": 0.0
+  },
+  {
+   "m": 3,
+   "full_f": [
+    4,
+    6.0,
+    7,
+    8
+   ],
+   "full_s_ell": [
+    21,
+    40.0,
+    56,
+    72
+   ],
+   "y_only_f": [
+    2,
+    4.0,
+    6,
+    8
+   ],
+   "y_only_s_ell": [
+    18,
+    36.0,
+    54,
+    72
+   ],
+   "recovered_fraction": 0.0,
+   "all_recovered_match_truth": true,
+   "full_model_unique_f_fraction": 0.0
+  },
+  {
+   "m": 4,
+   "full_f": [
+    5,
+    6.0,
+    8,
+    8
+   ],
+   "full_s_ell": [
+    24,
+    40.0,
+    72,
+    72
+   ],
+   "y_only_f": [
+    2,
+    4.0,
+    8,
+    8
+   ],
+   "y_only_s_ell": [
+    18,
+    36.0,
+    72,
+    72
+   ],
+   "recovered_fraction": 0.05,
+   "all_recovered_match_truth": true,
+   "full_model_unique_f_fraction": 0.05
+  },
+  {
+   "m": 5,
+   "full_f": [
+    5,
+    7.0,
+    8,
+    8
+   ],
+   "full_s_ell": [
+    24,
+    56.0,
+    72,
+    72
+   ],
+   "y_only_f": [
+    2,
+    6.0,
+    8,
+    8
+   ],
+   "y_only_s_ell": [
+    18,
+    54.0,
+    72,
+    72
+   ],
+   "recovered_fraction": 0.25,
+   "all_recovered_match_truth": true,
+   "full_model_unique_f_fraction": 0.25
+  },
+  {
+   "m": 6,
+   "full_f": [
+    6,
+    7.0,
+    8,
+    8
+   ],
+   "full_s_ell": [
+    40,
+    56.0,
+    72,
+    72
+   ],
+   "y_only_f": [
+    4,
+    6.0,
+    8,
+    8
+   ],
+   "y_only_s_ell": [
+    36,
+    54.0,
+    72,
+    72
+   ],
+   "recovered_fraction": 0.25,
+   "all_recovered_match_truth": true,
+   "full_model_unique_f_fraction": 0.25
+  },
+  {
+   "m": 8,
+   "full_f": [
+    7,
+    8.0,
+    8,
+    8
+   ],
+   "full_s_ell": [
+    56,
+    72.0,
+    72,
+    72
+   ],
+   "y_only_f": [
+    6,
+    8.0,
+    8,
+    8
+   ],
+   "y_only_s_ell": [
+    54,
+    72.0,
+    72,
+    72
+   ],
+   "recovered_fraction": 0.55,
+   "all_recovered_match_truth": true,
+   "full_model_unique_f_fraction": 0.55
+  },
+  {
+   "m": 10,
+   "full_f": [
+    7,
+    8.0,
+    8,
+    8
+   ],
+   "full_s_ell": [
+    56,
+    72.0,
+    72,
+    72
+   ],
+   "y_only_f": [
+    6,
+    8.0,
+    8,
+    8
+   ],
+   "y_only_s_ell": [
+    54,
+    72.0,
+    72,
+    72
+   ],
+   "recovered_fraction": 0.75,
+   "all_recovered_match_truth": true,
+   "full_model_unique_f_fraction": 0.75
+  },
+  {
+   "m": 12,
+   "full_f": [
+    7,
+    8.0,
+    8,
+    8
+   ],
+   "full_s_ell": [
+    56,
+    72.0,
+    72,
+    72
+   ],
+   "y_only_f": [
+    6,
+    8.0,
+    8,
+    8
+   ],
+   "y_only_s_ell": [
+    54,
+    72.0,
+    72,
+    72
+   ],
+   "recovered_fraction": 0.85,
+   "all_recovered_match_truth": true,
+   "full_model_unique_f_fraction": 0.85
+  },
+  {
+   "m": 16,
+   "full_f": [
+    8,
+    8.0,
+    8,
+    8
+   ],
+   "full_s_ell": [
+    72,
+    72.0,
+    72,
+    72
+   ],
+   "y_only_f": [
+    8,
+    8.0,
+    8,
+    8
+   ],
+   "y_only_s_ell": [
+    72,
+    72.0,
+    72,
+    72
+   ],
+   "recovered_fraction": 1.0,
+   "all_recovered_match_truth": true,
+   "full_model_unique_f_fraction": 1.0
+  },
+  {
+   "m": 24,
+   "full_f": [
+    8,
+    8.0,
+    8,
+    8
+   ],
+   "full_s_ell": [
+    72,
+    72.0,
+    72,
+    72
+   ],
+   "y_only_f": [
+    8,
+    8.0,
+    8,
+    8
+   ],
+   "y_only_s_ell": [
+    72,
+    72.0,
+    72,
+    72
+   ],
+   "recovered_fraction": 1.0,
+   "all_recovered_match_truth": true,
+   "full_model_unique_f_fraction": 1.0
+  },
+  {
+   "m": 32,
+   "full_f": [
+    8,
+    8.0,
+    8,
+    8
+   ],
+   "full_s_ell": [
+    72,
+    72.0,
+    72,
+    72
+   ],
+   "y_only_f": [
+    8,
+    8.0,
+    8,
+    8
+   ],
+   "y_only_s_ell": [
+    72,
+    72.0,
+    72,
+    72
+   ],
+   "recovered_fraction": 1.0,
+   "all_recovered_match_truth": true,
+   "full_model_unique_f_fraction": 1.0
+  }
+ ],
+ "first_full_at": [
+  14,
+  8,
+  7,
+  5,
+  5,
+  7,
+  9,
+  9,
+  9,
+  15,
+  11,
+  9,
+  7,
+  8,
+  5,
+  12,
+  5,
+  7,
+  4,
+  13
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "params": {
+  "q_bits": 60,
+  "n": 1,
+  "r": 32,
+  "kappa": 1,
+  "tau": 1,
+  "ell": 2,
+  "delta": 32768,
+  "alpha": 4,
+  "L": 32768,
+  "log2_L": 15.0
+ },
+ "estimate": {
+  "params": {
+   "q_bits": 60,
+   "n": 1,
+   "r": 32,
+   "kappa": 1,
+   "tau": 1,
+   "ell": 2,
+   "delta": 32768,
+   "alpha": 4,
+   "L": 32768,
+   "log2_L": 15.0
+  },
+  "witness_sizes": {
+   "s": [
+    128,
+    4096,
+    131072
+   ],
+   "f": 32768,
+   "unknowns_total": 168064
+  },
+  "transcript_entries": 480,
+  "proof_bits_sec53": 13440,
+  "max_norm_y_ell": 33554432,
+  "norm_fits_q_half": true,
+  "sessions_lower_bound": 1024,
+  "sessions_assumed": 1024,
+  "prover_ops_per_session": 304128,
+  "prover_ops_total": 311427072,
+  "structured_layers": [
+   {
+    "j": 1,
+    "design_cols": 32,
+    "rhs_cols": 128,
+    "min_sessions": 32,
+    "elim_ops": 147456.0,
+    "memory_bytes": 204800
+   },
+   {
+    "j": 2,
+    "design_cols": 1024,
+    "rhs_cols": 128,
+    "min_sessions": 1024,
+    "elim_ops": 671088640.0,
+    "memory_bytes": 47185920
+   }
+  ],
+  "structured_elim_ops_total": 671236096.0,
+  "dense_full_model": {
+   "rows": 525346,
+   "cols": 168064,
+   "entries": 88291750144,
+   "memory_bytes": 3531670005760,
+   "elim_ops": 7419332348100608.0
+  }
+ },
+ "seed": 0,
+ "extra": 64,
+ "seconds_instance": 0.0198874170309864,
+ "seconds_sessions": 3.2771492910105735,
+ "sessions": 1088,
+ "recovery": {
+  "status": "recovered",
+  "layers": [
+   {
+    "j": 0,
+    "rank": 1,
+    "full_rank": 1,
+    "determined": true,
+    "first_full_at": 1,
+    "nullity_dim": 0,
+    "transcripts_used": 1088
+   },
+   {
+    "j": 1,
+    "rank": 32,
+    "full_rank": 32,
+    "determined": true,
+    "first_full_at": 32,
+    "nullity_dim": 0,
+    "transcripts_used": 32
+   },
+   {
+    "j": 2,
+    "rank": 1024,
+    "full_rank": 1024,
+    "determined": true,
+    "first_full_at": 1024,
+    "nullity_dim": 0,
+    "transcripts_used": 1024
+   }
+  ],
+  "rejected": [],
+  "checks": {
+   "relation_holds": true,
+   "transcripts_reproduced": true
+  },
+  "seconds": {
+   "verify": 0.10987525002565235,
+   "solve": 36.38863012497313,
+   "check": 3.8164604590274394
+  }
+ },
+ "truth": {
+  "status": "recovered",
+  "f_equal": true,
+  "s_equal": [
+   true,
+   true,
+   true
+  ]
+ },
+ "completed": true,
+ "seconds_total": 43.63071337499423
+}

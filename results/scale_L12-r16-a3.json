@@ -1,0 +1,175 @@
+{
+ "params": {
+  "q_bits": 60,
+  "n": 1,
+  "r": 16,
+  "kappa": 1,
+  "tau": 1,
+  "ell": 2,
+  "delta": 1048576,
+  "alpha": 3,
+  "L": 4096,
+  "log2_L": 12.0
+ },
+ "estimate": {
+  "params": {
+   "q_bits": 60,
+   "n": 1,
+   "r": 16,
+   "kappa": 1,
+   "tau": 1,
+   "ell": 2,
+   "delta": 1048576,
+   "alpha": 3,
+   "L": 4096,
+   "log2_L": 12.0
+  },
+  "witness_sizes": {
+   "s": [
+    48,
+    768,
+    12288
+   ],
+   "f": 4096,
+   "unknowns_total": 17200
+  },
+  "transcript_entries": 192,
+  "proof_bits_sec53": 6336,
+  "max_norm_y_ell": 268435456,
+  "norm_fits_q_half": true,
+  "sessions_lower_bound": 256,
+  "sessions_assumed": 256,
+  "prover_ops_per_session": 34560,
+  "prover_ops_total": 8847360,
+  "structured_layers": [
+   {
+    "j": 1,
+    "design_cols": 16,
+    "rhs_cols": 48,
+    "min_sessions": 16,
+    "elim_ops": 14336.0,
+    "memory_bytes": 40960
+   },
+   {
+    "j": 2,
+    "design_cols": 256,
+    "rhs_cols": 48,
+    "min_sessions": 256,
+    "elim_ops": 11534336.0,
+    "memory_bytes": 3112960
+   }
+  ],
+  "structured_elim_ops_total": 11548672.0,
+  "dense_full_model": {
+   "rows": 53522,
+   "cols": 17200,
+   "entries": 920578400,
+   "memory_bytes": 36823136000,
+   "elim_ops": 7916974240000.0
+  }
+ },
+ "seed": 0,
+ "extra": 64,
+ "seconds_instance": 0.0020379580091685057,
+ "seconds_sessions": 0.1280054160160944,
+ "sessions": 320,
+ "recovery": {
+  "status": "recovered",
+  "layers": [
+   {
+    "j": 0,
+    "rank": 1,
+    "full_rank": 1,
+    "determined": true,
+    "first_full_at": 1,
+    "nullity_dim": 0,
+    "transcripts_used": 320
+   },
+   {
+    "j": 1,
+    "rank": 16,
+    "full_rank": 16,
+    "determined": true,
+    "first_full_at": 16,
+    "nullity_dim": 0,
+    "transcripts_used": 16
+   },
+   {
+    "j": 2,
+    "rank": 256,
+    "full_rank": 256,
+    "determined": true,
+    "first_full_at": 256,
+    "nullity_dim": 0,
+    "transcripts_used": 256
+   }
+  ],
+  "rejected": [],
+  "checks": {
+   "relation_holds": true,
+   "transcripts_reproduced": true
+  },
+  "seconds": {
+   "verify": 0.014459541998803616,
+   "solve": 0.49212191702099517,
+   "check": 0.13306904095225036
+  }
+ },
+ "truth": {
+  "status": "recovered",
+  "f_equal": true,
+  "s_equal": [
+   true,
+   true,
+   true
+  ]
+ },
+ "deficient_run": {
+  "sessions": 255,
+  "status": "rank_deficient",
+  "layers": [
+   {
+    "j": 0,
+    "rank": 1,
+    "full_rank": 1,
+    "determined": true,
+    "first_full_at": 1,
+    "nullity_dim": 0,
+    "transcripts_used": 255
+   },
+   {
+    "j": 1,
+    "rank": 16,
+    "full_rank": 16,
+    "determined": true,
+    "first_full_at": 16,
+    "nullity_dim": 0,
+    "transcripts_used": 16
+   },
+   {
+    "j": 2,
+    "rank": 255,
+    "full_rank": 256,
+    "determined": false,
+    "first_full_at": null,
+    "nullity_dim": 48,
+    "transcripts_used": 255
+   }
+  ],
+  "witness_returned": false,
+  "partial_truth": {
+   "status": "rank_deficient",
+   "partial_s_equal": [
+    true,
+    true,
+    null
+   ]
+  },
+  "seconds": {
+   "verify": 0.011986292025540024,
+   "solve": 0.44983308302471414
+  }
+ },
+ "completed": true,
+ "seconds_total": 1.2332330420031212
+}

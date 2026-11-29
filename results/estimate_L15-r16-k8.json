@@ -1,0 +1,57 @@
+{
+ "params": {
+  "q_bits": 60,
+  "n": 1,
+  "r": 16,
+  "kappa": 8,
+  "tau": 1,
+  "ell": 2,
+  "delta": 1048576,
+  "alpha": 3,
+  "L": 32768,
+  "log2_L": 15.0
+ },
+ "witness_sizes": {
+  "s": [
+   384,
+   6144,
+   98304
+  ],
+  "f": 32768,
+  "unknowns_total": 137600
+ },
+ "transcript_entries": 1536,
+ "proof_bits_sec53": 54144,
+ "max_norm_y_ell": 17179869184,
+ "norm_fits_q_half": true,
+ "sessions_lower_bound": 256,
+ "sessions_assumed": 256,
+ "prover_ops_per_session": 276480,
+ "prover_ops_total": 70778880,
+ "structured_layers": [
+  {
+   "j": 1,
+   "design_cols": 128,
+   "rhs_cols": 48,
+   "min_sessions": 16,
+   "elim_ops": 1835008.0,
+   "memory_bytes": 901120
+  },
+  {
+   "j": 2,
+   "design_cols": 2048,
+   "rhs_cols": 48,
+   "min_sessions": 256,
+   "elim_ops": 4496293888.0,
+   "memory_bytes": 171704320
+  }
+ ],
+ "structured_elim_ops_total": 4498128896.0,
+ "dense_full_model": {
+  "rows": 428176,
+  "cols": 137600,
+  "entries": 58917017600,
+  "memory_bytes": 2356680704000,
+  "elim_ops": 4053490810880000.0
+ }
+}
