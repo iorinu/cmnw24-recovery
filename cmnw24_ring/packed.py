@@ -192,13 +192,14 @@ class PackedProtocol:
         a = np.asarray(tr.P)
         if a.dtype != np.uint8 or a.size != size or np.any(a>2):
             raise ValueError('不正な P')
-        return a.reshape(self.p.lam,-1)
+        # reshape は論理 C 順だが view の物理配置は残る。RawKernel は C 順序の生メモリを読むため連続化する。
+        return np.ascontiguousarray(a.reshape(self.p.lam,-1))
 
     def bp(self,B,P):
         p = self.p
         W = P.shape[1]
         out = self.cp.empty((p.l,W),dtype=self.cp.uint64)
-        self.launch('bp',out.size,(self.cp.asarray(P), self.dev(B),out,np.uint64(p.q),
+        self.launch('bp',out.size,(self.cp.asarray(P,order='C'), self.dev(B),out,np.uint64(p.q),
                     np.int32(p.lam),np.int32(W),np.int32(p.l)))
         a = out.reshape(p.l,-1,p.d)
         # σ_-1：定数項以外は順序を反転し、mod q の負号をつける。
@@ -225,7 +226,7 @@ class PackedProtocol:
         w = p.r2*p.n*p.alpha
         v1 = self.blocks(self.xg(stmt).reshape(1,w,p.d),e)
         pv = self.cp.empty((p.r1,p.lam),dtype=self.cp.uint64)
-        self.launch('project',pv.size,(self.cp.asarray(P),e,pv,np.uint64(p.q),np.int32(p.lam),np.int32(w*p.d),np.int32(p.r1)))
+        self.launch('project',pv.size,(self.cp.asarray(P,order='C'),e,pv,np.uint64(p.q),np.int32(p.lam),np.int32(w*p.d),np.int32(p.r1)))
         gamma = self.mm(self.bp(B,P),e.reshape(p.r1,w,p.d),bt=True).transpose(1,0,2).reshape(-1,p.d)
         y2 = self.fold(c2,e)
         for name,a in (('v0',v0),('y1',y1),('v1',v1),('p',pv.reshape(-1)),('gamma',gamma),('y2',y2)):
