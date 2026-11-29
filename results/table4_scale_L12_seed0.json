@@ -1,0 +1,385 @@
+{
+ "params": {
+  "label": "table4-L2^12",
+  "q": 1152921504606846869,
+  "q_bits": 60,
+  "q_mod_8": 5,
+  "d": 32,
+  "n": 76,
+  "delta": 1048576,
+  "alpha": 3,
+  "kappa": 8,
+  "lambda": 128,
+  "l": 3,
+  "r0": 6,
+  "r1": 3,
+  "r2": 3,
+  "L": 4096,
+  "capacity": 4104,
+  "padding": 8,
+  "beta": 1048575,
+  "beta1": 1610611200,
+  "beta2": 1236949401600,
+  "beta_p": 35253057945600,
+  "checks": {
+   "q_prime_5mod8": true,
+   "kappa_lt_sqrt_q_over_8": true,
+   "beta1_lt_q_half": true,
+   "beta2_lt_q_half": true,
+   "beta_p_lt_q_half": true,
+   "capacity_ge_L": true
+  },
+  "dims": {
+   "A1": [
+    76,
+    684
+   ],
+   "A2": [
+    76,
+    684
+   ],
+   "t": 456,
+   "s1": 4104,
+   "s2": 12312,
+   "f": 4104,
+   "x0": 6,
+   "x1": 3,
+   "x2": 228,
+   "v0": 6,
+   "y1": 684,
+   "e": 2052,
+   "v1": 3,
+   "P": [
+    128,
+    21888
+   ],
+   "p": 384,
+   "B": [
+    3,
+    128
+   ],
+   "gamma": 9,
+   "y2": 684
+  },
+  "commitment_bytes": 109440,
+  "proof_bytes_lemma5_bounds": 209040,
+  "soundness_error_log2": -112.57789273464991
+ },
+ "seed": 0,
+ "sessions_planned": 20,
+ "budget": {
+  "seconds": 500.0,
+  "memory_bytes": 2147483648,
+  "memory_cap_kind": "soft (ru_maxrss polling)"
+ },
+ "phases": {
+  "instance_s": 13.08,
+  "sessions_done": 20,
+  "sessions_s": 42.5,
+  "per_session_prove_verify_s": [
+   [
+    0.75,
+    1.41
+   ],
+   [
+    0.75,
+    1.38
+   ],
+   [
+    0.72,
+    1.36
+   ],
+   [
+    0.74,
+    1.4
+   ],
+   [
+    0.75,
+    1.39
+   ],
+   [
+    0.72,
+    1.37
+   ],
+   [
+    0.72,
+    1.41
+   ],
+   [
+    0.75,
+    1.41
+   ],
+   [
+    0.74,
+    1.33
+   ],
+   [
+    0.71,
+    1.36
+   ],
+   [
+    0.73,
+    1.37
+   ],
+   [
+    0.73,
+    1.37
+   ],
+   [
+    0.72,
+    1.35
+   ],
+   [
+    0.73,
+    1.38
+   ],
+   [
+    0.75,
+    1.38
+   ],
+   [
+    0.74,
+    1.36
+   ],
+   [
+    0.75,
+    1.39
+   ],
+   [
+    0.76,
+    1.42
+   ],
+   [
+    0.76,
+    1.41
+   ],
+   [
+    0.76,
+    1.42
+   ]
+  ]
+ },
+ "completed": true,
+ "table4_row": {
+  "L": 4096,
+  "log_q": 60,
+  "d": 32,
+  "n": 76,
+  "alpha": 3,
+  "kappa": 8,
+  "l": 3,
+  "r0": 6,
+  "r1": 3,
+  "r2": 3,
+  "commitment_kb": 106,
+  "proof_kb": 185
+ },
+ "honest_accepted": 20,
+ "honest_rejected_reasons": [],
+ "observed_norms": {
+  "y1_max": 170557310,
+  "y2_max": 12631424863,
+  "p_max": 22156965802,
+  "beta1": 1610611200,
+  "beta2": 1236949401600,
+  "beta_p": 35253057945600
+ },
+ "proof_bytes_observed_norms": 181152,
+ "tampered_y2_verdict": [
+  false,
+  [
+   "eval_y2",
+   "A2",
+   "N"
+  ]
+ ],
+ "tampered_gamma_verdict": [
+  false,
+  [
+   "gamma_const",
+   "N"
+  ]
+ ],
+ "recover_runs": [
+  {
+   "name": "below_r0",
+   "m_input": 5,
+   "status": "rank_deficient",
+   "rejected": [],
+   "layers": {
+    "s1": {
+     "status": "rank_deficient",
+     "reason": "counting: m·d=160 < K·d=192",
+     "m": 5,
+     "K": 6
+    },
+    "s2": {
+     "status": "rank_deficient",
+     "reason": "counting: m·d=160 < K·d=576",
+     "m": 5,
+     "K": 18
+    }
+   },
+   "checks": {},
+   "seconds": {
+    "verify": 7.16,
+    "solve": 0.002,
+    "self_check": 0.0
+   },
+   "wall_s": 7.16,
+   "truth": {
+    "f_equal": null,
+    "s1_equal": null,
+    "s2_equal": null
+   }
+  },
+  {
+   "name": "below_r0r1",
+   "m_input": 17,
+   "status": "rank_deficient",
+   "rejected": [],
+   "layers": {
+    "s1": {
+     "status": "recovered",
+     "m": 17,
+     "K": 6,
+     "consistent": true
+    },
+    "s2": {
+     "status": "rank_deficient",
+     "reason": "counting: m·d=544 < K·d=576",
+     "m": 17,
+     "K": 18
+    }
+   },
+   "checks": {
+    "s1_digits_in_0_delta": true,
+    "t_matches": true
+   },
+   "seconds": {
+    "verify": 26.123,
+    "solve": 1.376,
+    "self_check": 3.8
+   },
+   "wall_s": 31.3,
+   "truth": {
+    "f_equal": null,
+    "s1_equal": true,
+    "s2_equal": null
+   }
+  },
+  {
+   "name": "exactly_r0r1",
+   "m_input": 18,
+   "status": "recovered",
+   "rejected": [],
+   "layers": {
+    "s1": {
+     "status": "recovered",
+     "m": 18,
+     "K": 6,
+     "consistent": true
+    },
+    "s2": {
+     "status": "recovered",
+     "m": 18,
+     "K": 18,
+     "consistent": true
+    }
+   },
+   "checks": {
+    "s1_digits_in_0_delta": true,
+    "t_matches": true,
+    "s2_digits_in_0_delta": true,
+    "u_matches": true,
+    "padding_zero": true,
+    "A2_relation": true,
+    "transcripts_reproduced": true
+   },
+   "seconds": {
+    "verify": 32.249,
+    "solve": 8.881,
+    "self_check": 37.253
+   },
+   "wall_s": 78.39,
+   "truth": {
+    "f_equal": true,
+    "s1_equal": true,
+    "s2_equal": true
+   }
+  },
+  {
+   "name": "all_plus_tampered",
+   "m_input": 21,
+   "status": "recovered",
+   "rejected": [
+    0
+   ],
+   "layers": {
+    "s1": {
+     "status": "recovered",
+     "m": 20,
+     "K": 6,
+     "consistent": true
+    },
+    "s2": {
+     "status": "recovered",
+     "m": 20,
+     "K": 18,
+     "consistent": true
+    }
+   },
+   "checks": {
+    "s1_digits_in_0_delta": true,
+    "t_matches": true,
+    "s2_digits_in_0_delta": true,
+    "u_matches": true,
+    "padding_zero": true,
+    "A2_relation": true,
+    "transcripts_reproduced": true
+   },
+   "seconds": {
+    "verify": 42.296,
+    "solve": 9.746,
+    "self_check": 39.356
+   },
+   "wall_s": 91.4,
+   "truth": {
+    "f_equal": true,
+    "s1_equal": true,
+    "s2_equal": true
+   }
+  }
+ ],
+ "seconds_total": 266.77,
+ "peak_rss_bytes": 541622272,
+ "estimate": {
+  "ops": {
+   "commit_M": 1247616,
+   "prover_M_per_session": 30798,
+   "prover_Z_per_session": 25214976,
+   "verify_M_per_session": 108087,
+   "verify_Z_per_session": 8404992,
+   "solve_M": 673440
+  },
+  "calibration": {
+   "ring_mul_acc_s": 9.710000013001263e-06,
+   "ring_enc_s": 1.45422900095582e-06,
+   "zq_op_s": 2.0749480027006938e-08
+  },
+  "sessions": 20,
+  "seconds": {
+   "commit": 13.928670745477081,
+   "per_session": 2.248140801128042,
+   "per_verify": 1.3811072350627325,
+   "per_recover": 66.40992515519717,
+   "total_with_recover_runs": 324.5311873888266,
+   "recover_runs": 4
+  },
+  "memory_bytes": {
+   "static": 248844672,
+   "per_transcript": 4668720,
+   "total": 372741888
+  }
+ }
+}

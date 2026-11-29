@@ -1,0 +1,323 @@
+{
+ "params": {
+  "label": "mid-d32",
+  "q": 1152921504606846869,
+  "q_bits": 60,
+  "q_mod_8": 5,
+  "d": 32,
+  "n": 2,
+  "delta": 1048576,
+  "alpha": 3,
+  "kappa": 8,
+  "lambda": 128,
+  "l": 3,
+  "r0": 3,
+  "r1": 2,
+  "r2": 2,
+  "L": 24,
+  "capacity": 24,
+  "padding": 0,
+  "beta": 1048575,
+  "beta1": 805305600,
+  "beta2": 412316467200,
+  "beta_p": 309237350400,
+  "checks": {
+   "q_prime_5mod8": true,
+   "kappa_lt_sqrt_q_over_8": true,
+   "beta1_lt_q_half": true,
+   "beta2_lt_q_half": true,
+   "beta_p_lt_q_half": true,
+   "capacity_ge_L": true
+  },
+  "dims": {
+   "A1": [
+    2,
+    12
+   ],
+   "A2": [
+    2,
+    12
+   ],
+   "t": 6,
+   "s1": 36,
+   "s2": 72,
+   "f": 24,
+   "x0": 3,
+   "x1": 2,
+   "x2": 4,
+   "v0": 3,
+   "y1": 12,
+   "e": 24,
+   "v1": 2,
+   "P": [
+    128,
+    384
+   ],
+   "p": 256,
+   "B": [
+    3,
+    128
+   ],
+   "gamma": 6,
+   "y2": 12
+  },
+  "commitment_bytes": 1440,
+  "proof_bytes_lemma5_bounds": 7328,
+  "soundness_error_log2": -118.19148860249742
+ },
+ "seed": 0,
+ "sessions_planned": 8,
+ "budget": {
+  "seconds": 300.0,
+  "memory_bytes": 2147483648,
+  "memory_cap_kind": "soft (ru_maxrss polling)"
+ },
+ "phases": {
+  "instance_s": 0.0,
+  "sessions_done": 8,
+  "sessions_s": 0.13,
+  "per_session_prove_verify_s": [
+   [
+    0.01,
+    0.01
+   ],
+   [
+    0.01,
+    0.01
+   ],
+   [
+    0.01,
+    0.01
+   ],
+   [
+    0.01,
+    0.01
+   ],
+   [
+    0.01,
+    0.01
+   ],
+   [
+    0.01,
+    0.01
+   ],
+   [
+    0.01,
+    0.01
+   ],
+   [
+    0.01,
+    0.01
+   ]
+  ]
+ },
+ "completed": true,
+ "honest_accepted": 8,
+ "honest_rejected_reasons": [],
+ "observed_norms": {
+  "y1_max": 77894716,
+  "y2_max": 2992348668,
+  "p_max": 1153393432,
+  "beta1": 805305600,
+  "beta2": 412316467200,
+  "beta_p": 309237350400
+ },
+ "proof_bytes_observed_norms": 6592,
+ "tampered_y2_verdict": [
+  false,
+  [
+   "eval_y2",
+   "A2",
+   "N"
+  ]
+ ],
+ "tampered_gamma_verdict": [
+  false,
+  [
+   "gamma_const",
+   "N"
+  ]
+ ],
+ "recover_runs": [
+  {
+   "name": "below_r0",
+   "m_input": 2,
+   "status": "rank_deficient",
+   "rejected": [],
+   "layers": {
+    "s1": {
+     "status": "rank_deficient",
+     "reason": "counting: m·d=64 < K·d=96",
+     "m": 2,
+     "K": 3
+    },
+    "s2": {
+     "status": "rank_deficient",
+     "reason": "counting: m·d=64 < K·d=192",
+     "m": 2,
+     "K": 6
+    }
+   },
+   "checks": {},
+   "seconds": {
+    "verify": 0.013,
+    "solve": 0.0,
+    "self_check": 0.0
+   },
+   "wall_s": 0.01,
+   "truth": {
+    "f_equal": null,
+    "s1_equal": null,
+    "s2_equal": null
+   }
+  },
+  {
+   "name": "below_r0r1",
+   "m_input": 5,
+   "status": "rank_deficient",
+   "rejected": [],
+   "layers": {
+    "s1": {
+     "status": "recovered",
+     "m": 5,
+     "K": 3,
+     "consistent": true
+    },
+    "s2": {
+     "status": "rank_deficient",
+     "reason": "counting: m·d=160 < K·d=192",
+     "m": 5,
+     "K": 6
+    }
+   },
+   "checks": {
+    "s1_digits_in_0_delta": true,
+    "t_matches": true
+   },
+   "seconds": {
+    "verify": 0.033,
+    "solve": 0.011,
+    "self_check": 0.001
+   },
+   "wall_s": 0.05,
+   "truth": {
+    "f_equal": null,
+    "s1_equal": true,
+    "s2_equal": null
+   }
+  },
+  {
+   "name": "exactly_r0r1",
+   "m_input": 6,
+   "status": "recovered",
+   "rejected": [],
+   "layers": {
+    "s1": {
+     "status": "recovered",
+     "m": 6,
+     "K": 3,
+     "consistent": true
+    },
+    "s2": {
+     "status": "recovered",
+     "m": 6,
+     "K": 6,
+     "consistent": true
+    }
+   },
+   "checks": {
+    "s1_digits_in_0_delta": true,
+    "t_matches": true,
+    "s2_digits_in_0_delta": true,
+    "u_matches": true,
+    "padding_zero": true,
+    "A2_relation": true,
+    "transcripts_reproduced": true
+   },
+   "seconds": {
+    "verify": 0.04,
+    "solve": 0.039,
+    "self_check": 0.061
+   },
+   "wall_s": 0.14,
+   "truth": {
+    "f_equal": true,
+    "s1_equal": true,
+    "s2_equal": true
+   }
+  },
+  {
+   "name": "all_plus_tampered",
+   "m_input": 9,
+   "status": "recovered",
+   "rejected": [
+    0
+   ],
+   "layers": {
+    "s1": {
+     "status": "recovered",
+     "m": 8,
+     "K": 3,
+     "consistent": true
+    },
+    "s2": {
+     "status": "recovered",
+     "m": 8,
+     "K": 6,
+     "consistent": true
+    }
+   },
+   "checks": {
+    "s1_digits_in_0_delta": true,
+    "t_matches": true,
+    "s2_digits_in_0_delta": true,
+    "u_matches": true,
+    "padding_zero": true,
+    "A2_relation": true,
+    "transcripts_reproduced": true
+   },
+   "seconds": {
+    "verify": 0.06,
+    "solve": 0.046,
+    "self_check": 0.081
+   },
+   "wall_s": 0.19,
+   "truth": {
+    "f_equal": true,
+    "s1_equal": true,
+    "s2_equal": true
+   }
+  }
+ ],
+ "seconds_total": 0.53,
+ "peak_rss_bytes": 24903680,
+ "estimate": {
+  "ops": {
+   "commit_M": 216,
+   "prover_M_per_session": 258,
+   "prover_Z_per_session": 344064,
+   "verify_M_per_session": 125,
+   "verify_Z_per_session": 147456,
+   "solve_M": 2664
+  },
+  "calibration": {
+   "ring_mul_acc_s": 9.897332987748086e-06,
+   "ring_enc_s": 1.4458125224336981e-06,
+   "zq_op_s": 2.1089687506901102e-08
+  },
+  "sessions": 8,
+  "seconds": {
+   "commit": 0.0024501194301992653,
+   "per_session": 0.014710427933791653,
+   "per_verify": 0.004527694149790332,
+   "per_recover": 0.15035168253965675,
+   "total_with_recover_runs": 0.7215402730591595,
+   "recover_runs": 4
+  },
+  "memory_bytes": {
+   "static": 372384,
+   "per_transcript": 106152,
+   "total": 1709664
+  }
+ }
+}

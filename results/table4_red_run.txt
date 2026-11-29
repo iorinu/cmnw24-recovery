@@ -1,0 +1,442 @@
+test_center_and_norm (tests.test_ring_arith.TestRingArithmetic.test_center_and_norm) ... ERROR
+test_dot_matches_naive (tests.test_ring_arith.TestRingArithmetic.test_dot_matches_naive) ... ERROR
+test_hand_computed_product (tests.test_ring_arith.TestRingArithmetic.test_hand_computed_product) ... ERROR
+test_inverse_and_zero_divisor (tests.test_ring_arith.TestRingArithmetic.test_inverse_and_zero_divisor) ... ERROR
+test_kronecker_matches_naive (tests.test_ring_arith.TestRingArithmetic.test_kronecker_matches_naive) ... ERROR
+test_sigma_inverse_and_inner_product (tests.test_ring_arith.TestRingArithmetic.test_sigma_inverse_and_inner_product) ... ERROR
+test_small_norm_elements_are_units (tests.test_ring_arith.TestRingArithmetic.test_small_norm_elements_are_units) ... ERROR
+test_x_to_the_d_is_minus_one (tests.test_ring_arith.TestRingArithmetic.test_x_to_the_d_is_minus_one) ... ERROR
+test_other_rows_capacity (tests.test_ring_arith.TestTable4Params.test_other_rows_capacity) ... ERROR
+test_prime_choice (tests.test_ring_arith.TestTable4Params.test_prime_choice) ... ERROR
+test_rejects_bad_q (tests.test_ring_arith.TestTable4Params.test_rejects_bad_q) ... ERROR
+test_table4_row12_derived (tests.test_ring_arith.TestTable4Params.test_table4_row12_derived) ... ERROR
+test_table4_values_transcribed (tests.test_ring_arith.TestTable4Params.test_table4_values_transcribed) ... ERROR
+test_tiny_presets_valid (tests.test_ring_arith.TestTable4Params.test_tiny_presets_valid) ... ERROR
+test_commitment_relation_naive (tests.test_ring_protocol.TestCommitmentAndEvaluation.test_commitment_relation_naive) ... ERROR
+test_evaluation_is_horner (tests.test_ring_protocol.TestCommitmentAndEvaluation.test_evaluation_is_horner) ... ERROR
+test_challenge_outside_space_rejected (tests.test_ring_protocol.TestFig7.test_challenge_outside_space_rejected) ... ERROR
+test_gamma_nonconstant_coeff_tamper_rejected (tests.test_ring_protocol.TestFig7.test_gamma_nonconstant_coeff_tamper_rejected) ... ERROR
+test_honest_accepted (tests.test_ring_protocol.TestFig7.test_honest_accepted) ... ERROR
+test_malformed_rejected_without_crash (tests.test_ring_protocol.TestFig7.test_malformed_rejected_without_crash) ... ERROR
+test_message_shapes (tests.test_ring_protocol.TestFig7.test_message_shapes) ... ERROR
+test_norm_check_rejects_long_witness (tests.test_ring_protocol.TestFig7.test_norm_check_rejects_long_witness) ... ERROR
+test_tampered_challenges_rejected (tests.test_ring_protocol.TestFig7.test_tampered_challenges_rejected) ... ERROR
+test_tampered_messages_rejected (tests.test_ring_protocol.TestFig7.test_tampered_messages_rejected) ... ERROR
+test_wrong_statement_rejected (tests.test_ring_protocol.TestFig7.test_wrong_statement_rejected) ... ERROR
+test_y1_is_challenge_combination (tests.test_ring_protocol.TestFig7.test_y1_is_challenge_combination) ... ERROR
+test_full_model_at_least_y_only (tests.test_ring_recovery.TestLinearModel.test_full_model_at_least_y_only) ... ERROR
+test_rank_deficient_below_r0r1 (tests.test_ring_recovery.TestRecovery.test_rank_deficient_below_r0r1) ... ERROR
+test_recovers_exact_witness_at_r0r1 (tests.test_ring_recovery.TestRecovery.test_recovers_exact_witness_at_r0r1) ... ERROR
+test_repeated_identical_challenges_add_nothing (tests.test_ring_recovery.TestRecovery.test_repeated_identical_challenges_add_nothing) ... ERROR
+test_s1_undetermined_below_r0 (tests.test_ring_recovery.TestRecovery.test_s1_undetermined_below_r0) ... ERROR
+test_signature_public_only (tests.test_ring_recovery.TestRecovery.test_signature_public_only) ... ok
+test_tampered_transcripts_excluded (tests.test_ring_recovery.TestRecovery.test_tampered_transcripts_excluded) ... ERROR
+
+======================================================================
+ERROR: test_center_and_norm (tests.test_ring_arith.TestRingArithmetic.test_center_and_norm)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_arith.py", line 95, in test_center_and_norm
+    R = Ring(13, 4)
+        ^^^^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/cmnw24_ring/ring.py", line 6, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_dot_matches_naive (tests.test_ring_arith.TestRingArithmetic.test_dot_matches_naive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_arith.py", line 49, in test_dot_matches_naive
+    q, d = prime_5mod8_below(2**60), 32
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/cmnw24_ring/params.py", line 12, in prime_5mod8_below
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_hand_computed_product (tests.test_ring_arith.TestRingArithmetic.test_hand_computed_product)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_arith.py", line 30, in test_hand_computed_product
+    R = Ring(13, 4)
+        ^^^^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/cmnw24_ring/ring.py", line 6, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_inverse_and_zero_divisor (tests.test_ring_arith.TestRingArithmetic.test_inverse_and_zero_divisor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_arith.py", line 73, in test_inverse_and_zero_divisor
+    R = Ring(q, 4)
+        ^^^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/cmnw24_ring/ring.py", line 6, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_kronecker_matches_naive (tests.test_ring_arith.TestRingArithmetic.test_kronecker_matches_naive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_arith.py", line 40, in test_kronecker_matches_naive
+    for q, d in ((13, 4), (2**20 - 3, 8), (prime_5mod8_below(2**60), 32)):
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/cmnw24_ring/params.py", line 12, in prime_5mod8_below
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_sigma_inverse_and_inner_product (tests.test_ring_arith.TestRingArithmetic.test_sigma_inverse_and_inner_product)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_arith.py", line 61, in test_sigma_inverse_and_inner_product
+    R = Ring(q, 4)
+        ^^^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/cmnw24_ring/ring.py", line 6, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_small_norm_elements_are_units (tests.test_ring_arith.TestRingArithmetic.test_small_norm_elements_are_units)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_arith.py", line 86, in test_small_norm_elements_are_units
+    q = prime_5mod8_below(2**20)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/cmnw24_ring/params.py", line 12, in prime_5mod8_below
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_x_to_the_d_is_minus_one (tests.test_ring_arith.TestRingArithmetic.test_x_to_the_d_is_minus_one)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_arith.py", line 35, in test_x_to_the_d_is_minus_one
+    R = Ring(13, 4)
+        ^^^^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/cmnw24_ring/ring.py", line 6, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_other_rows_capacity (tests.test_ring_arith.TestTable4Params.test_other_rows_capacity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_arith.py", line 142, in test_other_rows_capacity
+    p16, p20 = table4_params(16), table4_params(20)
+               ^^^^^^^^^^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/cmnw24_ring/params.py", line 16, in table4_params
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_prime_choice (tests.test_ring_arith.TestTable4Params.test_prime_choice)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_arith.py", line 104, in test_prime_choice
+    q = prime_5mod8_below(2**60)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/cmnw24_ring/params.py", line 12, in prime_5mod8_below
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_rejects_bad_q (tests.test_ring_arith.TestTable4Params.test_rejects_bad_q)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_arith.py", line 158, in test_rejects_bad_q
+    RingParams(q=17, d=4, n=1, delta=2, kappa=1, lam=8, r0=2, r1=2, r2=2, L=8)  # 17 ≡ 1 (mod 8)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/cmnw24_ring/params.py", line 8, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_table4_row12_derived (tests.test_ring_arith.TestTable4Params.test_table4_row12_derived)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_arith.py", line 123, in test_table4_row12_derived
+    p = table4_params(12)
+        ^^^^^^^^^^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/cmnw24_ring/params.py", line 16, in table4_params
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_table4_values_transcribed (tests.test_ring_arith.TestTable4Params.test_table4_values_transcribed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_arith.py", line 115, in test_table4_values_transcribed
+    TABLE4[12],
+    ~~~~~~^^^^
+KeyError: 12
+
+======================================================================
+ERROR: test_tiny_presets_valid (tests.test_ring_arith.TestTable4Params.test_tiny_presets_valid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_arith.py", line 152, in test_tiny_presets_valid
+    for name, p in tiny_presets().items():
+                   ^^^^^^^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/cmnw24_ring/params.py", line 20, in tiny_presets
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_commitment_relation_naive (tests.test_ring_protocol.TestCommitmentAndEvaluation.test_commitment_relation_naive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_protocol.py", line 45, in test_commitment_relation_naive
+    for p in params():
+             ^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_protocol.py", line 39, in params
+    return list(tiny_presets().values())
+                ^^^^^^^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/cmnw24_ring/params.py", line 20, in tiny_presets
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_evaluation_is_horner (tests.test_ring_protocol.TestCommitmentAndEvaluation.test_evaluation_is_horner)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_protocol.py", line 73, in test_evaluation_is_horner
+    for p in params():
+             ^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_protocol.py", line 39, in params
+    return list(tiny_presets().values())
+                ^^^^^^^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/cmnw24_ring/params.py", line 20, in tiny_presets
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_challenge_outside_space_rejected (tests.test_ring_protocol.TestFig7.test_challenge_outside_space_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_protocol.py", line 85, in setUp
+    for p in params():
+             ^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_protocol.py", line 39, in params
+    return list(tiny_presets().values())
+                ^^^^^^^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/cmnw24_ring/params.py", line 20, in tiny_presets
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_gamma_nonconstant_coeff_tamper_rejected (tests.test_ring_protocol.TestFig7.test_gamma_nonconstant_coeff_tamper_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_protocol.py", line 85, in setUp
+    for p in params():
+             ^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_protocol.py", line 39, in params
+    return list(tiny_presets().values())
+                ^^^^^^^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/cmnw24_ring/params.py", line 20, in tiny_presets
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_honest_accepted (tests.test_ring_protocol.TestFig7.test_honest_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_protocol.py", line 85, in setUp
+    for p in params():
+             ^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_protocol.py", line 39, in params
+    return list(tiny_presets().values())
+                ^^^^^^^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/cmnw24_ring/params.py", line 20, in tiny_presets
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_malformed_rejected_without_crash (tests.test_ring_protocol.TestFig7.test_malformed_rejected_without_crash)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_protocol.py", line 85, in setUp
+    for p in params():
+             ^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_protocol.py", line 39, in params
+    return list(tiny_presets().values())
+                ^^^^^^^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/cmnw24_ring/params.py", line 20, in tiny_presets
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_message_shapes (tests.test_ring_protocol.TestFig7.test_message_shapes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_protocol.py", line 85, in setUp
+    for p in params():
+             ^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_protocol.py", line 39, in params
+    return list(tiny_presets().values())
+                ^^^^^^^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/cmnw24_ring/params.py", line 20, in tiny_presets
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_norm_check_rejects_long_witness (tests.test_ring_protocol.TestFig7.test_norm_check_rejects_long_witness)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_protocol.py", line 85, in setUp
+    for p in params():
+             ^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_protocol.py", line 39, in params
+    return list(tiny_presets().values())
+                ^^^^^^^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/cmnw24_ring/params.py", line 20, in tiny_presets
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_tampered_challenges_rejected (tests.test_ring_protocol.TestFig7.test_tampered_challenges_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_protocol.py", line 85, in setUp
+    for p in params():
+             ^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_protocol.py", line 39, in params
+    return list(tiny_presets().values())
+                ^^^^^^^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/cmnw24_ring/params.py", line 20, in tiny_presets
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_tampered_messages_rejected (tests.test_ring_protocol.TestFig7.test_tampered_messages_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_protocol.py", line 85, in setUp
+    for p in params():
+             ^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_protocol.py", line 39, in params
+    return list(tiny_presets().values())
+                ^^^^^^^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/cmnw24_ring/params.py", line 20, in tiny_presets
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_wrong_statement_rejected (tests.test_ring_protocol.TestFig7.test_wrong_statement_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_protocol.py", line 85, in setUp
+    for p in params():
+             ^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_protocol.py", line 39, in params
+    return list(tiny_presets().values())
+                ^^^^^^^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/cmnw24_ring/params.py", line 20, in tiny_presets
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_y1_is_challenge_combination (tests.test_ring_protocol.TestFig7.test_y1_is_challenge_combination)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_protocol.py", line 85, in setUp
+    for p in params():
+             ^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_protocol.py", line 39, in params
+    return list(tiny_presets().values())
+                ^^^^^^^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/cmnw24_ring/params.py", line 20, in tiny_presets
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_full_model_at_least_y_only (tests.test_ring_recovery.TestLinearModel.test_full_model_at_least_y_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_recovery.py", line 97, in test_full_model_at_least_y_only
+    p = params()[0]
+        ^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_recovery.py", line 15, in params
+    return list(tiny_presets().values())
+                ^^^^^^^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/cmnw24_ring/params.py", line 20, in tiny_presets
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_rank_deficient_below_r0r1 (tests.test_ring_recovery.TestRecovery.test_rank_deficient_below_r0r1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_recovery.py", line 46, in test_rank_deficient_below_r0r1
+    for p in params():
+             ^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_recovery.py", line 15, in params
+    return list(tiny_presets().values())
+                ^^^^^^^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/cmnw24_ring/params.py", line 20, in tiny_presets
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_recovers_exact_witness_at_r0r1 (tests.test_ring_recovery.TestRecovery.test_recovers_exact_witness_at_r0r1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_recovery.py", line 31, in test_recovers_exact_witness_at_r0r1
+    for p in params():
+             ^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_recovery.py", line 15, in params
+    return list(tiny_presets().values())
+                ^^^^^^^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/cmnw24_ring/params.py", line 20, in tiny_presets
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_repeated_identical_challenges_add_nothing (tests.test_ring_recovery.TestRecovery.test_repeated_identical_challenges_add_nothing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_recovery.py", line 83, in test_repeated_identical_challenges_add_nothing
+    p = params()[0]
+        ^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_recovery.py", line 15, in params
+    return list(tiny_presets().values())
+                ^^^^^^^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/cmnw24_ring/params.py", line 20, in tiny_presets
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_s1_undetermined_below_r0 (tests.test_ring_recovery.TestRecovery.test_s1_undetermined_below_r0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_recovery.py", line 58, in test_s1_undetermined_below_r0
+    for p in params():
+             ^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_recovery.py", line 15, in params
+    return list(tiny_presets().values())
+                ^^^^^^^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/cmnw24_ring/params.py", line 20, in tiny_presets
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_tampered_transcripts_excluded (tests.test_ring_recovery.TestRecovery.test_tampered_transcripts_excluded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_recovery.py", line 67, in test_tampered_transcripts_excluded
+    for p in params():
+             ^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/tests/test_ring_recovery.py", line 15, in params
+    return list(tiny_presets().values())
+                ^^^^^^^^^^^^^^
+  File "/Users/iori/lectures/pbl/datatokuron/cmnw24-recovery/cmnw24_ring/params.py", line 20, in tiny_presets
+    raise NotImplementedError
+NotImplementedError
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.002s
+
+FAILED (errors=32)
