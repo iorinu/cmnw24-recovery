@@ -108,6 +108,8 @@ def cmd_scale(a):
     p = all_presets()[a.preset]
     require_runnable(p)  # 見積もり（校正の実測を含む）より前に拒否する
     check_out(a.out)
+    if a.backend == 'cuda':
+        return cmd_cuda(a, p, pilot=False)
     m = p.r0 * p.r1 + a.extra
     e = estimate(p, m)
     print(f"[見積もり] 予測 {e['seconds']['total_with_recover_runs']:.0f}s, "
@@ -129,10 +131,31 @@ def cmd_scale(a):
     save(res, a.out)
 
 
+def cmd_cuda(a, p=None, pilot=True):
+    p = p or all_presets()[a.preset]
+    require_runnable(p)
+    check_out(a.out)
+    if not a.out:
+        sys.exit('CUDA 実験は強制終了時の進捗を残すため --out が必要')
+    if a.backend != 'cuda':
+        sys.exit('pilot は --backend cuda を指定する')
+    sessions = a.sessions if pilot else p.r0*p.r1+a.extra
+    try:
+        # optional 依存は CUDA を明示的に要求したときだけ読み込む。
+        from .cuda_experiments import run_cuda
+        result = run_cuda(p,a.seed,sessions,a.budget,a.mem_gb,a.gpu_gb,a.out,pilot=pilot)
+    except ImportError as exc:
+        sys.exit(f'CUDA optional 依存が不足しています。uv sync --extra gpu を実行してください: {exc}')
+    except (RuntimeError,ValueError) as exc:
+        sys.exit(f'CUDA 実験を開始/継続できません: {exc}')
+    if not result['completed']:
+        sys.exit(f"未達: {result.get('aborted',result.get('error'))}")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="cmnw24_ring", description="CMNW24 Appendix A（Table 4）方式の反復観測による復元実験")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name, fn in (("params", cmd_params), ("estimate", cmd_estimate), ("small", cmd_small), ("scale", cmd_scale)):
+    for name, fn in (("params", cmd_params), ("estimate", cmd_estimate), ("small", cmd_small), ("scale", cmd_scale), ('pilot', cmd_cuda)):
         sp = sub.add_parser(name)
         sp.add_argument("--preset", required=True, choices=sorted(all_presets()))
         sp.add_argument("--out", help="結果 JSON の保存先（リポジトリ内・新規ファイルのみ）")
@@ -143,11 +166,15 @@ def main(argv=None):
             sp.add_argument("--seed", type=int, default=0)
             sp.add_argument("--seeds", type=int, default=10)
             sp.add_argument("--no-oracle", action="store_true")
-        if name == "scale":
+        if name in ('scale','pilot'):
+            sp.add_argument('--backend', choices=('cpu','cuda'), default='cpu')
+            sp.add_argument('--gpu-gb', type=float, default=5, help='CUDA allocator pool 上限（GiB）')
             sp.add_argument("--seed", type=int, default=0)
             sp.add_argument("--extra", type=int, default=2, help="r0 r1 件に追加して観測する件数")
-            sp.add_argument("--budget", type=float, default=1800, help="時間上限（秒）")
-            sp.add_argument("--mem-gb", type=float, default=4, help="メモリ上限（GiB, ソフト上限）")
+            sp.add_argument("--budget", type=float, default=600 if name=='pilot' else 1800, help="時間上限（秒）")
+            sp.add_argument("--mem-gb", type=float, default=16 if name=='pilot' else 4, help="メモリ上限（GiB, ソフト上限）")
+        if name=='pilot':
+            sp.add_argument('--sessions',type=int,default=1,help='実寸の証明+検証セッション数（1〜3）')
     a = ap.parse_args(argv)
     a.fn(a)
 

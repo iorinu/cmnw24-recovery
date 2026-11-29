@@ -3,8 +3,14 @@ name = "cmnw24-recovery"
 version = "0.1.0"
 description = "CMNW24 §5.1 (Fig. 6) 基本対話型評価証明の反復観測による witness 復元実験"
 requires-python = ">=3.11"
-# 標準ライブラリのみで動かす（外部依存なし）
+# 既定の CPU 経路は標準ライブラリのみ。CUDA は optional gpu extra で導入する。
 dependencies = []
+
+[project.optional-dependencies]
+gpu = [
+    "cupy-cuda12x>=14.2.0",
+    "numpy>=1.26",
+]
 
 [tool.uv]
 # パッケージとしてビルドせず、`uv run python -m ...` で直接実行する
