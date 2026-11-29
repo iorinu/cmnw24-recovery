@@ -271,6 +271,15 @@ uv run --offline python -m cmnw24_ring.cli scale --preset table4-12 --budget 500
 - 調整プリセットのラベルは `table4-16-adjusted-n71` で、表の列のラベル `table4-L2^16` とは区別した。
 - `params` の出力には、表の値を表す `table4` キーを付けない。代わりに `adjusted_from_table4` を付け、`is_table4_value: false`・`security_evaluated: false`・論文の列の値・差分を記録する。`scale` の結果 JSON にも同じ情報が入る。
 - `estimate` は「論文 Table 4 の値ではない（n: 69 → 71）」と表示する。
+- `estimate --out` で保存する JSON には、`preset`（プリセット名）・`params`（全パラメータと導出値）・`inputs`（セッション数・recover 回数）・`provenance`（`kind` が `table4` / `adjusted_table4` / `small` / `mid` / `custom`、`is_table4_value`）を付ける。調整プリセットには `adjusted_from_table4`（差分）を、表の列には `table4_row` を付ける。値がどのプリセットとも一致しない設定は、ラベルに関係なく `custom` とする（`tests/test_estimate_provenance.py`）。
+- **`provenance.kind = "table4"` と `is_table4_value: true` が意味するのは、「Table 4 の列に載っているパラメータ（L, log q, d, n, α, κ, l, r0, r1, r2）と値が一致するプリセット」であることだけである。** 論文の方式を再現したことも、全値を再現したことも意味しない。
+  - q・δ・β は表にないため、この実験で選んだ（§2, §5）。λ=128 は表題から取った。
+  - HNF 最適化と A.3 の確率的なノルム上限は実装していない。証明サイズも表と一致しない（L=2^12 で 204.1 KiB と 185KB）。
+  - 安全性（hiding、知識健全性、MSIS の困難性）は、表の列と一致するプリセットでも調整プリセットでも評価していない。
+  - この範囲は JSON でも読み取れる。どの `provenance` にも `is_table4_value_scope: "table4_listed_params_only"` を付ける。`table4` と `adjusted_table4` には次の 2 つも付ける。
+    - `table4_listed_params`：列挙パラメータごとの表の値・実際の値・一致したか
+    - `table4_scope`：この実験で選んだ値（`chosen_by_this_experiment`）、`paper_optimizations_implemented: false`、`full_reproduction: false`、`security_evaluated: false` など
+  - `adjusted_from_table4` にも `is_table4_value_scope` を付ける。ただし既存の `results/params_table4-16-adjusted-n71.json` はこのキーを追加する前に保存したもので、上書きしていない。
 
 ### 8.1 実際の値と論文との違い（`results/params_table4-16-adjusted-n71.json`）
 
@@ -320,6 +329,8 @@ uv run --offline python -m cmnw24_ring.cli scale --preset table4-12 --budget 500
 ### 8.4 見積もり（実規模の実験は未実施）
 
 実規模の `scale` は今回は実行していない。`estimate` の結果（`results/estimate_table4-16-adjusted-n71.json`、この Mac で実測した単価 × 演算回数）は次のとおり。
+
+> この JSON は出自情報を追加する前に保存したもので、`preset`・`params`・`adjusted_from_table4` を含まない（上書きはしていない）。内容は `table4-16-adjusted-n71`（n=71、論文値ではない）の見積もりである。
 
 | 項目 | 予測値 |
 |---|---|

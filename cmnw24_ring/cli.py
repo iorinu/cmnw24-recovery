@@ -65,6 +65,7 @@ def cmd_params(a):
 
 def cmd_estimate(a):
     p = all_presets()[a.preset]
+    check_out(a.out)  # 既存の結果 JSON を指していたら校正（実測）より前に止める
     m = a.sessions or p.r0 * p.r1 + 2
     e = estimate(p, m)
     sec, mem = e["seconds"], e["memory_bytes"]
