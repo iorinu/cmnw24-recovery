@@ -1,0 +1,27 @@
+{
+  "result": "results/table4_cuda_L20_seed0_full_v1.json",
+  "branch": "feat/table4-l20-cuda",
+  "base_commit": "4ca51c8fbfc108bd64e6472d876d5476abcfb7dc",
+  "uncommitted_implementation": true,
+  "source_capture_stage": "during observation generation; implementation frozen before launch",
+  "command": "uv run --offline --extra gpu python -m cmnw24_ring.cli scale --preset table4-20 --backend cuda --extra 2 --seed 0 --budget 7200 --mem-gb 16 --gpu-gb 5 --out results/table4_cuda_L20_seed0_full_v1.json",
+  "python": "3.11.15",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "source_sha256": {
+    "cmnw24_ring/__init__.py": "d7f48d6c1dd9bdda56613dd8a5da894d636bde83d43eeb6f0e934555a23d532b",
+    "cmnw24_ring/cli.py": "91ae23ac0a28c1520bdd2e510959317af65d43ae4b5f2e6cc150f330753a8562",
+    "cmnw24_ring/cuda_backend.py": "08654a5402678c484ea0973b738690d72a3af1a0c2b93d8e50fe7528d41d7d03",
+    "cmnw24_ring/cuda_experiments.py": "61c1ab1b30f4d824d70844eb04ccb1e4c222e26efb0d2e3fd813b52df16c1ca4",
+    "cmnw24_ring/experiments.py": "a07184d48341c3e802120016ce4e61b002e3b663245bb346dad59f91175d9c19",
+    "cmnw24_ring/oracle.py": "9a7ddd8e629ae87c76fb13e3548791b68642748573441ae78d96f0393f329e42",
+    "cmnw24_ring/packed.py": "91ab12074dfc6c4c63c6b8eb6c830319a9ec909fafd3b722d73e14cdd0dde402",
+    "cmnw24_ring/packed_kernels.py": "b4593faefe08dc87cbe54347ebe2edb5a2fe188e542ef7c31a45a70b04fb22ee",
+    "cmnw24_ring/params.py": "2ec1116d5e82e28db8772554e0c1053a021dec0ce7202f8f2827bf027d5ab55c",
+    "cmnw24_ring/recovery.py": "f1b5dfe3bf301a436b14a1e91ee7bd6cff570e0d681669d9b7b33aa035c58bb7",
+    "cmnw24_ring/ring.py": "4bbdfd5a640194a7e43e7f9c5094eff681061a46b57109e44a7669237f7ac15b",
+    "cmnw24_ring/scheme.py": "6cf8e96efbe257a147fc784e5d0fcbf40d1be2ff600b0b7ba6964181fcc8d140",
+    "cmnw24_recovery/field.py": "d9bfa4696e830d9f677bb81b1770f6964d66d452e8f86c7c0047ecdd9284007d",
+    "pyproject.toml": "98b9c7c879f4608cf8e0effa5ab5f7332db1897257455ab1f1cfe39d0152092e",
+    "uv.lock": "70eed07ba3011bb56e2517da6df7f21cdadbd96032f2e1b889bb77cd0ca011f1"
+  }
+}

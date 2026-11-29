@@ -7,6 +7,8 @@ CMNW24（Cini–Malavolta–Nguyen–Wee, CRYPTO 2024）の §4 のコミット�
 > - 実装は研究用の試作で、安全なパラメータ選択・定数時間実装・暗号学的乱数を使っていない。**実運用には使えない**。
 > - 論文は hiding を要求していない（§2.1「we do not require hiding」）。また y_0 = s_0 は平文で送られる。したがって本実験は「論文が主張した安全性の破り」ではない。反復した対話型証明が公開評価値の他にどれだけの情報を与えるかを測ったものである。
 
+Appendix A / Table 4 の別実装は [`docs/table4-experiment.md`](docs/table4-experiment.md) を参照。optional CuPy/CUDA backend で packed 配列による証明・独立検証・公開復元を行い、**実寸 L=2^20 の seed 0、全814セッションの復元実験が完了**した（同ドキュメント §9）。既定の CPU 経路は標準ライブラリだけで動く。
+
 ---
 
 ## 1. 結論（現存の結果 JSON に基づく）
@@ -21,6 +23,7 @@ CMNW24（Cini–Malavolta–Nguyen–Wee, CRYPTO 2024）の §4 のコミット�
 | L15-r32-a4 | 2^15 | 1088 | 1024 件目でフルランク・復元 | すべて一致 | `results/scale_L15-r32-a4.json` |
 | L15-r16-k8 | 2^15 | — | **未達**（実行がプロセスごと強制終了され、JSON なし） | — | 見積もりのみ `results/estimate_L15-r16-k8.json` |
 | L15-r8-l4 | 2^15 | — | **未実施**（見積もりのみ） | — | `results/estimate_L15-r8-l4.json` |
+| **Table 4 L=2^20 CUDA seed 0** | **2^20 R_q 元** | **814** | **812 件で復元**（28件不足、811件はs1のみ） | **s1, s2, f が完全一致、自己検査7項目成功** | `results/table4_cuda_L20_seed0_full_v1.json` |
 
 - 大規模の 4 実験すべてで、観測 1088 件（または 128・320 件）に検証で拒否されたものはなかった（`rejected = 0`）。復元後に次の 2 つの自己検査を行い、どちらも成功した。
   - 関係 R_{ℓ,β} が成り立つこと（`relation_holds`）
@@ -32,6 +35,8 @@ CMNW24（Cini–Malavolta–Nguyen–Wee, CRYPTO 2024）の §4 のコミット�
   - L15-r32-a4 では時間短縮のためこの確認を省いた（`--no-deficient`）。
 - L=2^15（r=32, α=3）の所要時間：セッション生成 2.8 s、掃き出し 31.3 s、自己検査 2.9 s、ランク不足確認を含めた合計 67.7 s。
 - 構造化解法で観測された「最低何件必要か」は、下の計数下界 r^ℓ と一致した。この r^ℓ は、y のみを使う本手法の設計行列がフルランクになるための必要条件である。秘密の復元一般に必要な件数の下界ではない。v_i などほかの公開情報や非線形条件も使えば、より少ない件数で決まる可能性は否定できない（§4「線形モデルの限界」）。また、これは各シード 1 回ずつの観測で、一般に r^ℓ 件で必ず足りるという意味でもない。小規模ではシードによって r^ℓ より多く必要だった（tiny で 4〜15 件）。
+- L=2^20 の結果は CUDA 版の**1シードのみ**。ここでの y のみの計数境界812件はこの構造化解法の必要条件であり、公開情報全体を使った復元の一般的な最小件数を示さない。
+- CUDA 版は CPU 版と疑似乱数系列が異なる。論文 Table 4 の厳密再現・安全性評価（hiding、知識健全性、MSIS）は主張しない。HNF 最適化と Fiat–Shamir も対象外。
 
 ## 2. 対象方式とパラメータの定義（論文 §3–5 を照合済み）
 
@@ -186,7 +191,7 @@ uv run --offline python -m cmnw24_recovery.cli scale --preset L15-r32-a4 --budge
 - L15-r8-l4（設計行列 4096 列）は見積もりのみで、実行していない。
 - 完全線形モデルが構造化解法より少ない件数で f を決める設定が存在するかは、未判定である（小規模の今回のシードでは見られなかった）。
 - 非線形条件（桁制約・ノルム）を使った復元の可能性は未検討である。
-- Appendix A の方式、Fiat–Shamir 版、Table 4/5 の条件での復元実験は行っていない。今回の結果をそれらに外挿する根拠はない。
+- 本文の基本方式の結果を Appendix A・Table 4/5 に外挿する根拠はない。Appendix A の別実装と CUDA 実験は `docs/table4-experiment.md` を参照。Fiat–Shamir 版・Table 5 の実験は行っていない。
 - 大規模は各設定 1 シードのみで、必要件数の分布は測っていない。
 - 作業中に一度、作業ディレクトリ外の `/tmp/rec_backup.py` に一時ファイルを作ってしまった。すぐに削除し、存在しないことを確認している。
 
@@ -194,7 +199,7 @@ uv run --offline python -m cmnw24_recovery.cli scale --preset L15-r32-a4 --budge
 
 ```
 README.md                    このファイル
-pyproject.toml, uv.lock      uv 用（依存なし）
+pyproject.toml, uv.lock      uv 用（既定依存なし、optional gpu extra あり）
 cmnw24_recovery/field.py     F_q 演算、素数判定、逐次掃き出し
 cmnw24_recovery/kron.py      Kronecker 型写像、gadget
 cmnw24_recovery/params.py    パラメータ・次元・論文式の照合

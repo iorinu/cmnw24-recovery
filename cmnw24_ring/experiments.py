@@ -56,8 +56,6 @@ def budget(seconds: float | None, mem_bytes: int | None):
 
     old_alrm = signal.signal(signal.SIGALRM, on_alarm)
     old_usr1 = signal.signal(signal.SIGUSR1, on_usr1)
-    if seconds:
-        signal.setitimer(signal.ITIMER_REAL, seconds)
 
     def watch():
         while not stop.wait(0.1):
@@ -66,8 +64,11 @@ def budget(seconds: float | None, mem_bytes: int | None):
                 return
 
     th = threading.Thread(target=watch, daemon=True)
-    th.start()
     try:
+        # タイマーを設定した直後（yield 前）に期限切れになっても finally で復旧する。
+        th.start()
+        if seconds:
+            signal.setitimer(signal.ITIMER_REAL, seconds)
         yield
     finally:
         stop.set()

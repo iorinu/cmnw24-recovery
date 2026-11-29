@@ -1,0 +1,304 @@
+{
+ "completed": true,
+ "mode": "scale",
+ "params": {
+  "label": "mid-d32",
+  "q": 1152921504606846869,
+  "q_bits": 60,
+  "q_mod_8": 5,
+  "d": 32,
+  "n": 2,
+  "delta": 1048576,
+  "alpha": 3,
+  "kappa": 8,
+  "lambda": 128,
+  "l": 3,
+  "r0": 3,
+  "r1": 2,
+  "r2": 2,
+  "L": 24,
+  "capacity": 24,
+  "padding": 0,
+  "beta": 1048575,
+  "beta1": 805305600,
+  "beta2": 412316467200,
+  "beta_p": 309237350400,
+  "checks": {
+   "q_prime_5mod8": true,
+   "kappa_lt_sqrt_q_over_8": true,
+   "beta1_lt_q_half": true,
+   "beta2_lt_q_half": true,
+   "beta_p_lt_q_half": true,
+   "capacity_ge_L": true
+  },
+  "dims": {
+   "A1": [
+    2,
+    12
+   ],
+   "A2": [
+    2,
+    12
+   ],
+   "t": 6,
+   "s1": 36,
+   "s2": 72,
+   "f": 24,
+   "x0": 3,
+   "x1": 2,
+   "x2": 4,
+   "v0": 3,
+   "y1": 12,
+   "e": 24,
+   "v1": 2,
+   "P": [
+    128,
+    384
+   ],
+   "p": 256,
+   "B": [
+    3,
+    128
+   ],
+   "gamma": 6,
+   "y2": 12
+  },
+  "commitment_bytes": 1440,
+  "proof_bytes_lemma5_bounds": 7328,
+  "soundness_error_log2": -118.19148860249742
+ },
+ "seed": 0,
+ "sessions_planned": 8,
+ "memory_plan": {
+  "host_peak_bytes": 537246720,
+  "gpu_peak_bytes": 268579840,
+  "packed_A_bytes": 12288,
+  "witness_bytes": 33792,
+  "observation_rhs_bytes": 49152,
+  "projection_one_session_bytes": 49152,
+  "augmented_inverse_bytes": 28672,
+  "memory_model": "conservative-live-arrays; allocator pool capped separately; soft host RSS cap"
+ },
+ "budget": {
+  "seconds": 120.0,
+  "host_gib": 2.0,
+  "gpu_pool_gib": 1.0
+ },
+ "rng": {
+  "generator": "NumPy PCG64 + Generator.integers rejection sampling",
+  "numpy": "2.4.6",
+  "python": "3.11.15",
+  "instance_seed": 0,
+  "session_seed_rule": "seed + 1 + session_index",
+  "projection": "public uint64 seed -> random.Random(seed).randbytes -> CHI_TABLE; -1:1/4,0:1/2,1:1/4",
+  "sequence_matches_cpu": false
+ },
+ "stages": {
+  "instance_s": 0.03433517700000266
+ },
+ "device": {
+  "backend": "cupy-rawkernel-exact-pseudo-mersenne",
+  "device_name": "NVIDIA GeForce RTX 5060",
+  "device_id": 0,
+  "q": 1152921504606846869,
+  "q_bits": 60,
+  "free_bytes_before": 7361003520,
+  "total_bytes": 8546484224,
+  "cupy": "14.2.0",
+  "cuda_runtime": 12090
+ },
+ "benchmark": {
+  "shape": [
+   8,
+   32,
+   8,
+   32
+  ],
+  "exact_equal": true,
+  "cpu_s": 0.03768977300001097,
+  "gpu_resident_s": 0.000235127999985707,
+  "gpu_including_transfer_s": 0.0005177870000352414,
+  "resident_speedup": 160.29470332032793,
+  "transfer_speedup": 72.79011060039312
+ },
+ "sessions": [
+  {
+   "prove_s": 0.017397560000063095,
+   "verify_s": 0.044746295999857466
+  },
+  {
+   "prove_s": 0.0038192540000636654,
+   "verify_s": 0.005049870999982886
+  },
+  {
+   "prove_s": 0.0031832370000302035,
+   "verify_s": 0.01159320800002206
+  },
+  {
+   "prove_s": 0.002563817000009294,
+   "verify_s": 0.010301557000047978
+  },
+  {
+   "prove_s": 0.002337766999971791,
+   "verify_s": 0.00544898800012561
+  },
+  {
+   "prove_s": 0.0023841069998979947,
+   "verify_s": 0.005747592000034274
+  },
+  {
+   "prove_s": 0.0030071119999774965,
+   "verify_s": 0.005199417000085305
+  },
+  {
+   "prove_s": 0.0026294520000647026,
+   "verify_s": 0.010725139999976818
+  }
+ ],
+ "tampered_y2": [
+  false,
+  [
+   "eval_y2",
+   "A2",
+   "N"
+  ]
+ ],
+ "tampered_gamma": [
+  false,
+  [
+   "gamma_const",
+   "N"
+  ]
+ ],
+ "recover_runs": [
+  {
+   "name": "below_r0",
+   "status": "rank_deficient",
+   "layers": {
+    "s1": {
+     "status": "rank_deficient",
+     "reason": "counting",
+     "m": 2,
+     "K": 3
+    },
+    "s2": {
+     "status": "rank_deficient",
+     "reason": "counting",
+     "m": 2,
+     "K": 6
+    }
+   },
+   "checks": {},
+   "rejected": [],
+   "truth": {
+    "s1": null,
+    "s2": null,
+    "f": null
+   },
+   "seconds": 0.017857294999885198
+  },
+  {
+   "name": "below_r0r1",
+   "status": "rank_deficient",
+   "layers": {
+    "s1": {
+     "status": "recovered",
+     "m": 5,
+     "K": 3,
+     "consistent": true
+    },
+    "s2": {
+     "status": "rank_deficient",
+     "reason": "counting",
+     "m": 5,
+     "K": 6
+    }
+   },
+   "checks": {
+    "s1_digits_in_0_delta": true,
+    "t_matches": true
+   },
+   "rejected": [],
+   "truth": {
+    "s1": true,
+    "s2": null,
+    "f": null
+   },
+   "seconds": 5.8650502749999305
+  },
+  {
+   "name": "exactly_r0r1",
+   "status": "recovered",
+   "layers": {
+    "s1": {
+     "status": "recovered",
+     "m": 6,
+     "K": 3,
+     "consistent": true
+    },
+    "s2": {
+     "status": "recovered",
+     "m": 6,
+     "K": 6,
+     "consistent": true
+    }
+   },
+   "checks": {
+    "s1_digits_in_0_delta": true,
+    "t_matches": true,
+    "s2_digits_in_0_delta": true,
+    "u_matches": true,
+    "padding_zero": true,
+    "A2_relation": true,
+    "transcripts_reproduced": true
+   },
+   "rejected": [],
+   "truth": {
+    "s1": true,
+    "s2": true,
+    "f": true
+   },
+   "seconds": 2.8674310549999973
+  },
+  {
+   "name": "all_plus_tampered",
+   "status": "recovered",
+   "layers": {
+    "s1": {
+     "status": "recovered",
+     "m": 8,
+     "K": 3,
+     "consistent": true
+    },
+    "s2": {
+     "status": "recovered",
+     "m": 8,
+     "K": 6,
+     "consistent": true
+    }
+   },
+   "checks": {
+    "s1_digits_in_0_delta": true,
+    "t_matches": true,
+    "s2_digits_in_0_delta": true,
+    "u_matches": true,
+    "padding_zero": true,
+    "A2_relation": true,
+    "transcripts_reproduced": true
+   },
+   "rejected": [
+    0
+   ],
+   "truth": {
+    "s1": true,
+    "s2": true,
+    "f": true
+   },
+   "seconds": 0.17524492899997313
+  }
+ ],
+ "full_experiment_completed": true,
+ "seconds_total": 9.700006116000168,
+ "peak_rss_bytes": 653524992,
+ "gpu_pool_bytes_at_end": 294912
+}

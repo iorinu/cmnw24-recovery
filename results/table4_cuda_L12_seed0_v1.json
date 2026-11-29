@@ -1,0 +1,399 @@
+{
+ "completed": true,
+ "mode": "scale",
+ "params": {
+  "label": "table4-L2^12",
+  "q": 1152921504606846869,
+  "q_bits": 60,
+  "q_mod_8": 5,
+  "d": 32,
+  "n": 76,
+  "delta": 1048576,
+  "alpha": 3,
+  "kappa": 8,
+  "lambda": 128,
+  "l": 3,
+  "r0": 6,
+  "r1": 3,
+  "r2": 3,
+  "L": 4096,
+  "capacity": 4104,
+  "padding": 8,
+  "beta": 1048575,
+  "beta1": 1610611200,
+  "beta2": 1236949401600,
+  "beta_p": 35253057945600,
+  "checks": {
+   "q_prime_5mod8": true,
+   "kappa_lt_sqrt_q_over_8": true,
+   "beta1_lt_q_half": true,
+   "beta2_lt_q_half": true,
+   "beta_p_lt_q_half": true,
+   "capacity_ge_L": true
+  },
+  "dims": {
+   "A1": [
+    76,
+    684
+   ],
+   "A2": [
+    76,
+    684
+   ],
+   "t": 456,
+   "s1": 4104,
+   "s2": 12312,
+   "f": 4104,
+   "x0": 6,
+   "x1": 3,
+   "x2": 228,
+   "v0": 6,
+   "y1": 684,
+   "e": 2052,
+   "v1": 3,
+   "P": [
+    128,
+    21888
+   ],
+   "p": 384,
+   "B": [
+    3,
+    128
+   ],
+   "gamma": 9,
+   "y2": 684
+  },
+  "commitment_bytes": 109440,
+  "proof_bytes_lemma5_bounds": 209040,
+  "soundness_error_log2": -112.57789273464991
+ },
+ "seed": 0,
+ "sessions_planned": 20,
+ "memory_plan": {
+  "host_peak_bytes": 618925056,
+  "gpu_peak_bytes": 335325184,
+  "packed_A_bytes": 26615808,
+  "witness_bytes": 5253120,
+  "observation_rhs_bytes": 7004160,
+  "projection_one_session_bytes": 2801664,
+  "augmented_inverse_bytes": 194560,
+  "memory_model": "conservative-live-arrays; allocator pool capped separately; soft host RSS cap"
+ },
+ "budget": {
+  "seconds": 120.0,
+  "host_gib": 4.0,
+  "gpu_pool_gib": 2.0
+ },
+ "rng": {
+  "generator": "NumPy PCG64 + Generator.integers rejection sampling",
+  "numpy": "2.4.6",
+  "python": "3.11.15",
+  "instance_seed": 0,
+  "session_seed_rule": "seed + 1 + session_index",
+  "projection": "public uint64 seed -> random.Random(seed).randbytes -> CHI_TABLE; -1:1/4,0:1/2,1:1/4",
+  "sequence_matches_cpu": false
+ },
+ "stages": {
+  "instance_s": 0.18600476599999638
+ },
+ "table4_row": {
+  "L": 4096,
+  "log_q": 60,
+  "d": 32,
+  "n": 76,
+  "alpha": 3,
+  "kappa": 8,
+  "l": 3,
+  "r0": 6,
+  "r1": 3,
+  "r2": 3,
+  "commitment_kb": 106,
+  "proof_kb": 185
+ },
+ "device": {
+  "backend": "cupy-rawkernel-exact-pseudo-mersenne",
+  "device_name": "NVIDIA GeForce RTX 5060",
+  "device_id": 0,
+  "q": 1152921504606846869,
+  "q_bits": 60,
+  "free_bytes_before": 7361003520,
+  "total_bytes": 8546484224,
+  "cupy": "14.2.0",
+  "cuda_runtime": 12090
+ },
+ "benchmark": {
+  "shape": [
+   8,
+   32,
+   8,
+   32
+  ],
+  "exact_equal": true,
+  "cpu_s": 0.03984933599986107,
+  "gpu_resident_s": 0.0002725989997998113,
+  "gpu_including_transfer_s": 0.0006008630000451376,
+  "resident_speedup": 146.18298683826887,
+  "transfer_speedup": 66.32016948433758
+ },
+ "sessions": [
+  {
+   "prove_s": 0.03906787199980499,
+   "verify_s": 0.15905364400009603
+  },
+  {
+   "prove_s": 0.02292500199996539,
+   "verify_s": 0.03435300199998892
+  },
+  {
+   "prove_s": 0.02110972400009814,
+   "verify_s": 0.03401100099995347
+  },
+  {
+   "prove_s": 0.021638965999954962,
+   "verify_s": 0.037276236000025165
+  },
+  {
+   "prove_s": 0.02129288300011467,
+   "verify_s": 0.033078445999990436
+  },
+  {
+   "prove_s": 0.020286032000058185,
+   "verify_s": 0.035533324999960314
+  },
+  {
+   "prove_s": 0.02189134099990042,
+   "verify_s": 0.03461474499999895
+  },
+  {
+   "prove_s": 0.02166274199998952,
+   "verify_s": 0.034897702999842295
+  },
+  {
+   "prove_s": 0.02091254799984199,
+   "verify_s": 0.03624484400006622
+  },
+  {
+   "prove_s": 0.021808520999911707,
+   "verify_s": 0.0399409920000835
+  },
+  {
+   "prove_s": 0.02231557100003556,
+   "verify_s": 0.035913499999878695
+  },
+  {
+   "prove_s": 0.02010421599993606,
+   "verify_s": 0.03745982999998887
+  },
+  {
+   "prove_s": 0.02015537000011136,
+   "verify_s": 0.03517226999997547
+  },
+  {
+   "prove_s": 0.02098105899995062,
+   "verify_s": 0.034410140000090905
+  },
+  {
+   "prove_s": 0.02206285499983096,
+   "verify_s": 0.03785708300006263
+  },
+  {
+   "prove_s": 0.02108559300017987,
+   "verify_s": 0.03462845199987896
+  },
+  {
+   "prove_s": 0.02036740300013662,
+   "verify_s": 0.03749957199988785
+  },
+  {
+   "prove_s": 0.020107245999952283,
+   "verify_s": 0.03455610500009243
+  },
+  {
+   "prove_s": 0.020029565999948318,
+   "verify_s": 0.03476854199993795
+  },
+  {
+   "prove_s": 0.021148293999885937,
+   "verify_s": 0.037772655000026134
+  }
+ ],
+ "tampered_y2": [
+  false,
+  [
+   "eval_y2",
+   "A2",
+   "N"
+  ]
+ ],
+ "tampered_gamma": [
+  false,
+  [
+   "gamma_const",
+   "N"
+  ]
+ ],
+ "recover_runs": [
+  {
+   "name": "below_r0",
+   "status": "rank_deficient",
+   "layers": {
+    "s1": {
+     "status": "rank_deficient",
+     "reason": "counting",
+     "m": 5,
+     "K": 6,
+     "inverse_s": 3.1079998734639958e-06
+    },
+    "s2": {
+     "status": "rank_deficient",
+     "reason": "counting",
+     "m": 5,
+     "K": 18
+    }
+   },
+   "checks": {},
+   "rejected": [],
+   "truth": {
+    "s1": null,
+    "s2": null,
+    "f": null
+   },
+   "stages_s": {
+    "verify": 0.1905226760000005,
+    "solve": 2.017100018747442e-05,
+    "self_check": 1.8649998310138471e-06
+   },
+   "seconds": 0.19056064599999445
+  },
+  {
+   "name": "below_r0r1",
+   "status": "rank_deficient",
+   "layers": {
+    "s1": {
+     "status": "recovered",
+     "m": 17,
+     "K": 6,
+     "inverse_s": 0.057159565999882034,
+     "consistent": true,
+     "apply_consistency_s": 0.7986713599998438
+    },
+    "s2": {
+     "status": "rank_deficient",
+     "reason": "counting",
+     "m": 17,
+     "K": 18
+    }
+   },
+   "checks": {
+    "s1_digits_in_0_delta": true,
+    "t_matches": true
+   },
+   "rejected": [],
+   "truth": {
+    "s1": true,
+    "s2": null,
+    "f": null
+   },
+   "stages_s": {
+    "verify": 0.6309898730000896,
+    "solve": 0.8558777030000329,
+    "self_check": 0.012819647000014811
+   },
+   "seconds": 1.500221209000074
+  },
+  {
+   "name": "exactly_r0r1",
+   "status": "recovered",
+   "layers": {
+    "s1": {
+     "status": "recovered",
+     "m": 18,
+     "K": 6,
+     "inverse_s": 0.03290814800016051,
+     "consistent": true,
+     "apply_consistency_s": 1.1815782710000349
+    },
+    "s2": {
+     "status": "recovered",
+     "m": 18,
+     "K": 18,
+     "inverse_s": 0.2112526359999265,
+     "consistent": true,
+     "apply_consistency_s": 0.515562521999982
+    }
+   },
+   "checks": {
+    "s1_digits_in_0_delta": true,
+    "t_matches": true,
+    "s2_digits_in_0_delta": true,
+    "u_matches": true,
+    "padding_zero": true,
+    "A2_relation": true,
+    "transcripts_reproduced": true
+   },
+   "rejected": [],
+   "truth": {
+    "s1": true,
+    "s2": true,
+    "f": true
+   },
+   "stages_s": {
+    "verify": 0.6933107089998884,
+    "solve": 1.9475028409999595,
+    "self_check": 3.8073440260000098
+   },
+   "seconds": 6.450533296000003
+  },
+  {
+   "name": "all_plus_tampered",
+   "status": "recovered",
+   "layers": {
+    "s1": {
+     "status": "recovered",
+     "m": 20,
+     "K": 6,
+     "inverse_s": 0.033904572999972515,
+     "consistent": true,
+     "apply_consistency_s": 1.2960993640001561
+    },
+    "s2": {
+     "status": "recovered",
+     "m": 20,
+     "K": 18,
+     "inverse_s": 0.10278782299997147,
+     "consistent": true,
+     "apply_consistency_s": 1.1612557830001151
+    }
+   },
+   "checks": {
+    "s1_digits_in_0_delta": true,
+    "t_matches": true,
+    "s2_digits_in_0_delta": true,
+    "u_matches": true,
+    "padding_zero": true,
+    "A2_relation": true,
+    "transcripts_reproduced": true
+   },
+   "rejected": [
+    0
+   ],
+   "truth": {
+    "s1": true,
+    "s2": true,
+    "f": true
+   },
+   "stages_s": {
+    "verify": 1.117439030000014,
+    "solve": 2.599277332999918,
+    "self_check": 1.002044602000069
+   },
+   "seconds": 4.721151536999969
+  }
+ ],
+ "full_experiment_completed": true,
+ "seconds_total": 15.130475002999901,
+ "peak_rss_bytes": 707883008,
+ "gpu_peak_sampled_used_bytes": 10506240,
+ "gpu_peak_sampled_pool_bytes": 32161792,
+ "gpu_pool_bytes_at_end": 32161792
+}

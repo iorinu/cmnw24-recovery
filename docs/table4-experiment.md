@@ -10,6 +10,7 @@
   - r0r1=18 件から s1・s2・f を復元でき、正解と全一致した。公開情報だけで行う自己検査 7 項目もすべて成功した。
   - 17 件では、y1, y2 だけを使うモデル（構造化解法。s2 層は y2 のみ）で s2 がランク不足になった。s1 は決まり、正解と一致した。
   - run_scale 内の経過時間は 266.77 s、peak RSS は 516.5 MiB。
+- **optional CUDA 経路で実寸 L=2^20 の全814セッション実験が seed 0 で完了した**（§9.4）。812件で s1・s2・f が完全一致し、7自己検査すべて成功。実寸3セッション pilot（§9.4）はこのフル実験とは別の先行試行として保持している。CPU 版の記録とは RNG 系列が異なる。
 - **これは Table 4 の厳密な再現ではない。** パディング（容量 4104 に対し L=4096）、q・δ・β の具体値、HNF 最適化や確率的ノルム上限を使っていない点などで論文と異なる（§2, §3, §5）。**安全性（hiding、知識健全性、MSIS の困難性）も検証していない。**
 - 前回の試行（上限 1800 s / 3 GiB）はプロセスが外部から強制終了され（exit 137, `[killed]`）、JSON は残らなかった。今回の結果はそれとは別の、独立に再実行した 1 回である（§5）。
 - 正直な証明の受理、各種改ざんの拒否、公開情報だけからの正確な復元、件数不足の判定は、ほかに次の 2 つの設定でも確認した。
@@ -79,6 +80,10 @@
 | 参考：A.2 の健全性誤差式 | ≈ 2^-112.6（L=2^12） | — | λ=128 より小さい。(2r2nαd+λ)/2^λ の項が支配的 |
 
 ## 3. 実装の範囲（`cmnw24_ring/`）
+
+### optional CUDA backend
+
+`scale --backend cuda` は `packed.py` の別実装を選択する。大配列は NumPy/CuPy の uint64、環行列積・projection・消去は厳密整数 RawKernel で計算し、既定の CPU API・パラメータ・結果は変更しない。CUDA を要求して使えない場合はエラーになり、CPU へ自動フォールバックしない。詳細・実測・実寸 pilot のコマンドは §9。
 
 | ファイル | 内容 |
 |---|---|
@@ -212,7 +217,7 @@
 **前回の試行（未完了）との区別**
 - 前回は `scale --preset table4-12 --budget 1800 --mem-gb 3 --out results/table4_scale_L12_seed0.json` を実行したが、途中でプロセスが `[killed]`（exit 137）となり、JSON は作られなかった。最後に観測したのは CPU 時間 3 分 34 秒、RSS 約 493 MiB で、自前の上限には達していなかった。外部から強制終了されたとみられるが、原因は特定していない。
 - 今回の JSON は、その後に独立に再実行した 1 回の結果である（上限 500 s / 2 GiB）。前回の実行の途中結果を引き継いだものではない。
-- JSON を最後に一括で保存する設計のため、強制終了されると途中経過が残らない。この欠点は今も残っている。
+- 既定 CPU 経路は JSON を最後に一括で保存する設計のため、強制終了されると途中経過が残らない。追加した CUDA 経路は小さな JSONL 進捗を逐次保存する（§9）。
 
 ### Table 4 との相違（厳密な再現ではない点）
 - **パディング**：r0r1r2n = 4104 で L=4096 より 8 大きいので、f の末尾に 8 個の 0 を詰めた。論文がどう扱うかは書かれていない。
@@ -242,7 +247,7 @@ uv run --offline python -m cmnw24_ring.cli scale --preset table4-12 --budget 500
 
 ## 7. 限界・未解決点
 - Table 4 L=2^12 相当の実験は seed 0 の 1 回だけである（§5）。17 件で不足・18 件で復元という境界も、この 1 シードでしか確認していない。中間規模も 1 シードのみで、小規模もシード数は少ない。
-- Table 4 の厳密な再現ではない（§5「Table 4 との相違」）。L=2^16, 2^20 の列は実行していない。
+- Table 4 の厳密な再現ではない（§5「Table 4 との相違」）。L=2^16 の実規模実験は未実施。L=2^20 は seed 0 で1回の CUDA 全規模復元を完了した（§9.4）が、複数 seed の必要件数分布は未測定。
 - 安全性（hiding、知識健全性、MSIS の困難性）は検証していない。
 - 密モデルで f が決まる件数を、Table 4 規模では測れていない（未知数が約 52 万個あり、密行列を作れない）。
 - 密モデルに基づく実際の復元アルゴリズムと、非線形条件（桁・ノルム）を使った復元は未検討。
@@ -367,3 +372,166 @@ uv run --offline python -m unittest discover -s tests -t . -v
 uv run --offline python -m cmnw24_ring.cli params --preset table4-16-adjusted-n71
 uv run --offline python -m cmnw24_ring.cli estimate --preset table4-16-adjusted-n71
 ```
+
+## 9. optional exact CUDA / CuPy と bounded-memory 実験
+
+### 9.1 実装と CPU oracle の関係
+
+`--backend cpu` が既定であり、既存 CPU 実装・プリセット・過去の結果ファイルはそのまま残る。`--backend cuda` の `scale` は次の packed 実装を使う。
+
+| ファイル | 役割 |
+|---|---|
+| `cuda_backend.py` | optional CuPy 初期化、厳密 uint64 積。CuPy がない／GPU が使えない場合は明示エラー |
+| `packed_kernels.py` | 環行列積、gadget、P·e、B·P、Gauss–Jordan 消去の RawKernel |
+| `packed.py` | packed statement/transcript/witness、Eq.(18)、Fig.7 の証明・独立検証・公開復元・自己検査 |
+| `cuda_experiments.py` | 容量・資源検査、warmup/CPU比較、実験・pilot・少量 JSONL 進捗 |
+
+大配列の係数は **ホスト NumPy / デバイス CuPy の uint64** で持つ。witness と計算中の行列タイルは GPU、全観測の RHS はホスト RAM に置く。環行列積は1 thread が1出力係数を担当し、内積と負巡回積の係数だけを走査する。内積方向は128要素ずつ処理し、復元の RHS は32列ずつ GPU に転送するので、全 RHS を VRAM に複製しない。
+
+q64=2^64−59 と q60=2^60−107 の積は `__umul64hi` で128ビット積の上位64ビットを取得し、`2^k ≡ c (mod q)` を利用して折り畳む。carry も明示的に還元する。加算・減算にも overflow-free な mod q 演算を使い、浮動小数点・FFT は使わない。それ以外の法では GPU 上の厳密 double-and-add を使う。これは遅いが小規模 oracle 照合に使える。
+
+P·center(e) は中心化した整数を int64 で合計すると一般には溢れるため、係数ごとの符号付き加減算を **mod q で逐次実行**する。整数の内積を最後に mod q とする元の数式と同じ値になる。B·P も同様に exact modular accumulation で計算する。
+
+復元 API は `PackedProtocol(p).recover(stmt, transcripts)` で、真の witness は受け取らない。各観測を独立に検証し、拒否した観測を除外する。単元 pivot の逆元だけは公開の32係数を CPU `Ring.inv` で求め、行の normalize / eliminate は GPU で並列化する。`T·M=I` と **全行の `M·S=Y`** を検算する。m<K は大きな拡大行列を作らず計数で不足と判定する。単元 pivot が見つからない場合は CPU 版と同じ展開ランクの上限を使い、大規模で厳密判定できないときは `undecided` とする。
+
+復元後の公開自己検査7項目（s1 の桁、t、s2 の桁、u、padding、A2 関係、受理した**全観測の完全 replay**）を実行する。真値との s1/s2/f 比較は、その後に実験 runner だけが行う。
+
+### 9.2 RNG と P の再生成
+
+CUDA 版のインスタンスと各セッションには NumPy `PCG64` / `Generator.integers` を使う。`integers(0,q,dtype=uint64)` は剰余による偏りを避けて一様にサンプルする。チャレンジ係数は [-κ,κ] の一様整数を mod q に写す。B と f、公開行列・評価点も元と同じ値域からサンプルする。RNG の種類、NumPy/Python バージョン、instance seed と session seed の規則を結果 JSON に記録する。**CPU 版の random.Random(seed) と同じ seed でも同じ配列にはならない。** 数式・次元・分布の選び方を保つ別の疑似乱数系列で、暗号用乱数ではない。
+
+各トランスクリプトは P の代わりに公開 uint64 `p_seed` を保持する。P は `random.Random(p_seed).randbytes(size).translate(_CHI_TABLE)` で毎回再生成し、χ=(-1:1/4, 0:1/2, 1:1/4) を値+1の1バイトで持つ。独立検証者と replay は **その観測の seed から同じ P challenge を再生成して全検査を行う**。seed の変更は P challenge の変更である。seed と明示 P の二重指定・不正 seed は拒否する。CPU との相互照合用には明示 P も扱えるが、通常の CUDA runner は P を保持しない。従って814個の P 行列を RAM に蓄積しない。
+
+### 9.3 メモリ設計・出力・資源制限
+
+Table 4 L=2^20 の値は q=18446744073709551557, d=32, n=76, α=4, λ=128, l=2, r0=29, r1=28, r2=17。**L=1048576・容量1049104・padding528・K=812** を変えない。
+
+814観測でのサイズと保守的な live-array モデル：
+
+| 対象 | サイズ |
+|---|---:|
+| packed A1+A2（ホスト、必要時 GPU 転送） | 266,158,080 B ≈ 0.248 GiB |
+| GPU witness s1+s2+f | 1,406,046,208 B ≈ 1.310 GiB |
+| ホストの全 y1+y2 | 2,850,693,120 B ≈ 2.655 GiB |
+| 再生成する P（1件のみ） | 21,168,128 B ≈ 20.19 MiB |
+| 814×(812+814)×32 の消去拡大行列 | 338,832,384 B ≈ 0.316 GiB |
+| 予測ホスト peak（入力・復元結果・転送等込み） | 9,116,489,728 B ≈ 8.49 GiB |
+| 予測 GPU peak（同時に生存する配列・余裕込み） | 4,892,504,064 B ≈ 4.56 GiB |
+
+パラメータ・出力の既存ファイル検査は CUDA 初期化前、メモリモデルと上限の比較は大きな割当前に行う。CUDA 初期化後は実際の空き RAM/VRAM も検査する。`--gpu-gb` は CuPy device memory pool のハード上限で、ドライバ/context・他プロセスの使用量は別。`--mem-gb` は既存と同じ RSS polling のソフト上限、`--budget` は SIGALRM である。予測値は全814件の実測 peak 保証ではない。後述の全814セッション実験では peak RSS 7.568305969 GiB を実測したが、これはこの実行での測定値であり、予測モデルの保証を意味しない。L12 の JIT/RSS 実測を受けてホストの固定余裕を512 MiBから1 GiBに増やしたため、初期の v1/v2 pilot JSON の見積もりとはこの点が異なる。
+
+`--out` は CUDA では必須。結果 JSON と `<out>.progress.jsonl` を排他的に新規作成し、各段階・セッション・消去・apply・replay の進捗を flush/fsync する。SIGKILL でも最後の JSONL 行で到達段階を確認できる。通常の予算超過は未達として最終 JSON に残す。**進捗は checkpoint ではなく再開機能はない**。保存するのは小さな summary／タイミング／真値比較の bool だけで、witness・モデル配列・RHS・P をディスクに dump しない。CuPy/NVRTC のコンパイルキャッシュも repo 内の `.cuda-cache/` に限定する。
+
+### 9.4 実 GPU での測定（RTX 5060 8 GiB / WSL / Python 3.11.15 / CuPy 14.2.0）
+
+以下は2026-11-29の独立実行。CUDA runtime の検出値は12090。JITやファイル同期等を含む経過時間と、warmup 後の演算時間を区別する。
+
+**完全経路：** `results/table4_cuda_L12_seed0_v1.json` と同名 `.progress.jsonl`。
+
+- Table 4 L=2^12 の実パラメータで20件すべてを受理した。
+- 5件では両層不足、17件では s1 のみ完全一致、18件では s1/s2/f が完全一致・自己検査7項目成功。
+- 改ざん1件+正直20件からの独立復元では index 0 の改ざんだけを除外し、全一致・全自己検査成功。
+- 全実行約15.14秒、peak RSS 707,883,008 B（約675 MiB）。過去の CPU 結果とは実行機・乱数系列が異なるため、これらの総時間比を backend の純粋な速度比とはしない。
+- 中間規模も `results/table4_cuda_mid_d32_seed0_v1.json` に保存した。
+
+**実寸 pilot（先行実行）：** `results/table4_cuda_L20_pilot_seed0_v4.json` と同名 `.progress.jsonl`。v1 は1セッション、v2/v3 は3セッションの先行試行として保持した。v4 ではホスト固定余裕を増やした状態で、pivot 計時から進捗 fsync の待ち時間を分離した。これは後述する全814セッションの本実験とは別の実行である。
+
+| 測定 | 実測 |
+|---|---:|
+| インスタンス生成（L=2^20、padding528） | v4: 6.021秒 |
+| 証明、3件それぞれ | 0.276 / 0.243 / 0.256 秒 |
+| 独立検証、3件それぞれ | 0.368 / 0.300 / 0.316 秒 |
+| K=812, m=814 の拡大行列で3 pivot | 計算0.0746秒、進捗I/O込み0.0985秒 |
+| 4×812 と 812×32 の環行列 apply | 0.00431秒 |
+| pilot 全体 | 10.08秒 |
+| peak RSS | 1,382,502,400 B ≈ 1.29 GiB |
+| 進捗地点で観測した GPU pool 最大値 | 2,137,338,880 B ≈ 1.99 GiB |
+
+3件すべて受理。y2 改ざんは eval_y2/A2/N、γ 改ざんは gamma_const/N で拒否。3件からの公開復元は両層で正しく計数不足を返す。消去サンプルでは全814行で単位 pivot 列を検算し、apply の1出力を CPU `Ring.dot` で独立照合した。消去サンプルは公開ランダムな実寸行列の3 pivot であり、実観測行列の全812 pivot を処理したものではない。
+
+同じ pilot 内の warmup 後の **8×32 と32×8（d=32）の exact 環行列積** は CPU oracle 0.04503秒、GPU resident 0.000228秒、転送込み0.000430秒。CPU/GPU 結果は完全一致し、この workload では約197倍（resident）／105倍（転送込み）だった。単純な host-list 要素積の速度比ではない。
+
+seed 0 instance timing の先行 pilot v2 は **6.247秒**、v4 は **6.021秒**。完全 scale の `completed=true` は、4ケースの期待 status・layer status・consistency・truth・自己検査をすべて満たした場合に限る。境界 case 不一致や未決定・self-check 失敗は clear validation error として失敗終了し、completed は false のまま残す。negative extra と K=812 未満の計画も事前拒否する。
+
+3 pivot からの外挿は逆行列の消去部分約20.2秒、4行の apply からの全幅外挿は約141.6秒（内積幅も812→814に補正）。ただし左逆の全検算・全行整合性・再検証・replay・I/O等を含まない。3セッションの平均から814セッションの生成+検証だけを単純外挿すると約8.0分になる。完全経路は境界ケース・完全復元2回・replayも含むため、これを全実験時間として使わない。**pilot時点では全規模の結果は未測定だったが、その後 §9.4 の全814セッション実験を完了した。**
+
+### Table 4 L=2^20 CUDA 全規模実験（seed 0）
+
+実行結果・段階ログ・provenance：
+
+- `results/table4_cuda_L20_seed0_full_v1.json`（summary 69,764 B）
+- `results/table4_cuda_L20_seed0_full_v1.json.progress.jsonl`（2,317行、450,307 B）
+- `results/table4_cuda_L20_seed0_full_v1.provenance.json`（source SHA-256 15ファイル分）
+
+provenance に記録された実行時点の branch は `feat/table4-l20-cuda`、実装は未コミット。実装は launch 前に凍結され、15ファイルのhashは observation generation 中に取得され、終了時に変更がないことを確認した。これは launch 前の source/file capture や網羅的な attestation を意味しない。source hash一覧は provenance JSON を参照。結果・progress・provenance のいずれにも witness/model 配列のdumpはなく、small summary・timing・recovery outcomeだけを保存した。
+
+**パラメータと生成・検証**
+
+- L=1,048,576 個の R_q 元、d=32、q=2^64−59=18,446,744,073,709,551,557、r0=29, r1=28, r2=17, n=76, α=4。capacity=1,049,104 なので padding=528。計数下界 K=r0·r1=812。
+- seed 0、全814セッションを生成し**814/814件を独立検証が受理**した。y2 改ざん検査と γ 改ざん検査はどちらも拒否：それぞれ `false`（y2: `eval_y2, A2, N`; γ: `gamma_const, N`）。
+- session transcript 生成・検証には NumPy PCG64 系列を使い、CPU `random.Random(seed)` の系列とは異なる。疑似乱数の種類、各 seed、Python/NumPy版は JSON に記録した。P はセッションごとの公開 seed から再生成する。
+
+**公開情報だけによる復元の結果**
+
+| case | 入力 | 結果 | truth / 検査 |
+|---|---:|---|---|
+| `below_r0` | 28 | `rank_deficient`、s1/s2 とも未決定 | — |
+| `below_r0r1` | 811 | `rank_deficient`、s1 は決定 | s1 一致、桁・t 検査成功。s2/f は未決定 |
+| `exactly_r0r1` | 812 | `recovered` | s1/s2/f 完全一致、7自己検査成功 |
+| `all_plus_tampered` | 815（γ改ざん1 + 正直814） | `recovered` | index 0 の改ざんのみ拒否、残る814を使用。s1/s2/f完全一致、7自己検査成功 |
+
+7自己検査は s1/s2 の digit range、t/u の再計算、padding zero、A2 relation、受理された全観測の完全 replay。`exactly_r0r1` と `all_plus_tampered` は両層の `consistent=true` も記録した。
+
+**時間・資源**
+
+| 項目 | 実測 |
+|---|---:|
+| instance | 6.145985918 s |
+| `exactly_r0r1` recovery | 653.975989415 s（verify 240.222216454 s、solve 138.114791485 s、self-check/replay 275.268205654 s） |
+| `all_plus_tampered` recovery | 634.861380773 s |
+| 全体 | 2006.763428076 s = 33.4460571346 min（約33分26.76秒） |
+| peak RSS | 8,126,406,656 B = 7.568305969 GiB |
+| progress地点で sampled GPU used | 2.618965149 GiB |
+| progress地点で sampled CuPy pool | 3.471940041 GiB |
+
+GPU値は進捗イベント地点でのサンプルであり、連続的な**全デバイス peak 保証ではない**。実行コマンド：
+
+```zsh
+uv run --offline --extra gpu python -m cmnw24_ring.cli scale --preset table4-20 --backend cuda --extra 2 --seed 0 --budget 7200 --mem-gb 16 --gpu-gb 5 --out results/table4_cuda_L20_seed0_full_v1.json
+```
+
+**範囲と解釈**：これは Table 4 の厳密再現や安全性評価ではない。HNF 最適化、Fiat–Shamir は未実装で、hiding・知識健全性・MSIS 安全性を主張しない。必要観測数の812は y のみを使う構造化解法の計数条件であり、一般の公開情報から秘密を復元する最小件数の下界ではない。結果はseed 0 の1試行で、CPU記録と乱数系列も異なる。
+
+### 9.5 実行方法
+
+```zsh
+# repo の .venv に optional 依存だけを追加（global Python は変更しない）
+uv sync --python 3.11 --extra gpu  # cupy-cuda12x と NumPy を repo の .venv に導入
+
+# CPU+GPU テスト。GPU が未導入/使用不可なら CUDA テストのみ skip
+uv run --extra gpu --python 3.11 python -m unittest discover -s tests -t . -v
+
+# 中間規模の完全経路（出力は必ず新規名にする）
+uv run --extra gpu --python 3.11 python -m cmnw24_ring.cli scale --preset mid-d32 --backend cuda --budget 120 --mem-gb 2 --gpu-gb 1 --out results/<新規名>.json
+
+# 実寸 L=2^20 の実用 pilot。全814件の実行は開始しない
+uv run --extra gpu --python 3.11 python -m cmnw24_ring.cli pilot --preset table4-20 --backend cuda --sessions 3 --seed 0 --budget 600 --mem-gb 16 --gpu-gb 5 --out results/<新規名>.json
+```
+
+完了した seed 0 の全規模実験の再現コマンド（結果ファイルは上書きしないこと）：
+
+```zsh
+uv run --offline --extra gpu python -m cmnw24_ring.cli scale --preset table4-20 --backend cuda --extra 2 --seed 0 --budget 7200 --mem-gb 16 --gpu-gb 5 --out results/<新規名>.json
+```
+
+CPU を明示したい場合は従来コマンドに `--backend cpu` を付ける。CPU の `estimate` は従来実装専用の見積もりで、CUDA 性能予測には使わない。
+
+### 9.6 追加テストの範囲
+
+- 最初に packed integration／P 再生成と preflight／CLI の未実装テストを実行して RED を確認し、GREEN にした。seed の形式検査も拒否理由の不一致で RED を確認してから実装した。
+- tiny は CPU の同じ statement・全公開 challenge から GPU 証明が全メッセージ一致することを照合する。mid-d32 の q60/q64 は GPU が生成した statement と witness をテスト内でのみ CPU 形式に変換し、CPU verifier と CPU replay で独立確認する。
+- 完全 s1/s2/f 一致、7自己検査、partial/counting、反復行、過剰決定の不整合、各公開メッセージの改ざん、seed 改ざんを検査する。
+- q60/q64 で合計8434積を Python 多倍長整数と再照合し、q−1・高ビット・carry を含む。4097環積の chunk をまたぐ累積、疎な負巡回折り返し、int64 を超える中心化 projection/B·P を独立 oracle と照合する。
+- 短い時間予算で未達 summary と JSONL が残ること、既存出力を上書きしないこと、CPU default の入口が変わらないことを検査する。CUDA unavailable を CPU に置き換えるテスト用 mock は使わない。
+- 極端に短い期限が context manager の `yield` 前に切れた場合の signal handler 復旧漏れも RED を確認して修正した。通常の CPU 実験の計算・パラメータには変更を加えていない。
+- フル scale 完了 gate のfocused testsを含めて **115 tests に失敗なし**。CUDA 環境では1件skip、CuPy/NumPy extra なしの CPU-only 実行ではCUDA関連11件のみskip。CPU oracle との exact 比較も実 GPU 上で独立に再実行した。
