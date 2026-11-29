@@ -41,6 +41,8 @@ def _outputs(p, stmt, trs, s1, s2, model):
 
 
 def linear_model_analysis(p, stmt, transcripts, model):
+    # 容量不足だと f_dim = L·d が実際の f の次元と食い違う
+    p.require_capacity()
     d = p.d
     n1, n2 = len(_s1_shape(p)), len(_s2_shape(p))
     N = (n1 + n2) * d

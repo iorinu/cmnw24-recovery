@@ -1,0 +1,29 @@
+{
+ "ops": {
+  "commit_M": 21232692,
+  "prover_M_per_session": 467865,
+  "prover_Z_per_session": 195428352,
+  "verify_M_per_session": 355040,
+  "verify_Z_per_session": 27918336,
+  "solve_M": 74664408
+ },
+ "calibration": {
+  "ring_mul_acc_s": 9.846604516496882e-06,
+  "ring_enc_s": 1.4275000139605254e-06,
+  "zq_op_s": 2.140124997822568e-08
+ },
+ "sessions": 119,
+ "seconds": {
+  "commit": 239.37958907100676,
+  "per_session": 14.05741529033283,
+  "per_verify": 4.600245360205695,
+  "per_recover": 2753.9863491173337,
+  "total_with_recover_runs": 12928.157405089949,
+  "recover_runs": 4
+ },
+ "memory_bytes": {
+  "static": 1445846272,
+  "per_transcript": 15867864,
+  "total": 3489381480
+ }
+}

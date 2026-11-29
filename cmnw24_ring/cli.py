@@ -3,6 +3,8 @@
 例:
   uv run --offline python -m cmnw24_ring.cli params --preset table4-12
   uv run --offline python -m cmnw24_ring.cli estimate --preset table4-12
+  # L=2^16 列は表の値のままでは容量不足。n だけ 69→71 にした論文値ではない調整プリセット
+  uv run --offline python -m cmnw24_ring.cli estimate --preset table4-16-adjusted-n71
   uv run --offline python -m cmnw24_ring.cli small --preset tiny-d4 --seeds 10 --out results/table4_small_tiny-d4.json
   uv run --offline python -m cmnw24_ring.cli scale --preset table4-12 --budget 1800 --mem-gb 4 --out results/table4_scale_L12.json
 """
@@ -15,7 +17,7 @@ import sys
 from pathlib import Path
 
 from .experiments import estimate, run_scale, run_small
-from .params import TABLE4, all_presets
+from .params import ADJUSTED_TABLE4, TABLE4, adjustment_info, all_presets
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -34,6 +36,14 @@ def save(obj, path):
     print(f"saved: {out.relative_to(ROOT)}")
 
 
+def require_runnable(p):
+    """実験（small / scale）の前に容量を検査する。params / estimate は不足していても観察用に動かす。"""
+    try:
+        p.require_capacity()
+    except ValueError as e:
+        sys.exit(f"実行を拒否: {e}\n（params / estimate では引き続き値と見積もりを確認できる）")
+
+
 def check_out(path):
     if path:
         out = Path(path).resolve()
@@ -44,7 +54,10 @@ def check_out(path):
 def cmd_params(a):
     p = all_presets()[a.preset]
     s = p.summary()
-    if a.preset.startswith("table4-"):
+    # 調整プリセット（table4-16-adjusted-n71 など）は表そのものの値ではないので "table4" キーを付けず、差分を別キーで示す
+    if a.preset in ADJUSTED_TABLE4:
+        s["adjusted_from_table4"] = adjustment_info(a.preset)
+    elif a.preset.startswith("table4-"):
         s["table4"] = TABLE4[int(a.preset.split("-")[1])]
     print(json.dumps(s, ensure_ascii=False, indent=1))
     save(s, a.out)
@@ -55,6 +68,11 @@ def cmd_estimate(a):
     m = a.sessions or p.r0 * p.r1 + 2
     e = estimate(p, m)
     sec, mem = e["seconds"], e["memory_bytes"]
+    if p.capacity < p.L:
+        print(f"注意: 容量不足（容量 {p.capacity} < L = {p.L}）。見積もりは参考値で、small / scale は実行を拒否する")
+    if a.preset in ADJUSTED_TABLE4:
+        ch = ", ".join(f"{k}: {v['table4']} → {v['adjusted']}" for k, v in adjustment_info(a.preset)["changes"].items())
+        print(f"注意: 論文 Table 4 の値ではない（{ch}）。証明サイズ・安全性は Table 4 の列と同じとは言えない")
     print(f"{p.label}: 1 回の R_q 積＋累積 {e['calibration']['ring_mul_acc_s']*1e6:.1f} µs, "
           f"Z_q 演算 {e['calibration']['zq_op_s']*1e9:.0f} ns")
     print(f"  演算回数: {e['ops']}")
@@ -67,8 +85,9 @@ def cmd_estimate(a):
 
 
 def cmd_small(a):
-    check_out(a.out)
     p = all_presets()[a.preset]
+    require_runnable(p)
+    check_out(a.out)
     res = run_small(p, list(range(a.seed, a.seed + a.seeds)), with_oracle=not a.no_oracle)
     by_m = {}
     for r in res["rows"]:
@@ -86,8 +105,9 @@ def cmd_small(a):
 
 
 def cmd_scale(a):
-    check_out(a.out)
     p = all_presets()[a.preset]
+    require_runnable(p)  # 見積もり（校正の実測を含む）より前に拒否する
+    check_out(a.out)
     m = p.r0 * p.r1 + a.extra
     e = estimate(p, m)
     print(f"[見積もり] 予測 {e['seconds']['total_with_recover_runs']:.0f}s, "

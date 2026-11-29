@@ -128,6 +128,8 @@ def kron(R, a: list, b: list) -> list:
 
 def recover(p, stmt, transcripts):
     """公開情報だけから復元する。真の witness は受け取らない。"""
+    # 容量不足だと f = fullf[:L] が L 個に満たず、誤った f を「復元」と報告しかねない
+    p.require_capacity()
     R = ring_of(p)
     t0 = time.perf_counter()
     acc, rej = [], []

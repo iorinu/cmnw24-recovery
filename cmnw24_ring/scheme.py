@@ -146,7 +146,11 @@ def eval_vectors(p: RingParams, z: list):
 
 
 def commit(p: RingParams, stmt_A1, stmt_A2, f: list):
-    """Eq.(18)：s2 = G^{-1}(f), s1 = G^{-1}((I ⊗ A2) s2), t = (I ⊗ A1) s1。"""
+    """Eq.(18)：s2 = G^{-1}(f), s1 = G^{-1}((I ⊗ A2) s2), t = (I ⊗ A1) s1。f はゼロ詰め済み（長さ capacity）。"""
+    p.require_capacity()
+    # 長さが違うと mat_blocks が先頭 r0 r1 ブロックだけを使い、余りを黙って捨てる（または不足する）ので先に止める
+    if len(f) != p.capacity:
+        raise ValueError(f"commit: f の長さ {len(f)} が容量 {p.capacity} と一致しない（ゼロ詰め済みの f を渡す）")
     R = ring_of(p)
     eA1 = [_enc_list(R, r) for r in stmt_A1]
     eA2 = [_enc_list(R, r) for r in stmt_A2]
@@ -158,7 +162,14 @@ def commit(p: RingParams, stmt_A1, stmt_A2, f: list):
 
 
 def make_instance(p: RingParams, rng, f: list | None = None, z: list | None = None):
-    """公開行列・多項式・評価点を乱数で作り、(Statement, Witness) を返す。"""
+    """公開行列・多項式・評価点を乱数で作り、(Statement, Witness) を返す。
+
+    f を渡す場合は長さ L（ゼロ詰め前）。末尾に capacity - L 個の 0 を足してからコミットする。
+    """
+    # 大きな乱数生成の前に検査する（容量不足の設定で A1, A2 を作り始めない）
+    p.require_capacity()
+    if f is not None and len(f) != p.L:
+        raise ValueError(f"make_instance: 明示された f の長さ {len(f)} が L = {p.L} と一致しない")
     q, d = p.q, p.d
     rnd = lambda: [rng.randrange(q) for _ in range(d)]  # noqa: E731
     na = p.n * p.alpha

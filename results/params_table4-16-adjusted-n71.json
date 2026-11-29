@@ -1,0 +1,122 @@
+{
+ "label": "table4-16-adjusted-n71",
+ "q": 1152921504606846869,
+ "q_bits": 60,
+ "q_mod_8": 5,
+ "d": 32,
+ "n": 71,
+ "delta": 32768,
+ "alpha": 4,
+ "kappa": 8,
+ "lambda": 128,
+ "l": 3,
+ "r0": 13,
+ "r1": 9,
+ "r2": 8,
+ "L": 65536,
+ "capacity": 66456,
+ "padding": 920,
+ "beta": 32767,
+ "beta1": 109048576,
+ "beta2": 251247919104,
+ "beta_p": 7928267669504,
+ "checks": {
+  "q_prime_5mod8": true,
+  "kappa_lt_sqrt_q_over_8": true,
+  "beta1_lt_q_half": true,
+  "beta2_lt_q_half": true,
+  "beta_p_lt_q_half": true,
+  "capacity_ge_L": true
+ },
+ "dims": {
+  "A1": [
+   71,
+   2556
+  ],
+  "A2": [
+   71,
+   2272
+  ],
+  "t": 923,
+  "s1": 33228,
+  "s2": 265824,
+  "f": 66456,
+  "x0": 13,
+  "x1": 9,
+  "x2": 568,
+  "v0": 13,
+  "y1": 2556,
+  "e": 20448,
+  "v1": 9,
+  "P": [
+   128,
+   72704
+  ],
+  "p": 1152,
+  "B": [
+   3,
+   128
+  ],
+  "gamma": 27,
+  "y2": 2272
+ },
+ "commitment_bytes": 221520,
+ "proof_bytes_lemma5_bounds": 658800,
+ "soundness_error_log2": -110.84895212132156,
+ "adjusted_from_table4": {
+  "is_table4_value": false,
+  "security_evaluated": false,
+  "note": "論文 Table 4 の値ではない。容量不足を解消するため値を変えた実験用設定。証明サイズ・コミットメントサイズ・安全性が Table 4 の列と同じとは言えず、評価もしていない",
+  "base_preset": "table4-16",
+  "table4_row": {
+   "L": 65536,
+   "log_q": 60,
+   "d": 32,
+   "n": 69,
+   "alpha": 4,
+   "kappa": 8,
+   "l": 3,
+   "r0": 13,
+   "r1": 9,
+   "r2": 8,
+   "commitment_kb": 242,
+   "proof_kb": 602
+  },
+  "changes": {
+   "n": {
+    "table4": 69,
+    "adjusted": 71
+   }
+  },
+  "capacity": {
+   "table4": 64584,
+   "adjusted": 66456
+  },
+  "padding": {
+   "table4": -952,
+   "adjusted": 920
+  },
+  "single_param_candidates": {
+   "r0": {
+    "value": 14,
+    "capacity": 69552,
+    "padding": 4016
+   },
+   "r1": {
+    "value": 10,
+    "capacity": 71760,
+    "padding": 6224
+   },
+   "r2": {
+    "value": 9,
+    "capacity": 72657,
+    "padding": 7121
+   },
+   "n": {
+    "value": 71,
+    "capacity": 66456,
+    "padding": 920
+   }
+  }
+ }
+}

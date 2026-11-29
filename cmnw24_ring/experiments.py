@@ -26,7 +26,7 @@ import time
 from contextlib import contextmanager
 
 from .oracle import linear_model_analysis
-from .params import TABLE4, RingParams
+from .params import ADJUSTED_TABLE4, TABLE4, RingParams, adjustment_info
 from .recovery import recover
 from .scheme import Prover, make_instance, ring_of, run_session, verify
 
@@ -149,6 +149,7 @@ def estimate(p: RingParams, m: int, recover_runs: int = 4) -> dict:
 
 # ---- 小規模 ----
 def run_small(p: RingParams, seeds: list[int], with_oracle: bool = True) -> dict:
+    p.require_capacity()  # 容量不足の設定は 1 件目のインスタンスを作る前に拒否する
     K = p.r0 * p.r1
     rows = []
     for seed in seeds:
@@ -177,12 +178,17 @@ def run_small(p: RingParams, seeds: list[int], with_oracle: bool = True) -> dict
 
 # ---- 実規模 ----
 def run_scale(p: RingParams, seed: int, extra: int, seconds: float, mem_bytes: int) -> dict:
+    # 容量不足は予算内で打ち切る「未達」ではなく設定の誤りなので、結果 dict を作らず例外にする
+    p.require_capacity()
     K1, K2 = p.r0, p.r0 * p.r1
     m_total = K2 + extra
     out = {"params": p.summary(), "seed": seed, "sessions_planned": m_total,
            "budget": {"seconds": seconds, "memory_bytes": mem_bytes, "memory_cap_kind": "soft (ru_maxrss polling)"},
            "phases": {}, "completed": False}
-    if p.label.startswith("table4-L2^"):
+    if p.label in ADJUSTED_TABLE4:
+        # 論文値ではない調整プリセット。結果 JSON だけを見ても表の列と混同しないよう差分を残す
+        out["adjusted_from_table4"] = adjustment_info(p.label)
+    elif p.label.startswith("table4-L2^"):
         row = int(p.label.split("^")[1])
         out["table4_row"] = TABLE4[row]
     T0 = time.perf_counter()

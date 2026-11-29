@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from cmnw24_recovery.field import is_prime
 
@@ -82,6 +82,18 @@ class RingParams:
     @property
     def padding(self) -> int:
         return self.capacity - self.L
+
+    def require_capacity(self) -> None:
+        """容量 r0 r1 r2 n が L 以上でなければ ValueError。
+
+        生成時（__post_init__）には検査しない：Table 4 の L=2^16 列のように容量が足りない設定でも
+        params / estimate で値を観察・見積もりできるようにするため。f を実際に作る・扱う入口でだけ呼ぶ。
+        """
+        if self.capacity < self.L:
+            raise ValueError(
+                f"{self.label}: 容量 r0·r1·r2·n = {self.r0}·{self.r1}·{self.r2}·{self.n} = {self.capacity} が "
+                f"L = {self.L} に {self.L - self.capacity} 個足りない。f の末尾が表現できず結果が誤るため実行を拒否する"
+            )
 
     @property
     def beta(self) -> int:
@@ -177,6 +189,70 @@ def table4_params(row: int) -> RingParams:
                       r0=t["r0"], r1=t["r1"], r2=t["r2"], L=t["L"], label=f"table4-L2^{row}")
 
 
+# adjust_params で変えてよい項目（label は名前なので含めない）
+_ADJUSTABLE = ("q", "d", "n", "delta", "kappa", "lam", "r0", "r1", "r2", "L")
+
+
+def adjust_params(base: RingParams, label: str, **changes) -> RingParams:
+    """base の一部の値だけを変えた実験用パラメータを作る。
+
+    変更がない・存在しない項目・元と同じ値・変更後も容量不足、のいずれも ValueError にする
+    （「何を変えたか」を必ず明示させ、変えたつもりで実行できない設定を作らないため）。
+    """
+    if not changes:
+        raise ValueError("adjust_params: 変更する項目がない")
+    bad = [k for k in changes if k not in _ADJUSTABLE]
+    if bad:
+        raise ValueError(f"adjust_params: 変更できない項目 {bad}（変更できるのは {_ADJUSTABLE}）")
+    same = [k for k, v in changes.items() if getattr(base, k) == v]
+    if same:
+        raise ValueError(f"adjust_params: 元と同じ値の項目 {same}")
+    p = replace(base, label=label, **changes)  # frozen なので元の base は変わらない
+    p.require_capacity()
+    return p
+
+
+def single_param_candidates(p: RingParams) -> dict:
+    """r0, r1, r2, n のどれか 1 つだけを増やして容量 ≥ L にするときの最小値と、そのときのゼロ詰め数。"""
+    out = {}
+    for k in ("r0", "r1", "r2", "n"):
+        rest = p.capacity // getattr(p, k)  # 残り 3 つの積
+        v = -(-p.L // rest)  # ⌈L / rest⌉
+        out[k] = {"value": v, "capacity": v * rest, "padding": v * rest - p.L}
+    return out
+
+
+# 論文 Table 4 の値ではない、実験用に値を変えたプリセット。TABLE4 と table4-<row> は変更しない。
+# L=2^16 列は表の値のままでは容量 64584 < 65536 で実行できないため、n だけを最小限増やした
+# （選んだ根拠・他の候補・未評価の点は docs/table4-experiment.md §8）
+ADJUSTED_TABLE4 = {
+    "table4-16-adjusted-n71": dict(row=16, changes={"n": 71}),
+}
+
+
+def adjusted_table4_params(name: str) -> RingParams:
+    spec = ADJUSTED_TABLE4[name]
+    return adjust_params(table4_params(spec["row"]), name, **spec["changes"])
+
+
+def adjustment_info(name: str) -> dict:
+    """調整プリセットの出自（論文値との差分）。params の出力と実験結果 JSON に付ける。"""
+    spec = ADJUSTED_TABLE4[name]
+    orig, adj = table4_params(spec["row"]), adjusted_table4_params(name)
+    return {
+        "is_table4_value": False,
+        "security_evaluated": False,
+        "note": "論文 Table 4 の値ではない。容量不足を解消するため値を変えた実験用設定。"
+                "証明サイズ・コミットメントサイズ・安全性が Table 4 の列と同じとは言えず、評価もしていない",
+        "base_preset": f"table4-{spec['row']}",
+        "table4_row": dict(TABLE4[spec["row"]]),  # 論文の値（参照用のコピー）
+        "changes": {k: {"table4": getattr(orig, k), "adjusted": v} for k, v in spec["changes"].items()},
+        "capacity": {"table4": orig.capacity, "adjusted": adj.capacity},
+        "padding": {"table4": orig.padding, "adjusted": adj.padding},
+        "single_param_candidates": single_param_candidates(orig),
+    }
+
+
 def tiny_presets() -> dict[str, RingParams]:
     """テスト・小規模実験用。Table 4 の値ではなく、構造だけ同じ小さな設定。"""
     return {
@@ -201,4 +277,6 @@ def all_presets() -> dict[str, RingParams]:
     out.update(mid_presets())
     for row in TABLE4:
         out[f"table4-{row}"] = table4_params(row)
+    for name in ADJUSTED_TABLE4:
+        out[name] = adjusted_table4_params(name)
     return out
