@@ -26,7 +26,7 @@ import time
 from contextlib import contextmanager
 
 from .oracle import linear_model_analysis
-from .params import ADJUSTED_TABLE4, TABLE4, RingParams, adjustment_info
+from .params import ADJUSTED_TABLE4, TABLE4, RingParams, adjustment_info, provenance_fields
 from .recovery import recover
 from .scheme import Prover, make_instance, ring_of, run_session, verify
 
@@ -141,7 +141,10 @@ def estimate(p: RingParams, m: int, recover_runs: int = 4) -> dict:
     mem_static = nA * (elem_list + elem_enc) + (dm["s1"] + dm["s2"]) * (elem_list + elem_enc) + dm["f"] * elem_list * 2
     per_tr = p.lam * dm["P"][1] + (dm["y1"] + dm["y2"] + dm["gamma"] + dm["v0"] + dm["v1"]) * elem_list + dm["p"] * 40
     mem = mem_static + m * per_tr + (dm["e"] * (elem_list + elem_enc)) * 2 + p.lam * dm["P"][1] * 8
-    return {"ops": c, "calibration": cal, "sessions": m,
+    # 出自（プリセット名・全パラメータ・論文値か調整済みか）を先頭に置き、JSON だけで設定を特定できるようにする
+    prov = provenance_fields(p)
+    return {**prov, "inputs": {"preset": prov["preset"], "sessions": m, "recover_runs": recover_runs},
+            "ops": c, "calibration": cal, "sessions": m,
             "seconds": {"commit": t_commit, "per_session": sess, "per_verify": per_verify, "per_recover": t_recover,
                         "total_with_recover_runs": total, "recover_runs": recover_runs},
             "memory_bytes": {"static": mem_static, "per_transcript": per_tr, "total": mem}}

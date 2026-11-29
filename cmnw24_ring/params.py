@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 from dataclasses import dataclass, field, replace
 
 from cmnw24_recovery.field import is_prime
@@ -241,6 +242,7 @@ def adjustment_info(name: str) -> dict:
     orig, adj = table4_params(spec["row"]), adjusted_table4_params(name)
     return {
         "is_table4_value": False,
+        "is_table4_value_scope": TABLE4_VALUE_SCOPE,
         "security_evaluated": False,
         "note": "論文 Table 4 の値ではない。容量不足を解消するため値を変えた実験用設定。"
                 "証明サイズ・コミットメントサイズ・安全性が Table 4 の列と同じとは言えず、評価もしていない",
@@ -270,6 +272,81 @@ def mid_presets() -> dict[str, RingParams]:
         "mid-d32": RingParams(q=q, d=32, n=2, delta=2**20, kappa=8, lam=128,
                               r0=3, r1=2, r2=2, L=24, label="mid-d32"),
     }
+
+
+# Table 4 の各列に数値で載っているパラメータ。commitment_kb / proof_kb は方式から出る結果のサイズなので含めない
+TABLE4_LISTED_PARAMS = ("L", "log_q", "d", "n", "alpha", "kappa", "l", "r0", "r1", "r2")
+
+# is_table4_value / provenance.kind = "table4" が意味する範囲（機械可読）。
+# 「表に列挙されたパラメータと一致するプリセット」というだけで、論文の方式や全値を再現したことは意味しない。
+TABLE4_VALUE_SCOPE = "table4_listed_params_only"
+TABLE4_SCOPE_NOTE = {
+    "is_table4_value_scope": TABLE4_VALUE_SCOPE,
+    "listed_params": list(TABLE4_LISTED_PARAMS),
+    "description": "is_table4_value=true は、Table 4 の列に載っているパラメータ（L, log q, d, n, α, κ, l, r0, r1, r2）と"
+                   "プリセットの値が一致することだけを表す。論文の方式・全値の再現を意味しない",
+    # 表にない値はこの実験で選んだ（table4_params の docstring と同じ規則）
+    "chosen_by_this_experiment": {
+        "q": "2^{log q} 未満で q ≡ 5 (mod 8) を満たす最大の素数",
+        "delta": "α = ⌈log_δ q⌉ が表の α になる最小の 2 のべき",
+        "lambda": "128（表題の security level から）",
+        "beta": "δ − 1、β1・β2・βp は Lemma 5 の最悪上限",
+    },
+    "paper_optimizations_implemented": False,
+    "not_implemented": ["HNF 最適化（A_i = [A'_i | I_n]、y の一部を省略）", "A.3 の確率的なノルム上限"],
+    # 全列では照合していないので bool にはせず、確認済みの不一致だけを書く（docs/table4-experiment.md §2, §8.1）
+    "sizes_note": "表の commitment / proof サイズとの一致は保証しない（例：L=2^12 の証明は式で 204.1 KiB、表は 185KB）",
+    "full_reproduction": False,
+    "security_evaluated": False,
+}
+
+
+def table4_listed_match(p: RingParams, row: int) -> dict:
+    """表の列に載っているパラメータごとに、p の値が表と一致するか（{名前: {table4, actual, match}}）。"""
+    return {k: {"table4": TABLE4[row][k], "actual": getattr(p, k), "match": getattr(p, k) == TABLE4[row][k]}
+            for k in TABLE4_LISTED_PARAMS}
+
+
+def preset_provenance(p: RingParams) -> dict:
+    """p がどのプリセットに由来するか（表の列と一致 / 調整済み / 小規模 / 中間規模 / それ以外）。
+
+    ラベルだけでは判定しない：ラベルが一致し、かつ値もプリセットと完全に同じとき（dataclass の == は
+    label を比べない）だけそのプリセットとみなす。値を書き換えたものは "custom" にして表の値と混同させない。
+    kind = "table4"（is_table4_value = true）は「表に列挙されたパラメータと一致するプリセット」の意味に限る。
+    q・δ などはこの実験で選んだ値で、論文の最適化も実装していない（TABLE4_SCOPE_NOTE）。
+    """
+    groups = [("small", tiny_presets()), ("mid", mid_presets()),
+              ("table4", {f"table4-{row}": table4_params(row) for row in TABLE4}),
+              ("adjusted_table4", {name: adjusted_table4_params(name) for name in ADJUSTED_TABLE4})]
+    for kind, presets in groups:
+        for name, q in presets.items():
+            if p.label == q.label and p == q:
+                out = {"kind": kind, "preset": name, "label": p.label, "is_table4_value": kind == "table4",
+                       "is_table4_value_scope": TABLE4_VALUE_SCOPE}
+                if kind == "table4":
+                    row = int(name.split("-")[1])
+                    out["table4_listed_params"] = table4_listed_match(p, row)
+                    out["table4_scope"] = copy.deepcopy(TABLE4_SCOPE_NOTE)
+                elif kind == "adjusted_table4":
+                    row = ADJUSTED_TABLE4[name]["row"]
+                    out["base_preset"] = f"table4-{row}"
+                    out["table4_listed_params"] = table4_listed_match(p, row)
+                    out["table4_scope"] = copy.deepcopy(TABLE4_SCOPE_NOTE)
+                return out
+    return {"kind": "custom", "preset": None, "label": p.label, "is_table4_value": False,
+            "is_table4_value_scope": TABLE4_VALUE_SCOPE,
+            "note": "既存のどのプリセットとも値が一致しない設定（論文 Table 4 の値ではない）"}
+
+
+def provenance_fields(p: RingParams) -> dict:
+    """結果 JSON に付ける出自のキー一式。表の列なら table4_row、調整済みなら adjusted_from_table4 を付ける。"""
+    prov = preset_provenance(p)
+    out = {"preset": prov["preset"], "provenance": prov, "params": p.summary()}
+    if prov["kind"] == "table4":
+        out["table4_row"] = dict(TABLE4[int(prov["preset"].split("-")[1])])
+    elif prov["kind"] == "adjusted_table4":
+        out["adjusted_from_table4"] = adjustment_info(prov["preset"])
+    return out
 
 
 def all_presets() -> dict[str, RingParams]:
