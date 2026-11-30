@@ -9,6 +9,10 @@ CMNW24（Cini–Malavolta–Nguyen–Wee, CRYPTO 2024）の §4 のコミット�
 
 Appendix A / Table 4 の別実装は [`docs/table4-experiment.md`](docs/table4-experiment.md) を参照。optional CuPy/CUDA backend で packed 配列による証明・独立検証・公開復元を行い、**実寸 L=2^20 の seed 0、全814セッションの復元実験が完了**した（同ドキュメント §9）。既定の CPU 経路は標準ライブラリだけで動く。
 
+Table5-inspired 専用 CUDA runner の tiny complete recovery、scalar `L=2^25` pilot、および seed 0 scale trial は [`docs/table5-inspired-experiment.md`](docs/table5-inspired-experiment.md) に記録した。scale trial では550観測の `exactly_r0r1` ケースで完全復元を確認したが、次の改ざん入力ケース中に CUDA pool の5 GiB上限で中断し、全runner gateは完了していない。従って L25 の全実験成功とは扱わない。承認仕様・実装状況・実験状態は [`docs/specs/table5-inspired-l25.md`](docs/specs/table5-inspired-l25.md)。
+
+パラメータ/資源計画は `table5-params` / `table5-plan` で CUDA import なしに確認できる。CUDA 専用の tiny 完全復元入口は `uv run --offline --extra gpu python -m cmnw24_ring.cli table5-small --preset table5-inspired-tiny --backend cuda --seed 0 --budget 300 --mem-gb 4 --gpu-gb 2 --out results/<new-name>.json`。実寸 `table5-pilot` / `table5-scale` も明示的な CUDA backend・予算・新規出力先が必須である。これは実験用設定で、Table 5 の完全再現・安全性評価ではない。
+
 ---
 
 ## 1. 結論（現存の結果 JSON に基づく）
@@ -24,6 +28,7 @@ Appendix A / Table 4 の別実装は [`docs/table4-experiment.md`](docs/table4-e
 | L15-r16-k8 | 2^15 | — | **未達**（実行がプロセスごと強制終了され、JSON なし） | — | 見積もりのみ `results/estimate_L15-r16-k8.json` |
 | L15-r8-l4 | 2^15 | — | **未実施**（見積もりのみ） | — | `results/estimate_L15-r8-l4.json` |
 | **Table 4 L=2^20 CUDA seed 0** | **2^20 R_q 元** | **814** | **812 件で復元**（28件不足、811件はs1のみ） | **s1, s2, f が完全一致、自己検査7項目成功** | `results/table4_cuda_L20_seed0_full_v1.json` |
+| **Table5-inspired scalar L=2^25 seed 0** | **2^25 Z_q 係数** | **552 planned、552生成・受理** | **550観測 exact-K ケースは完全復元。次の553入力ケースで中断** | **exact-K の f/s1/s2 と全9 checks は一致。全体gate未完了** | `results/table5_inspired_L25_seed0_full_v1.json` |
 
 - 大規模の 4 実験すべてで、観測 1088 件（または 128・320 件）に検証で拒否されたものはなかった（`rejected = 0`）。復元後に次の 2 つの自己検査を行い、どちらも成功した。
   - 関係 R_{ℓ,β} が成り立つこと（`relation_holds`）
@@ -191,7 +196,7 @@ uv run --offline python -m cmnw24_recovery.cli scale --preset L15-r32-a4 --budge
 - L15-r8-l4（設計行列 4096 列）は見積もりのみで、実行していない。
 - 完全線形モデルが構造化解法より少ない件数で f を決める設定が存在するかは、未判定である（小規模の今回のシードでは見られなかった）。
 - 非線形条件（桁制約・ノルム）を使った復元の可能性は未検討である。
-- 本文の基本方式の結果を Appendix A・Table 4/5 に外挿する根拠はない。Appendix A の別実装と CUDA 実験は `docs/table4-experiment.md` を参照。Fiat–Shamir 版・Table 5 の実験は行っていない。
+- 本文の基本方式の結果を Appendix A・Table 4/5 に外挿する根拠はない。Appendix A の別実装と CUDA 実験は `docs/table4-experiment.md` を参照。Fiat–Shamir 版は実装していない。Table 5-inspired CUDA 経路は tiny complete recovery、実寸 pilot、および seed 0 scale trial を記録した。scale trial の単一 exact-K ケースは完了したが、tampered-inclusive の次ケースは中断し、全run gateは未完了である。
 - 大規模は各設定 1 シードのみで、必要件数の分布は測っていない。
 - 作業中に一度、作業ディレクトリ外の `/tmp/rec_backup.py` に一時ファイルを作ってしまった。すぐに削除し、存在しないことを確認している。
 

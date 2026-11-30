@@ -109,7 +109,7 @@
   - 観測した全チャレンジで正直な証明者を再実行し、トランスクリプトが完全に再現されること
 
 ### 簡略化・未実装（論文準拠を主張しない点）
-- 実装したのは対話型のみ。Fiat–Shamir、Table 5 / A.4（d=256、重み 39 のチャレンジ、Z_q 多項式への変換）は実装していない。
+- この Table 4 経路は対話型のみであり、Fiat–Shamir と Table 5 / A.4 の厳密実装は含まない。別途追加された Table 5-inspired CUDA 経路は [`table5-inspired-experiment.md`](table5-inspired-experiment.md) を参照。Table 5の完全再現ではない。
 - HNF 最適化（A_i = [A'_i | I_n]、y の一部を省略）と、確率的なノルム上限は実装していない。ノルム検査は Lemma 5 の最悪上限で行う。
 - 抽出器（Lemma 7）や知識健全性は実装・検証していない。MSIS の安全性評価もしていない。
 - 乱数は `random.Random(seed)` で、暗号用ではない。定数時間実装でもない。研究用の試作である。
