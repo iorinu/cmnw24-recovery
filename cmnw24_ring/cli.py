@@ -13,11 +13,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 
 from .experiments import estimate, run_scale, run_small
 from .params import ADJUSTED_TABLE4, TABLE4, adjustment_info, all_presets
+from .table5_profile import l25_profile, tiny_profile
+from .table5_protocol import run_tiny
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -61,6 +64,73 @@ def cmd_params(a):
         s["table4"] = TABLE4[int(a.preset.split("-")[1])]
     print(json.dumps(s, ensure_ascii=False, indent=1))
     save(s, a.out)
+
+
+def cmd_table5_params(a):
+    # ここでは optional GPU 配列ライブラリを import せず、実験次元だけを表示する。
+    p = tiny_profile() if a.preset == "table5-inspired-tiny" else l25_profile()
+    print(json.dumps(p.metadata(), ensure_ascii=False, indent=1))
+
+
+def cmd_table5_small(a):
+    if a.backend != "cuda":
+        sys.exit("Table5 small は --backend cuda が必須です")
+    _table5_run_args(a)
+    from .table5_experiments import run_table5_tiny
+    result = run_table5_tiny(a.seed, a.budget, a.mem_gb, a.gpu_gb, a.out)
+    print(json.dumps(result, ensure_ascii=False, indent=1, default=str))
+    if (result.get("completed") is not True or result.get("full_experiment_completed") is not True
+            or result.get("table5_bridge_gate") is not True):
+        sys.exit("Table5 small did not complete all required recovery gates")
+
+
+def _table5_run_args(a):
+    if a.backend != "cuda":
+        sys.exit("Table5 run は --backend cuda が必須です")
+    if not a.out:
+        sys.exit("--out は必須です")
+    if a.seed < 0 or not all(math.isfinite(v) and v > 0
+                             for v in (a.budget, a.mem_gb, a.gpu_gb)):
+        sys.exit("seed は非負、budget/mem-gb/gpu-gb は有限な正数が必要です")
+    check_out(a.out)
+
+
+def cmd_table5_plan(a):
+    from .table5_experiments import table5_memory_plan
+    profile = tiny_profile() if a.preset == "table5-inspired-tiny" else l25_profile()
+    count = a.sessions if a.sessions is not None else profile.K + 2
+    if count < 1:
+        sys.exit("sessions は正整数が必要です")
+    print(json.dumps({"profile": profile.metadata(), "sessions": count,
+                      "memory_plan": table5_memory_plan(profile, count)}, ensure_ascii=False, indent=1))
+
+
+def cmd_table5_run(a):
+    _table5_run_args(a)
+    if a.cmd == "table5-pilot" and not 1 <= a.sessions <= 3:
+        sys.exit("pilot sessions は1..3です")
+    profile = l25_profile() if a.preset == "table5-inspired-l25" else tiny_profile()
+    if a.cmd == "table5-scale" and profile.label != "table5-inspired-l25":
+        sys.exit("table5-scale は固定 l25 preset のみ受け付けます")
+    if a.cmd == "table5-pilot" and profile.label != "table5-inspired-l25":
+        sys.exit("table5-pilot は実寸 l25 preset のみ受け付けます")
+    if a.cmd == "table5-scale" and a.extra < 0:
+        sys.exit("extra は非負整数が必要です")
+    count = a.sessions if a.cmd == "table5-pilot" else profile.K + a.extra
+    from .table5_experiments import run_table5_cuda
+    try:
+        result = run_table5_cuda(profile, a.seed, count, a.budget, a.mem_gb, a.gpu_gb,
+                                 a.out, pilot=a.cmd == "table5-pilot")
+    except (ImportError, RuntimeError, ValueError, MemoryError) as exc:
+        sys.exit(f"Table5 CUDA 実験を開始/継続できません: {exc}")
+    if result.get("completed") is not True:
+        sys.exit(f"未達: {result.get('aborted', result.get('error', 'incomplete'))}")
+    if a.cmd == "table5-scale":
+        if (result.get("full_experiment_completed") is not True
+                or result.get("table5_bridge_gate") is not True):
+            sys.exit("Table5 scale did not complete all required recovery gates")
+    elif result.get("full_experiment_completed") is not False:
+        sys.exit("Table5 pilot must remain a partial run")
 
 
 def cmd_estimate(a):
@@ -156,6 +226,36 @@ def cmd_cuda(a, p=None, pilot=True):
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="cmnw24_ring", description="CMNW24 Appendix A（Table 4）方式の反復観測による復元実験")
     sub = ap.add_subparsers(dest="cmd", required=True)
+    t5 = sub.add_parser("table5-params", help="Table5-inspired scalar/ring profile dimensions (stdlib only)")
+    t5.add_argument("--preset", choices=("table5-inspired-l25", "table5-inspired-tiny"),
+                     default="table5-inspired-l25")
+    t5.set_defaults(fn=cmd_table5_params)
+    t5s = sub.add_parser("table5-small", help="d=256 Table5-inspired CUDA complete-recovery test profile")
+    t5s.add_argument("--preset", choices=("table5-inspired-tiny",), default="table5-inspired-tiny")
+    t5s.add_argument("--backend", choices=("cuda",), required=True)
+    t5s.add_argument("--seed", type=int, default=0)
+    t5s.add_argument("--out", required=True, help="結果 JSON の保存先（リポジトリ内・新規ファイルのみ）")
+    for key, default in (("budget", None), ("mem-gb", None), ("gpu-gb", None)):
+        t5s.add_argument("--"+key, type=float, required=True, dest=key.replace('-', '_'))
+    t5s.set_defaults(fn=cmd_table5_small)
+    t5p = sub.add_parser("table5-plan", help="Table5 profile の CUDA 不使用資源計画")
+    t5p.add_argument("--preset", choices=("table5-inspired-l25", "table5-inspired-tiny"), default="table5-inspired-l25")
+    t5p.add_argument("--sessions", type=int)
+    t5p.set_defaults(fn=cmd_table5_plan)
+    for name in ("table5-pilot", "table5-scale"):
+        sp = sub.add_parser(name, help="Table5-inspired explicit CUDA experiment")
+        sp.add_argument("--preset", choices=("table5-inspired-l25", "table5-inspired-tiny"), default="table5-inspired-l25")
+        sp.add_argument("--backend", choices=("cuda",), required=True)
+        sp.add_argument("--seed", type=int, required=True)
+        if name == "table5-pilot":
+            sp.add_argument("--sessions", type=int, required=True)
+        else:
+            sp.add_argument("--extra", type=int, default=2)
+        sp.add_argument("--budget", type=float, required=True)
+        sp.add_argument("--mem-gb", type=float, required=True)
+        sp.add_argument("--gpu-gb", type=float, required=True)
+        sp.add_argument("--out", required=True)
+        sp.set_defaults(fn=cmd_table5_run)
     for name, fn in (("params", cmd_params), ("estimate", cmd_estimate), ("small", cmd_small), ("scale", cmd_scale), ('pilot', cmd_cuda)):
         sp = sub.add_parser(name)
         sp.add_argument("--preset", required=True, choices=sorted(all_presets()))

@@ -2,7 +2,8 @@
 import copy
 import unittest
 
-from cmnw24_ring.cuda_experiments import validate_recovery_runs, validate_scale_counts
+from cmnw24_ring.cuda_experiments import (validate_recovery_runs, validate_scale_counts,
+                                          validate_table5_recovery_runs)
 
 
 CHECKS = {
@@ -70,6 +71,23 @@ class TestCudaRecoveryGate(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_scale_counts(812, 811, 0)
         self.assertEqual(validate_scale_counts(812, 812, 0), 812)
+
+    def test_table5_composition_gate_requires_explicit_bridge_checks(self):
+        rows = valid_runs()
+        for row in rows[2:]:
+            row['checks'].update(bridge_public=True, bridge_statement_binding=True)
+        self.assertIsNone(validate_table5_recovery_runs(rows))
+        for key, value in [('bridge_public', None), ('bridge_public', False),
+                           ('bridge_statement_binding', None)]:
+            bad = copy.deepcopy(rows); bad[2]['checks'][key] = value
+            with self.assertRaises(ValueError): validate_table5_recovery_runs(bad)
+        for mutate in (lambda r: r[2]['checks'].pop('bridge_public'),
+                       lambda r: r[2].update(status='undecided'),
+                       lambda r: r[2]['truth'].update(f=None),
+                       lambda r: r[2]['checks'].update(unexpected=False),
+                       lambda r: r[3].update(rejected=[])):
+            bad = copy.deepcopy(rows); mutate(bad)
+            with self.assertRaises(ValueError): validate_table5_recovery_runs(bad)
 
 
 if __name__ == '__main__':

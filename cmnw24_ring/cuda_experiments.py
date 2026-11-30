@@ -97,6 +97,25 @@ def validate_recovery_runs(runs):
     return None
 
 
+def validate_table5_recovery_runs(runs):
+    """Table5 bridge checksを追加し、legacy recovery gateも厳密に適用する。"""
+    if not isinstance(runs, (list, tuple)):
+        raise ValueError('Table5 recovery validation: runs must be a sequence')
+    legacy = copy.deepcopy(runs)
+    bridge_keys = {'bridge_public', 'bridge_statement_binding'}
+    legacy_keys = {'s1_digits_in_0_delta', 't_matches', 's2_digits_in_0_delta',
+                   'u_matches', 'padding_zero', 'A2_relation', 'transcripts_reproduced'}
+    for original, row in zip(runs, legacy):
+        checks = original.get('checks', {})
+        if original.get('name') in ('exactly_r0r1', 'all_plus_tampered'):
+            if any(checks.get(key) is not True for key in bridge_keys):
+                raise ValueError('Table5 recovery validation: bridge checks must be explicitly true')
+        row['checks'] = {key: value for key, value in checks.items() if key not in bridge_keys}
+        if any(key not in legacy_keys and value is not True for key, value in checks.items()):
+            raise ValueError('Table5 recovery validation: unexpected failed check')
+    validate_recovery_runs(legacy)
+
+
 class Progress:
     """出力を最初に排他的に作成。JSONL は段階ごと flush、最終 JSON は今回作った inode のみ更新。"""
     def __init__(self,path):
@@ -197,7 +216,8 @@ def solve_sample(e,rng,pivots=3):
                 warning='外挿は測定サンプルのみ。全左逆検算・整合性・再検証・自己検査時間を含まない')
 
 
-def run_cuda(p,seed,sessions,seconds,mem_gb,gpu_gb,out,pilot=False):
+def run_cuda(p,seed,sessions,seconds,mem_gb,gpu_gb,out,pilot=False,*,protocol_factory=None,
+             instance_factory=None,metadata=None,extra_full_gate=None):
     import numpy as np
     from .packed import PackedProtocol
     # 大きな割当と CUDA 初期化の前にパラメータ・出力・予測容量を検査する。
@@ -216,7 +236,17 @@ def run_cuda(p,seed,sessions,seconds,mem_gb,gpu_gb,out,pilot=False):
                          numpy=np.__version__,python=platform.python_version(),
                          instance_seed=seed,session_seed_rule='seed + 1 + session_index',
                          projection='public uint64 seed -> random.Random(seed).randbytes -> CHI_TABLE; -1:1/4,0:1/2,1:1/4',
-                         sequence_matches_cpu=False),stages={})
+                          sequence_matches_cpu=False),stages={})
+    if metadata:
+        result['profile_metadata']=metadata
+        result['params'].pop('soundness_error_log2', None)
+        result['rng'] = dict(generator='NumPy PCG64; challenge positions via Generator.choice(replace=False), signs via Generator.integers(0,2)',
+                             numpy=np.__version__,python=platform.python_version(),
+                             instance_seed=seed,session_seed_rule='seed + 1 + session_index',
+                             bridge_x='NumPy PCG64(seed XOR 0x5A17); one canonical Z_q scalar',
+                             challenge='39 distinct positions uniformly sampled; independent uniform signs; canonical -1=q-1,+1=1',
+                             projection='public uint64 seed -> random.Random(seed).randbytes -> CHI_TABLE; -1:1/4,0:1/2,1:1/4',
+                             sequence_matches_cpu=False)
     if p.label in ADJUSTED_TABLE4:result['adjusted_from_table4']=adjustment_info(p.label)
     elif p.label.startswith('table4-L2^'):result['table4_row']=TABLE4[int(p.label.split('^')[1])]
     # 強制終了でもどの次元・seed・予算だったかが初期 summary に残るよう先に書く。
@@ -224,7 +254,8 @@ def run_cuda(p,seed,sessions,seconds,mem_gb,gpu_gb,out,pilot=False):
     t0=time.perf_counter()
     try:
         with budget(seconds,int(mem_gb*2**30)):
-            e=PackedProtocol(p,notify=progress.event);progress.engine=e
+            e=(protocol_factory(p,notify=progress.event) if protocol_factory else
+               PackedProtocol(p,notify=progress.event));progress.engine=e
             free,total=e.cp.cuda.runtime.memGetInfo()
             available_host=os.sysconf('SC_AVPHYS_PAGES')*os.sysconf('SC_PAGE_SIZE')
             if plan['gpu_peak_bytes']>free-256*2**20:raise MemoryError('現在の GPU 空き容量が不足')
@@ -235,7 +266,7 @@ def run_cuda(p,seed,sessions,seconds,mem_gb,gpu_gb,out,pilot=False):
             progress.event('preflight',memory_plan=plan)
             result['benchmark']=benchmark(e)
             progress.event('warmup_benchmark',**result['benchmark'])
-            t=time.perf_counter();stmt,wit=e.make_instance(seed);e.sync()
+            t=time.perf_counter();stmt,wit=(instance_factory(e,seed) if instance_factory else e.make_instance(seed));e.sync()
             result['stages']['instance_s']=time.perf_counter()-t
             trs=[];timings=[]
             for i in range(sessions):
@@ -274,7 +305,13 @@ def run_cuda(p,seed,sessions,seconds,mem_gb,gpu_gb,out,pilot=False):
                                                        rejected=r.rejected,truth=truth,stages_s=r.seconds,seconds=time.perf_counter()-t))
                     progress.event('recover_complete',**result['recover_runs'][-1])
                     del r
-                validate_recovery_runs(result['recover_runs'])
+                if extra_full_gate:
+                    # Table5 callback validates the original rows, including every extra check.
+                    pass
+                else:
+                    validate_recovery_runs(result['recover_runs'])
+                if extra_full_gate:
+                    extra_full_gate(result, stmt, trs, e)
                 result['full_experiment_completed']=True
             result['completed']=True
     except (TimeBudget,MemoryBudget,MemoryError) as exc:
