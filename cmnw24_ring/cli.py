@@ -77,7 +77,12 @@ def cmd_table5_small(a):
         sys.exit("Table5 small は --backend cuda が必須です")
     _table5_run_args(a)
     from .table5_experiments import run_table5_tiny
-    result = run_table5_tiny(a.seed, a.budget, a.mem_gb, a.gpu_gb, a.out)
+    # 予算超過・出力先不正・CuPy 不在などの運用ミスは cmd_table5_run と同じく
+    # メッセージ付きの終了にする（生の traceback を出さない）。
+    try:
+        result = run_table5_tiny(a.seed, a.budget, a.mem_gb, a.gpu_gb, a.out)
+    except (ImportError, RuntimeError, ValueError, MemoryError) as exc:
+        sys.exit(f"Table5 CUDA 実験を開始/継続できません: {exc}")
     print(json.dumps(result, ensure_ascii=False, indent=1, default=str))
     if (result.get("completed") is not True or result.get("full_experiment_completed") is not True
             or result.get("table5_bridge_gate") is not True):

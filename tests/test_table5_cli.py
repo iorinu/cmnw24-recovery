@@ -47,6 +47,20 @@ class Table5CliTests(unittest.TestCase):
                     main(["table5-small", "--backend", "cuda", "--budget", "1",
                           "--mem-gb", "1", "--gpu-gb", "1", "--out", "results/x.json"])
 
+    def test_small_command_reports_runner_errors_without_traceback(self):
+        # 予算超過・CuPy 不在・資源不足などの通常の運用ミスを生の traceback で出さない。
+        for error in (ValueError("predicted memory exceeds explicit budget"),
+                      ValueError("output must be a new path in an existing repository directory"),
+                      ImportError("No module named 'cupy'"),
+                      RuntimeError("CUDA driver unavailable"),
+                      MemoryError("現在の GPU 空き容量が不足")):
+            with self.subTest(error=type(error).__name__):
+                with patch("cmnw24_ring.table5_experiments.run_table5_tiny", side_effect=error):
+                    with self.assertRaises(SystemExit) as err:
+                        main(["table5-small", "--backend", "cuda", "--budget", "1",
+                              "--mem-gb", "1", "--gpu-gb", "1", "--out", "results/x.json"])
+                self.assertIn(str(error), str(err.exception))
+
     def test_scale_dispatch_uses_profile_sessions_and_requires_all_gates(self):
         from cmnw24_ring.table5_profile import l25_profile
 

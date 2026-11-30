@@ -97,11 +97,17 @@ def validate_recovery_runs(runs):
     return None
 
 
-def validate_table5_recovery_runs(runs):
-    """Table5 bridge checksを追加し、legacy recovery gateも厳密に適用する。"""
+def table5_legacy_gate_rows(runs):
+    """Table5 bridge checks を検証し、legacy gate に渡せる行（bridge key を除いた複製）を返す。
+
+    legacy gate は checks が 7 項目と完全一致することを要求するため、派生実験が足した
+    bridge check を含む行はそのままでは渡せない。この関数は「追加 check を検証して取り除く」
+    だけを担い、legacy gate 自体は呼ばない。legacy gate の適用は apply_full_gates が
+    無条件に行う（呼び出し側が legacy gate を呼び忘れても成功にならないようにするため）。
+    """
     if not isinstance(runs, (list, tuple)):
         raise ValueError('Table5 recovery validation: runs must be a sequence')
-    legacy = copy.deepcopy(runs)
+    legacy = copy.deepcopy(list(runs))
     bridge_keys = {'bridge_public', 'bridge_statement_binding'}
     legacy_keys = {'s1_digits_in_0_delta', 't_matches', 's2_digits_in_0_delta',
                    'u_matches', 'padding_zero', 'A2_relation', 'transcripts_reproduced'}
@@ -113,7 +119,53 @@ def validate_table5_recovery_runs(runs):
         row['checks'] = {key: value for key, value in checks.items() if key not in bridge_keys}
         if any(key not in legacy_keys and value is not True for key, value in checks.items()):
             raise ValueError('Table5 recovery validation: unexpected failed check')
-    validate_recovery_runs(legacy)
+    return legacy
+
+
+def validate_table5_recovery_runs(runs):
+    """Table5 bridge checksを追加し、legacy recovery gateも厳密に適用する。"""
+    validate_recovery_runs(table5_legacy_gate_rows(runs))
+
+
+def _check_rows_only_narrowed(rows, legacy_rows):
+    """正規化が「追加 check キーの削除」だけに留まっているかを元の行と突き合わせる。
+
+    正規化関数は呼び出し側から渡されるので、これを検査しないと「全部 True の行を作って返す」
+    正規化で legacy gate を実質無効化できてしまう。gate の判定材料（name/status/layers/
+    truth/rejected と残した check の値）が元の行と一致することを要求し、正規化にできることを
+    キーの削除だけに限定する。
+    """
+    def reject(message):
+        raise ValueError(f'recovery validation: {message}')
+    if not isinstance(legacy_rows, (list, tuple)) or len(legacy_rows) != len(rows):
+        reject('normalized gate rows must keep every run')
+    for original, row in zip(rows, legacy_rows):
+        for key in ('name', 'status', 'layers', 'truth', 'rejected'):
+            if row.get(key) != original.get(key):
+                reject(f'normalized gate rows must not change {key}')
+        checks = original.get('checks', {})
+        if any(key not in checks or checks[key] != value
+               for key, value in row.get('checks', {}).items()):
+            reject('normalized gate rows must not alter check values')
+
+
+def apply_full_gates(result, stmt, transcripts, engine, *,
+                     normalize_gate_rows=None, extra_full_gate=None):
+    """full run の成功 gate をまとめて適用する。legacy gate は callback の有無に関わらず走る。
+
+    以前は extra_full_gate がある場合に legacy gate の呼び出しを callback 側に任せていたため、
+    legacy gate を呼ばない callback を渡すと 7 項目の自己検査・status・truth・rejected の
+    照合がすべて黙って飛んだまま full 成功が立つ（fail-open）構造だった。ここで legacy gate を
+    無条件に実行し、追加 gate はその後に重ねるだけにする。
+    """
+    rows = result['recover_runs']
+    legacy_rows = normalize_gate_rows(rows) if normalize_gate_rows else rows
+    if normalize_gate_rows:
+        _check_rows_only_narrowed(rows, legacy_rows)
+    validate_recovery_runs(legacy_rows)
+    if extra_full_gate:
+        extra_full_gate(result, stmt, transcripts, engine)
+    return None
 
 
 class Progress:
@@ -217,7 +269,7 @@ def solve_sample(e,rng,pivots=3):
 
 
 def run_cuda(p,seed,sessions,seconds,mem_gb,gpu_gb,out,pilot=False,*,protocol_factory=None,
-             instance_factory=None,metadata=None,extra_full_gate=None):
+             instance_factory=None,metadata=None,normalize_gate_rows=None,extra_full_gate=None):
     import numpy as np
     from .packed import PackedProtocol
     # 大きな割当と CUDA 初期化の前にパラメータ・出力・予測容量を検査する。
@@ -305,13 +357,9 @@ def run_cuda(p,seed,sessions,seconds,mem_gb,gpu_gb,out,pilot=False,*,protocol_fa
                                                        rejected=r.rejected,truth=truth,stages_s=r.seconds,seconds=time.perf_counter()-t))
                     progress.event('recover_complete',**result['recover_runs'][-1])
                     del r
-                if extra_full_gate:
-                    # Table5 callback validates the original rows, including every extra check.
-                    pass
-                else:
-                    validate_recovery_runs(result['recover_runs'])
-                if extra_full_gate:
-                    extra_full_gate(result, stmt, trs, e)
+                # legacy gate は常に適用し、派生実験の追加 check は正規化＋追加 gate で重ねる。
+                apply_full_gates(result,stmt,trs,e,normalize_gate_rows=normalize_gate_rows,
+                                 extra_full_gate=extra_full_gate)
                 result['full_experiment_completed']=True
             result['completed']=True
     except (TimeBudget,MemoryBudget,MemoryError) as exc:
