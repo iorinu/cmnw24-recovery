@@ -210,12 +210,8 @@ class PackedProtocol:
     def session(self,stmt,wit,seed=0,fixed=None):
         p = self.p
         rng = np.random.Generator(np.random.PCG64(seed))
-        def challenge(n):
-            x = rng.integers(-p.kappa,p.kappa+1,size=(n,p.d),dtype=np.int64)
-            # 負の数の uint64 キャストによる 2^64 巻戻りと q の差を補正する。
-            return np.where(x<0,np.uint64(p.q)-(-x).astype(np.uint64),x.astype(np.uint64)).astype(np.uint64)
-        c1 = fixed.c1 if fixed else challenge(p.r0)
-        c2 = fixed.c2 if fixed else challenge(p.r1)
+        c1 = fixed.c1 if fixed else self.sample_challenge(p.r0, rng)
+        c2 = fixed.c2 if fixed else self.sample_challenge(p.r1, rng)
         B = fixed.B if fixed else rng.integers(0,p.q,size=(p.l,p.lam),dtype=np.uint64)
         pseed = fixed.p_seed if fixed else int(rng.bit_generator.random_raw())
         tr = PackedTranscript(None,c1,None,None,None,B,None,c2,None,pseed,fixed.P if fixed else None)
@@ -232,6 +228,12 @@ class PackedProtocol:
         for name,a in (('v0',v0),('y1',y1),('v1',v1),('p',pv.reshape(-1)),('gamma',gamma),('y2',y2)):
             setattr(tr,name,self.cpu(a))
         return tr
+
+    def sample_challenge(self, count, rng):
+        """既存 Table 4 の dense challenge。派生方式が分布を差し替えられる hook。"""
+        x = rng.integers(-self.p.kappa,self.p.kappa+1,size=(count,self.p.d),dtype=np.int64)
+        # 負の数の uint64 キャストによる 2^64 巻戻りと q の差を補正する。
+        return np.where(x<0,np.uint64(self.p.q)-(-x).astype(np.uint64),x.astype(np.uint64)).astype(np.uint64)
 
     def equal(self,a,b):
         return bool(self.cp.array_equal(self.dev(a),self.dev(b)))

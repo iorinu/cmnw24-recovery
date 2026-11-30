@@ -13,6 +13,7 @@
 - `README.md`: 基本方式の定義、範囲、CPU の使い方、限界。
 - `docs/experiment-report.md`: 基本方式の詳しい資料。
 - `docs/table4-experiment.md`: 環方式、CUDA backend、資源・実験上の注意。
+- `docs/specs/table5-inspired-l25.md` と `docs/table5-inspired-experiment.md`: 別 namespace の Table 5-inspired sparse CUDA 実装仕様と実験記録。これは Table 4 経路そのものでも Table 5 の厳密再現でもない。pilot/full の実施範囲を区別してください。
 - `pyproject.toml`: Python バージョンと依存関係。
 - 振る舞いを変える場合は、対象実装と対応する `tests/` を読み、公開 API・CLI 呼び出し元も確認してください。
 - 文書とコードが食い違う場合、現在のコードとテストを確認してから文書を直してください。履歴的な実験メモだけを根拠に現行動作を決めないでください。
@@ -48,6 +49,7 @@
 - CuPy RawKernel は生のメモリ配置に注意が必要です。kernel が C-contiguous を前提にする入力では、論理要素順と shape/stride を検査・正規化してください。明示 `P` の Fortran-order・stride 配列について `tests/test_packed_p_layout.py` の host と実 GPU 回帰を保ってください。
 - VRAM 使用量を抑えるには packed arrays、`P` seed の再生成、column tiling を優先し、全 `P` の保持や全 RHS の複製を避けてください。source proof は reference として残してください。
 - 環方式の capacity/padding 条件を保ち、容量不足時に係数を黙って切り捨てたり、`L` を暗黙に縮めたりしないでください。
+- Table5-inspired scalar `L` は `Z_q` 係数数、対応する `L_ring` は `R_q` 元数であり、Table 4 の `L`（`R_q` 元数）と混同しないでください。新規結果の状態・provenance・フル成功gateを記述するときは、JSONとprogressを照合し、pilot sampleをfull recoveryと呼ばないでください。
 
 ## 変更と実験の進め方
 

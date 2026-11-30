@@ -2,12 +2,15 @@
 
 CMNW24（Cini–Malavolta–Nguyen–Wee, CRYPTO 2024。論文情報は[下の「論文の参照先」](#論文の参照先)）の格子ベース多項式コミットメントを Python で実装した。同じ witness・同じ評価点に対し、**検証者のチャレンジだけを独立に変えた対話セッション**を繰り返し観測する。そのうえで、**公開情報だけから witness を復元できるか**を調べた。
 
-扱う方式は 2 つある。
+基本方式・Appendix A の2方式と、Appendix A を基盤にした Table5-inspired 研究バリアントを扱う。
 
 | 方式 | 実装 | 詳細ドキュメント |
 |---|---|---|
 | §4 コミットメント＋§5.1 Fig. 6 の**基本方式**（Z_q 上、単一の r） | `cmnw24_recovery/`（標準ライブラリのみ） | [`docs/experiment-report.md`](docs/experiment-report.md) |
 | **Appendix A** の環 R_q 上の方式（Eq.(18)、Fig. 7。Table 4 のパラメータ） | `cmnw24_ring/`（CPU は標準ライブラリのみ。optional で CuPy/CUDA） | [`docs/table4-experiment.md`](docs/table4-experiment.md) |
+| **Table 5-inspired** sparse CUDA 研究バリアント（scalar Z_q 係数） | `cmnw24_ring/` の専用 runner | [`docs/table5-inspired-experiment.md`](docs/table5-inspired-experiment.md)、[`docs/specs/table5-inspired-l25.md`](docs/specs/table5-inspired-l25.md) |
+
+Table5-inspired の CUDA runner は Table 4 経路とは別の実験用設定で、Table 5 の完全再現・安全性評価ではない。`table5-params` / `table5-plan` は CUDA import なしで実行できる。`table5-small` / `table5-pilot` / `table5-scale` は CUDA backend、資源予算、新しい `--out` 先を明示して実行する。実寸の記録では scalar `L=2^25`, `d=256`, weight 39 を用いたが、552件の生成・受理と550件 exact-K recovery までで、次の tampered-inclusive case は CuPy pool の5 GiB上限に達し中断、全体 gate 未完了である。最新コードは gate・CLI・provenance の修正であり、この先行 trial は再実行されていない。
 
 > **最初に断っておくこと**
 > - **論文の安全性主張を破ったことは示さない。** 本実験には、論文が主張する安全性（binding、知識健全性など）が破れていることを示す証拠はない。これとは別の点として、論文は hiding をそもそも要求していない（§2.1 "we do not require hiding"、PDF p.4）。基本方式では最初のメッセージ y_0 が秘密の一部 s_0 そのものである。本実験は、反復した対話型証明が公開評価値のほかにどれだけ情報を与えるかを測ったものである。hiding・知識健全性・MSIS の安全性は評価していない。
@@ -35,6 +38,7 @@ CMNW24（Cini–Malavolta–Nguyen–Wee, CRYPTO 2024。論文情報は[下の�
 | 基本方式 | f ∈ Z_q^L の**有限体 Z_q の成分数**。L = r^{ℓ+1}κnτ。n=κ=τ=1 なら一変数多項式の係数の個数（次数 < L） |
 | Table 4 | **環 R_q（d=32）の元の個数**。L = r0·r1·r2·n（Appendix A "Relation"、A.3 "r0 r1 r2 = L/n"） |
 | Table 5 | 原文 A.4 は Z_q 上の "degree L polynomials"。L が係数の個数か次数そのものかは書かれていない |
+| Table5-inspired variant | 実装上の scalar `L` は Z_q 係数数。対応する `L_ring` は R_q 元数で、Table 4 の `L` とは別 |
 
 ## 代表結果
 
@@ -46,10 +50,12 @@ CMNW24（Cini–Malavolta–Nguyen–Wee, CRYPTO 2024。論文情報は[下の�
 | 基本方式 L9 / L12 / L15-r32-a4 | 2^9〜2^15 | 128〜1,088 件（各 seed 0） | r^ℓ 件目でフルランクになり、全一致した | [`L9`](results/scale_L9-r8-a3.json), [`L12`](results/scale_L12-r16-a3.json), [`L15-a4`](results/scale_L15-r32-a4.json) |
 | Appendix A、Table 4 L=2^12 列の値（CPU） | 4,096 個の R_q 元 | 20 件 | 18 件（=r0·r1）で s1・s2・f が全一致し、自己検査 7 項目も成功。17 件では s2 がランク不足 | [`table4_scale_L12_seed0.json`](results/table4_scale_L12_seed0.json) |
 | **Appendix A、Table 4 L=2^20 列の値（CUDA）** | **1,048,576 個の R_q 元** | **814 件** | **812 件**（=r0·r1）で s1・s2・f が全一致し、自己検査 7 項目も成功。811 件では s1 だけが決まった | [`table4_cuda_L20_seed0_full_v1.json`](results/table4_cuda_L20_seed0_full_v1.json) |
+| **Table5-inspired scalar L=2^25（CUDA）** | **2^25 個の Z_q 係数** | **552 生成・受理** | **550 観測 exact-K ケースで f/s1/s2 全一致、9 checks 成功。改ざん込み次ケースは5 GiB pool上限で中断し、全体 gate 未完了** | [`table5_inspired_L25_seed0_full_v1.json`](results/table5_inspired_L25_seed0_full_v1.json)、[記録](docs/table5-inspired-experiment.md) |
 
 - 基本方式の 1,088 件は「観測して検証した件数」、1,024 件は「s_2 の連立方程式がフルランクになった件数」である。Table 4 L=2^12 の 20 件と 18 件、L=2^20 の 814 件と 812 件も同じ関係にある。
 - **ここに出てくる件数（r^ℓ、r0·r1）は、y だけを使う本実装の構造化解法にとっての計数下界**である。秘密の復元一般に必要な件数の下界ではない。v_i などほかの公開情報や、桁・ノルムの非線形条件も使えば、より少ない件数で決まる可能性は否定できない。実際、小規模の密モデルでは、より少ない件数で f が一意に決まった（Appendix A の小規模実験）。また、「r^ℓ 件あれば常に足りる」ことも示していない。
 - L=2^20 の実行は、**バグ修正コミット `68df170` より前のコード（`8d91496` と同一）**で行った。修正が対象とする経路と、再実行していないことは [`docs/table4-experiment.md` §6](docs/table4-experiment.md#6-table-4-l220-の-cuda-全規模実験seed-0) に書いた。
+- Table5-inspired L=2^25 は別の sparse CUDA 研究バリアントであり、Table 4 の L=2^20（R_q 元）や Table 5 の厳密再現ではない。550件の exact-K ケースは完了したが、改ざん込みケースを含む全runnerは完了していない（[`詳細`](docs/table5-inspired-experiment.md)）。
 - Table 4 の L=2^16 列は、表の値（n=69）のままだと容量が 952 個足りず、実行を拒否する。n=71 の調整プリセット（論文の値ではない）は**見積もりだけで、実規模では実行していない**。
 
 ### 基本方式と Table 4 / 5 の違い
@@ -68,7 +74,7 @@ CMNW24（Cini–Malavolta–Nguyen–Wee, CRYPTO 2024。論文情報は[下の�
 前提は macOS / Linux、[uv](https://docs.astral.sh/uv/)、Python 3.11 以上である。時間上限に SIGALRM を使うので Unix 専用。既定の CPU 経路は外部依存なしで動く。以下のコマンドはすべてリポジトリのルートで実行する。
 
 ```zsh
-# テスト（HEAD では 134 件。GPU・NumPy のない環境では CUDA 関連 20 件が skip）
+# テスト（実行件数や skip 数は、環境と現行コードに応じて確認する）
 uv run --offline python -m unittest discover -s tests -t .
 
 # 基本方式：次元の照合・費用見積もり・大規模復元（--out なしなら標準出力だけ）

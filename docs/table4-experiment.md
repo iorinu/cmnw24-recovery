@@ -44,7 +44,7 @@ Appendix A の環 R_q = Z_q[X]/(X^d+1) 上の方式（Eq.(18) の関係、Fig. 7
 | 2^16 | 60 | 32 | 69 | 4 | 8 | 3 | 13 | 9 | 8 | 242KB | 602KB |
 | 2^20 | 64 | 32 | 76 | 4 | 8 | 2 | 29 | 28 | 17 | 542KB | 1.77MB |
 
-**L は R_q の元の個数**である（A.3 "r0 r1 r2 = L/n"）。基本方式の L（Z_q 成分数）とも、Table 5 の L（A.4 の "degree L polynomials" over Z_q）とも単位が違う。Table 5（p.39）は d=256・重み 39 のチャレンジ・Fiat–Shamir 損失を含む別の設定で、本実験では扱っていない。
+**L は R_q の元の個数**である（A.3 "r0 r1 r2 = L/n"）。基本方式の L（Z_q 成分数）とも、Table 5 の L（A.4 の "degree L polynomials" over Z_q）とも単位が違う。Table 5（p.39）は d=256・重み 39 のチャレンジ・Fiat–Shamir 損失を含む別の設定である。本書の Table 4 経路では Table 5 / A.4 の変換を扱わない。別途実装された Table5-inspired sparse CUDA 研究バリアント（scalar `L` は Z_q 係数数）は [`table5-inspired-experiment.md`](table5-inspired-experiment.md) を参照。これは Table 5 の厳密再現ではない。
 
 ### 1.3 記法で気づいた不整合と、実装での扱い
 
@@ -79,6 +79,8 @@ Appendix A の環 R_q = Z_q[X]/(X^d+1) 上の方式（Eq.(18) の関係、Fig. 7
 - 解き方：R_q 上で単元をピボットにして Gauss–Jordan 消去を行い、左逆 T を求めて S = T·Y とする。
 - ランク不足の判定：m < K（s1 なら K = r0、s2 なら K = r0r1）のときは、Z_q に展開すると方程式が m·d 本・未知数が K·d 個なので、**計数だけで不足と判定**する。単元ピボットが見つからないときは、CPU 版・CUDA 版とも K·d ≤ 2048 の場合に限り Z_q 展開のランクを測り、K·d より小さければ `rank_deficient` とする。K·d > 2048 でランクを測れない場合と、測ったランクが K·d に達した場合は `undecided` を返す。
 - 公開情報だけで行う**自己検査 7 項目**：s1 の桁 ∈ [0,δ)、t の再計算、s2 の桁 ∈ [0,δ)、u の再計算、パディングが 0、G s1 = (I⊗A2)s2、受理した全観測でトランスクリプトを完全に再現できること。
+
+Table 5-inspired variant は別 namespace の研究経路であり、Table 4 の式・パラメータ・L（R_q 元数）には含めない。詳細と実験状態は [`table5-inspired-experiment.md`](table5-inspired-experiment.md) および [`specs/table5-inspired-l25.md`](specs/table5-inspired-l25.md) に記録する。
 
 ### 2.3 論文と異なる点（厳密な再現ではない点）
 

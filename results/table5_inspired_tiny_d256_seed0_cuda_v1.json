@@ -1,0 +1,441 @@
+{
+ "completed": true,
+ "mode": "scale",
+ "params": {
+  "label": "table5-inspired-tiny",
+  "q": 1152921504606846869,
+  "q_bits": 60,
+  "q_mod_8": 5,
+  "d": 256,
+  "n": 1,
+  "delta": 1048576,
+  "alpha": 3,
+  "kappa": 1,
+  "lambda": 192,
+  "l": 4,
+  "r0": 2,
+  "r1": 2,
+  "r2": 2,
+  "L": 7,
+  "capacity": 8,
+  "padding": 1,
+  "beta": 1048575,
+  "beta1": 536870400,
+  "beta2": 274877644800,
+  "beta_p": 824632934400,
+  "checks": {
+   "q_prime_5mod8": true,
+   "kappa_lt_sqrt_q_over_8": true,
+   "beta1_lt_q_half": true,
+   "beta2_lt_q_half": true,
+   "beta_p_lt_q_half": true,
+   "capacity_ge_L": true
+  },
+  "dims": {
+   "A1": [
+    1,
+    6
+   ],
+   "A2": [
+    1,
+    6
+   ],
+   "t": 2,
+   "s1": 12,
+   "s2": 24,
+   "f": 8,
+   "x0": 2,
+   "x1": 2,
+   "x2": 2,
+   "v0": 2,
+   "y1": 6,
+   "e": 12,
+   "v1": 2,
+   "P": [
+    192,
+    1536
+   ],
+   "p": 384,
+   "B": [
+    4,
+    192
+   ],
+   "gamma": 8,
+   "y2": 6
+  },
+  "commitment_bytes": 3840,
+  "proof_bytes_lemma5_bounds": 38256
+ },
+ "seed": 0,
+ "sessions_planned": 6,
+ "memory_plan": {
+  "host_peak_bytes": 1075173376,
+  "gpu_peak_bytes": 268943360,
+  "packed_A_bytes": 24576,
+  "witness_bytes": 90112,
+  "observation_rhs_bytes": 147456,
+  "projection_one_session_bytes": 294912,
+  "augmented_inverse_bytes": 122880,
+  "host_fixed_reserve_bytes": 1073741824,
+  "memory_model": "conservative-live-arrays; allocator pool capped separately; soft host RSS cap"
+ },
+ "budget": {
+  "seconds": 180.0,
+  "host_gib": 4.0,
+  "gpu_pool_gib": 2.0
+ },
+ "rng": {
+  "generator": "NumPy PCG64; challenge positions via Generator.choice(replace=False), signs via Generator.integers(0,2)",
+  "numpy": "2.4.6",
+  "python": "3.11.15",
+  "instance_seed": 0,
+  "session_seed_rule": "seed + 1 + session_index",
+  "bridge_x": "NumPy PCG64(seed XOR 0x5A17); one canonical Z_q scalar",
+  "challenge": "39 distinct positions uniformly sampled; independent uniform signs; canonical -1=q-1,+1=1",
+  "projection": "public uint64 seed -> random.Random(seed).randbytes -> CHI_TABLE; -1:1/4,0:1/2,1:1/4",
+  "sequence_matches_cpu": false
+ },
+ "stages": {
+  "instance_s": 0.0372136410001076
+ },
+ "profile_metadata": {
+  "profile": "table5-inspired-tiny",
+  "kind": "table5_inspired_experimental",
+  "is_exact_table5_reproduction": false,
+  "paper_table_values_inferred": false,
+  "security_evaluated": false,
+  "fiat_shamir": false,
+  "hnf_optimization": false,
+  "dimensions": {
+   "scalar_L": 1792,
+   "ring_L": 7,
+   "ring_degree_d": 256,
+   "capacity": 8,
+   "padding": 1,
+   "K": 4
+  },
+  "challenge": {
+   "distribution": "exact_ternary_hamming_weight_39",
+   "signs": "independent_uniform"
+  },
+  "parameters": {
+   "q": 1152921504606846869,
+   "n": 1,
+   "delta": 1048576,
+   "alpha": 3,
+   "kappa": 1,
+   "lambda": 192,
+   "r0": 2,
+   "r1": 2,
+   "r2": 2
+  },
+  "source_manifest": {
+   "sha256": {
+    "cmnw24_recovery/__init__.py": "07b3875dc10a0be877af1337b258064158f8f34e4d109b34a4353f73f171272a",
+    "cmnw24_recovery/cli.py": "c01c8d754ed3dadc820d04f28485f8c6b086433b4908a6846e2664dfcb9596a6",
+    "cmnw24_recovery/cost.py": "c9f05e50f8adce426d3eef87d44e884ae6ccee1ca0834eed62e4b4d35bd69879",
+    "cmnw24_recovery/experiments.py": "f33635513143ab281ad50c7ebda5f0048d2a58c3ddad8ddb004415e216c73e0a",
+    "cmnw24_recovery/field.py": "d9bfa4696e830d9f677bb81b1770f6964d66d452e8f86c7c0047ecdd9284007d",
+    "cmnw24_recovery/kron.py": "45a20878c50b4ed17dc2f67bb4b3cfdc677f9e4fcee5385f3976645a1abbdb15",
+    "cmnw24_recovery/oracle.py": "6b2b5f0c17a9bdb9df20caf8c9558a6457836eb1ef60c74d5da5443722f3c01b",
+    "cmnw24_recovery/params.py": "8abd7418466be0e8c0d63a359945da15a90ffb84d44c9a1206fa4fb92420830d",
+    "cmnw24_recovery/recovery.py": "2d7a6f67e3bd1caa849612ff09bf05c3d7519c329b12f68fa08d6e53f1c46816",
+    "cmnw24_recovery/scheme.py": "0afba6701d78f2e61cc1adcd3f1a5a999a02e240514b23d233a08820365917cf",
+    "cmnw24_ring/__init__.py": "d7f48d6c1dd9bdda56613dd8a5da894d636bde83d43eeb6f0e934555a23d532b",
+    "cmnw24_ring/cli.py": "df471d07141b72eb3dc2aeb34e899fa6b1fb77fdedd5b24620071be0cde93668",
+    "cmnw24_ring/cuda_backend.py": "08654a5402678c484ea0973b738690d72a3af1a0c2b93d8e50fe7528d41d7d03",
+    "cmnw24_ring/cuda_experiments.py": "d564306ce313b8e7c886a9b5d16576232422d09da75911d431eefc6ccb74ebfc",
+    "cmnw24_ring/experiments.py": "285f10e2a0911566d939b12267f1e0bd168563f045aff4670cdf2eaaace6411d",
+    "cmnw24_ring/oracle.py": "9a7ddd8e629ae87c76fb13e3548791b68642748573441ae78d96f0393f329e42",
+    "cmnw24_ring/packed.py": "86fb2537f228737268f61807e005d4c04c7ecd575a30b39cb0ed7ad37045db39",
+    "cmnw24_ring/packed_kernels.py": "b4593faefe08dc87cbe54347ebe2edb5a2fe188e542ef7c31a45a70b04fb22ee",
+    "cmnw24_ring/params.py": "b416f4d1fcefd33e2d97adaad7075cd8ed62c03692e08ba67e7c2657aacbc5ba",
+    "cmnw24_ring/recovery.py": "f1b5dfe3bf301a436b14a1e91ee7bd6cff570e0d681669d9b7b33aa035c58bb7",
+    "cmnw24_ring/ring.py": "4bbdfd5a640194a7e43e7f9c5094eff681061a46b57109e44a7669237f7ac15b",
+    "cmnw24_ring/scheme.py": "6cf8e96efbe257a147fc784e5d0fcbf40d1be2ff600b0b7ba6964181fcc8d140",
+    "cmnw24_ring/table5_bridge.py": "dbfe1b57f307754259af0f938dbadb480a2358aadf4ca72bdb4f47b83676c059",
+    "cmnw24_ring/table5_experiments.py": "7c7701d0c269a90f58d6c0c732714321000ae969ba35251f1eeaace8f57a9269",
+    "cmnw24_ring/table5_packed.py": "ec2d6609766179a5e21290c6a7a9adcb1fafe250746b5b03d42052f52f6eb6e8",
+    "cmnw24_ring/table5_profile.py": "e604e280ea438cbce8519b6279129149b2bd6a601496041c731e51846f33b773",
+    "cmnw24_ring/table5_protocol.py": "0ba3efaad04efce4f8e91df78ebdbee2c4015a6b96ea0b37e9504f20ff2c89ee",
+    "cmnw24_ring/table5_sparse.py": "505ec7da13bd41c8b1c6033ccb0d5d70b8443612eae1065d40c6413b40c2221b",
+    "pyproject.toml": "98b9c7c879f4608cf8e0effa5ab5f7332db1897257455ab1f1cfe39d0152092e",
+    "uv.lock": "70eed07ba3011bb56e2517da6df7f21cdadbd96032f2e1b889bb77cd0ca011f1"
+   },
+   "dirty_before_launch": [
+    " M README.md",
+    " M cmnw24_ring/cli.py",
+    " M cmnw24_ring/cuda_experiments.py",
+    " M cmnw24_ring/packed.py",
+    " M tests/test_cuda_recovery_gate.py",
+    "?? cmnw24_ring/table5_bridge.py",
+    "?? cmnw24_ring/table5_experiments.py",
+    "?? cmnw24_ring/table5_packed.py",
+    "?? cmnw24_ring/table5_profile.py",
+    "?? cmnw24_ring/table5_protocol.py",
+    "?? cmnw24_ring/table5_sparse.py",
+    "?? docs/specs/",
+    "?? results/table5_cuda_tiny_smoke.json",
+    "?? results/table5_cuda_tiny_smoke.json.progress.jsonl",
+    "?? results/table5_cuda_tiny_smoke_v2.json",
+    "?? results/table5_cuda_tiny_smoke_v2.json.progress.jsonl",
+    "?? tests/test_table5_bridge.py",
+    "?? tests/test_table5_cli.py",
+    "?? tests/test_table5_cuda.py",
+    "?? tests/test_table5_profile.py",
+    "?? tests/test_table5_recovery.py",
+    "?? tests/test_table5_sparse_challenge.py"
+   ]
+  },
+  "source_manifest_scope": "top-level Python modules in cmnw24_ring and cmnw24_recovery, pyproject.toml, and uv.lock",
+  "capture_time_unix": 1796011860.677789,
+  "host": {
+   "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+   "machine": "x86_64",
+   "cpu_count": 16,
+   "total_ram_bytes": 25201336320
+  },
+  "git_head": "0b223f31cb1be996f026cff007b766e6993a157a",
+  "git_branch": "feat/table5-inspired-l25"
+ },
+ "device": {
+  "backend": "cupy-rawkernel-exact-pseudo-mersenne",
+  "device_name": "NVIDIA GeForce RTX 5060",
+  "device_id": 0,
+  "q": 1152921504606846869,
+  "q_bits": 60,
+  "free_bytes_before": 7361003520,
+  "total_bytes": 8546484224,
+  "cupy": "14.2.0",
+  "cuda_runtime": 12090
+ },
+ "benchmark": {
+  "shape": [
+   8,
+   32,
+   8,
+   256
+  ],
+  "exact_equal": true,
+  "cpu_s": 0.8031157359996541,
+  "gpu_resident_s": 0.00371813799984011,
+  "gpu_including_transfer_s": 0.0040646669999659935,
+  "resident_speedup": 215.99944274101455,
+  "transfer_speedup": 197.584632641831
+ },
+ "sessions": [
+  {
+   "prove_s": 0.021336487000098714,
+   "verify_s": 0.20763407599997663
+  },
+  {
+   "prove_s": 0.0047373410002364835,
+   "verify_s": 0.01493721099996037
+  },
+  {
+   "prove_s": 0.0072868550000748655,
+   "verify_s": 0.014248876000237942
+  },
+  {
+   "prove_s": 0.005419566000000486,
+   "verify_s": 0.011631411000053049
+  },
+  {
+   "prove_s": 0.0043265160002192715,
+   "verify_s": 0.011399949999940873
+  },
+  {
+   "prove_s": 0.004816374000256474,
+   "verify_s": 0.012594710000030318
+  }
+ ],
+ "tampered_y2": [
+  false,
+  [
+   "eval_y2",
+   "A2",
+   "N"
+  ]
+ ],
+ "tampered_gamma": [
+  false,
+  [
+   "gamma_const",
+   "N"
+  ]
+ ],
+ "recover_runs": [
+  {
+   "name": "below_r0",
+   "status": "rank_deficient",
+   "layers": {
+    "s1": {
+     "status": "rank_deficient",
+     "reason": "counting",
+     "m": 1,
+     "K": 2,
+     "inverse_s": 3.602999640861526e-06
+    },
+    "s2": {
+     "status": "rank_deficient",
+     "reason": "counting",
+     "m": 1,
+     "K": 4
+    }
+   },
+   "checks": {
+    "bridge_public": true,
+    "bridge_statement_binding": true
+   },
+   "rejected": [],
+   "truth": {
+    "s1": null,
+    "s2": null,
+    "f": null
+   },
+   "stages_s": {
+    "verify": 0.017652619000273262,
+    "solve": 2.2203999833436683e-05,
+    "self_check": 2.046000190603081e-06
+   },
+   "seconds": 0.018730057000084344
+  },
+  {
+   "name": "below_r0r1",
+   "status": "rank_deficient",
+   "layers": {
+    "s1": {
+     "status": "recovered",
+     "m": 3,
+     "K": 2,
+     "inverse_s": 3.355791120000049,
+     "consistent": true,
+     "apply_consistency_s": 0.06507188899968241
+    },
+    "s2": {
+     "status": "rank_deficient",
+     "reason": "counting",
+     "m": 3,
+     "K": 4
+    }
+   },
+   "checks": {
+    "s1_digits_in_0_delta": true,
+    "t_matches": true,
+    "bridge_public": true,
+    "bridge_statement_binding": true
+   },
+   "rejected": [],
+   "truth": {
+    "s1": true,
+    "s2": null,
+    "f": null
+   },
+   "stages_s": {
+    "verify": 0.044221253999694454,
+    "solve": 3.420897479999894,
+    "self_check": 0.045136783000089054
+   },
+   "seconds": 3.540279516999817
+  },
+  {
+   "name": "exactly_r0r1",
+   "status": "recovered",
+   "layers": {
+    "s1": {
+     "status": "recovered",
+     "m": 4,
+     "K": 2,
+     "inverse_s": 3.3831734390000747,
+     "consistent": true,
+     "apply_consistency_s": 0.007755248000194115
+    },
+    "s2": {
+     "status": "recovered",
+     "m": 4,
+     "K": 4,
+     "inverse_s": 6.8180107840003075,
+     "consistent": true,
+     "apply_consistency_s": 0.015690034999806812
+    }
+   },
+   "checks": {
+    "s1_digits_in_0_delta": true,
+    "t_matches": true,
+    "s2_digits_in_0_delta": true,
+    "u_matches": true,
+    "padding_zero": true,
+    "A2_relation": true,
+    "transcripts_reproduced": true,
+    "bridge_public": true,
+    "bridge_statement_binding": true
+   },
+   "rejected": [],
+   "truth": {
+    "s1": true,
+    "s2": true,
+    "f": true
+   },
+   "stages_s": {
+    "verify": 0.061108153000077436,
+    "solve": 10.226053484000204,
+    "self_check": 0.07338299899993217
+   },
+   "seconds": 10.362423963999845
+  },
+  {
+   "name": "all_plus_tampered",
+   "status": "recovered",
+   "layers": {
+    "s1": {
+     "status": "recovered",
+     "m": 6,
+     "K": 2,
+     "inverse_s": 3.3313109079999776,
+     "consistent": true,
+     "apply_consistency_s": 0.018075865999890084
+    },
+    "s2": {
+     "status": "recovered",
+     "m": 6,
+     "K": 4,
+     "inverse_s": 6.8429905339999095,
+     "consistent": true,
+     "apply_consistency_s": 0.015247214999817515
+    }
+   },
+   "checks": {
+    "s1_digits_in_0_delta": true,
+    "t_matches": true,
+    "s2_digits_in_0_delta": true,
+    "u_matches": true,
+    "padding_zero": true,
+    "A2_relation": true,
+    "transcripts_reproduced": true,
+    "bridge_public": true,
+    "bridge_statement_binding": true
+   },
+   "rejected": [
+    0
+   ],
+   "truth": {
+    "s1": true,
+    "s2": true,
+    "f": true
+   },
+   "stages_s": {
+    "verify": 0.08927123100011158,
+    "solve": 10.210851121999895,
+    "self_check": 0.04609626699993896
+   },
+   "seconds": 10.347439780999593
+  }
+ ],
+ "table5_bridge_gate": true,
+ "full_experiment_completed": true,
+ "seconds_total": 26.00506755000015,
+ "peak_rss_bytes": 452501504,
+ "gpu_peak_sampled_used_bytes": 245760,
+ "gpu_peak_sampled_pool_bytes": 2359296,
+ "gpu_pool_bytes_at_end": 2359296
+}
