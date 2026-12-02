@@ -9,6 +9,7 @@ CMNW24（Cini–Malavolta–Nguyen–Wee, CRYPTO 2024。論文情報は[下の�
 | §4 コミットメント＋§5.1 Fig. 6 の**基本方式**（Z_q 上、単一の r） | `cmnw24_recovery/`（標準ライブラリのみ） | [`docs/experiment-report.md`](docs/experiment-report.md) |
 | **Appendix A** の環 R_q 上の方式（Eq.(18)、Fig. 7。Table 4 のパラメータ） | `cmnw24_ring/`（CPU は標準ライブラリのみ。optional で CuPy/CUDA） | [`docs/table4-experiment.md`](docs/table4-experiment.md) |
 | **Table 5-inspired** sparse CUDA 研究バリアント（scalar Z_q 係数） | `cmnw24_ring/` の専用 runner | [`docs/table5-inspired-experiment.md`](docs/table5-inspired-experiment.md)、[`docs/specs/table5-inspired-l25.md`](docs/specs/table5-inspired-l25.md) |
+| §4 基本コミットメントの **binding 小規模調査**（Def. 3 / Appendix D、正規 opening の探索に限る） | `cmnw24_recovery/binding.py`, `independent.py`, `binding_cli.py`（標準ライブラリのみ） | [`docs/binding-investigation.md`](docs/binding-investigation.md) |
 
 Table5-inspired の CUDA runner は Table 4 経路とは別の実験用設定で、Table 5 の完全再現・安全性評価ではない。`table5-params` / `table5-plan` は CUDA import なしで実行できる。`table5-small` / `table5-pilot` / `table5-scale` は CUDA backend、資源予算、新しい `--out` 先を明示して実行する。実寸の記録では scalar `L=2^25`, `d=256`, weight 39 を用いたが、552件の生成・受理と550件 exact-K recovery までで、次の tampered-inclusive case は CuPy pool の5 GiB上限に達し中断、全体 gate 未完了である。最新コードは gate・CLI・provenance の修正であり、この先行 trial は再実行されていない。
 

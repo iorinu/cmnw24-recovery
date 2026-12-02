@@ -110,6 +110,18 @@ def _norm(v: list[int]) -> int:
 
 def open_check(p: Params, A, t, f, s) -> bool:
     """§4 Open（行列の大きさは関係 R の版）。"""
+    strict_int = lambda x: isinstance(x, int) and not isinstance(x, bool)
+    if not isinstance(A, (list, tuple)) or len(A) != p.n or any(
+            not isinstance(row, (list, tuple)) or len(row) != p.dims()["A"][1] or
+            any(not strict_int(x) for x in row) for row in A):
+        return False
+    if (not isinstance(t, (list, tuple)) or len(t) != p.dims()["t"] or
+            any(not strict_int(x) for x in t) or not isinstance(f, (list, tuple)) or
+            len(f) != p.L or any(not strict_int(x) for x in f)):
+        return False
+    if not isinstance(s, (list, tuple)) or any(not isinstance(layer, (list, tuple)) or
+            any(not strict_int(x) for x in layer) for layer in s):
+        return False
     if len(s) != p.ell + 1 or any(len(s[j]) != p.s_len(j) for j in range(p.ell + 1)):
         return False
     if _IA(p, A, s[0]) != [x % p.q for x in t]:
