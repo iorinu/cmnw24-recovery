@@ -1,0 +1,7 @@
+{"phase": "second_opening_search", "candidates_tried": 1000, "elapsed_seconds": 0.012562149000586942}
+{"phase": "second_opening_search", "candidates_tried": 2000, "elapsed_seconds": 0.025295790001109708}
+{"phase": "second_opening_search", "candidates_tried": 3000, "elapsed_seconds": 0.03849168499982625}
+{"phase": "second_opening_search", "candidates_tried": 4000, "elapsed_seconds": 0.051210745999924256}
+{"phase": "second_opening_search", "candidates_tried": 5000, "elapsed_seconds": 0.06383106999965094}
+{"phase": "second_opening_search", "candidates_tried": 6000, "elapsed_seconds": 0.07654571500097518}
+{"phase": "second_opening_search", "candidates_tried": 7000, "elapsed_seconds": 0.08922344600068755}

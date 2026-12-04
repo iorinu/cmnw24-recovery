@@ -1,0 +1,4 @@
+{"phase": "second_opening_search", "candidates_tried": 1000, "elapsed_seconds": 0.09161060200131033}
+{"phase": "second_opening_search", "candidates_tried": 2000, "elapsed_seconds": 0.18141460900005768}
+{"phase": "second_opening_search", "candidates_tried": 3000, "elapsed_seconds": 0.2707112630014308}
+{"phase": "second_opening_search", "candidates_tried": 4000, "elapsed_seconds": 0.3606595910005126}

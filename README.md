@@ -11,10 +11,12 @@ CMNW24（Cini–Malavolta–Nguyen–Wee, CRYPTO 2024。論文情報は[下の�
 | **Table 5-inspired** sparse CUDA 研究バリアント（scalar Z_q 係数） | `cmnw24_ring/` の専用 runner | [`docs/table5-inspired-experiment.md`](docs/table5-inspired-experiment.md)、[`docs/specs/table5-inspired-l25.md`](docs/specs/table5-inspired-l25.md) |
 | §4 基本コミットメントの **binding 小規模調査**（Def. 3 / Appendix D、正規 opening の探索に限る） | `cmnw24_recovery/binding.py`, `independent.py`, `binding_cli.py`（標準ライブラリのみ） | [`docs/binding-investigation.md`](docs/binding-investigation.md) |
 
+作業全体の到達点（復元・binding の成功と未達）は [`docs/work-status-2026-12-04.md`](docs/work-status-2026-12-04.md) にまとめた。
+
 Table5-inspired の CUDA runner は Table 4 経路とは別の実験用設定で、Table 5 の完全再現・安全性評価ではない。`table5-params` / `table5-plan` は CUDA import なしで実行できる。`table5-small` / `table5-pilot` / `table5-scale` は CUDA backend、資源予算、新しい `--out` 先を明示して実行する。実寸の記録では scalar `L=2^25`, `d=256`, weight 39 を用いたが、552件の生成・受理と550件 exact-K recovery までで、次の tampered-inclusive case は CuPy pool の5 GiB上限に達し中断、全体 gate 未完了である。最新コードは gate・CLI・provenance の修正であり、この先行 trial は再実行されていない。
 
 > **最初に断っておくこと**
-> - **論文の安全性主張を破ったことは示さない。** 本実験には、論文が主張する安全性（binding、知識健全性など）が破れていることを示す証拠はない。これとは別の点として、論文は hiding をそもそも要求していない（§2.1 "we do not require hiding"、PDF p.4）。基本方式では最初のメッセージ y_0 が秘密の一部 s_0 そのものである。本実験は、反復した対話型証明が公開評価値のほかにどれだけ情報を与えるかを測ったものである。hiding・知識健全性・MSIS の安全性は評価していない。
+> - **論文の安全性主張を破ったことは示さない。** 小規模な基本方式の toy 設定では binding の反例を確認したが、論文パラメータ（Table 4 の環方式）や実用パラメータでは未達である。本実験には、論文が主張する安全性（binding、知識健全性など）が破れていることを示す証拠はない。これとは別の点として、論文は hiding をそもそも要求していない（§2.1 "we do not require hiding"、PDF p.4）。基本方式では最初のメッセージ y_0 が秘密の一部 s_0 そのものである。本実験は、反復した対話型証明が公開評価値のほかにどれだけ情報を与えるかを測ったものである。hiding・知識健全性・MSIS の安全性は評価していない。
 > - **Table 4 / Table 5 の厳密な再現ではない。** Table 4 は Appendix A の環上の方式の対話型パラメータである。Table 5 はそれを Z_q 上の多項式向けに変換し、Fiat–Shamir 損失を含めたものである。基本方式の実験は、どちらとも別のプロトコルを扱っている（[詳しくは下](#基本方式と-table-4--5-の違い)）。Appendix A の実験も、HNF 最適化・確率的ノルム上限・Fiat–Shamir は実装していない。
 > - **研究用の試作で、実運用には使えない。** 乱数は再現用の `random.Random` / NumPy PCG64 で暗号用ではなく、定数時間実装でもない。
 > - **大規模の結果は各設定 1 シード（seed 0）だけ**である。必要件数の分布は測っていない（複数シードを使ったのは基本方式の小規模実験などに限られる）。

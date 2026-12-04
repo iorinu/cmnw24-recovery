@@ -164,3 +164,76 @@ uv run --offline python -m cmnw24_recovery.binding_cli game-b --q 7 --r 2 --ell 
   - 同じ設定で extra 20、seed 0/1: 改ざんした 1 件を除外したうえで復元し、`binding_broken`。評価の観測も両方受理された。
   - 候補上限 5: `candidate_budget_exhausted`。時間制限 1 µs: `time_limit`。
 - 長時間・大規模の実験は実行していない。
+
+## 12. 実験用PC（WSL）での小規模攻撃記録
+
+2026-12-02、記録された HEAD は `36233fb9e5a05ae326380160072d6336c98113e9`（`main`）。WSL2/Linux、Python 3.11.15、CPU のみで、依存は隔離した Python 標準ライブラリ環境を使用した。設定は q=7, n=κ=τ=1, r=2, δ=2, α=3、block gadget。Game A は ℓ=1, L=4、random Setup の seed 0〜4。Game B は ℓ=2, L=8、seed 0/1、extra=20、transcript index 1 を改ざん。全試行に候補上限 100,000、ソフト時間予算 10 秒/試行、OS subprocess のハード上限 20 秒、評価点上限 7 を指定した。
+
+| ケース | 結果 | 候補数 | CLI 全体 `wall_seconds_cli` | subprocess 経過（起動込み） |
+|---|---:|---:|---:|---:|
+| A seed 0 | binding_broken | 3 | 0.0031 秒 | 0.0637 秒 |
+| A seed 1 | binding_broken | 4 | 0.0030 秒 | 0.0637 秒 |
+| A seed 2 | binding_broken | 3 | 0.0028 秒 | 0.0638 秒 |
+| A seed 3 | binding_broken | 5 | 0.0028 秒 | 0.0637 秒 |
+| A seed 4 | binding_broken | 5 | 0.0029 秒 | 0.0637 秒 |
+| B seed 0 | binding_broken | 7,209 | 0.0987 秒 | 0.1638 秒 |
+| B seed 1 | binding_broken | 5 | 0.0069 秒 | 0.0636 秒 |
+
+A は 5/5、B は 2/2 で、いずれも異なる f の両 opening が通常 verifier と独立検査に受理され、SIS 検査も成功した。全 7 試行で評価 binding の観測は `observed_distinct_values_both_accepted`。A の評価点 z=0 の値は seed 順に (1,2), (0,3), (1,2), (2,4), (0,4)。各 opening の評価対話はチャレンジ 1 個ずつだった。B は両 seed とも公開 transcript から真の f,s を復元し、改ざん index [1] を除外。別 opening の f は真の f と異なり有効だった。B の z=0 の値は seed 0 が (1,5)、seed 1 が (6,4)、各 opening に検証者チャレンジ 2 個ずつを使った。
+
+時間は指標の範囲が異なる。表の `wall_seconds_cli` は各結果 JSON 内の CLI 全体計測、subprocess 値は summary の `subprocess_elapsed_s` でプロセス起動を含む外側計測であり、探索時間そのものではない。ソフト予算を超えた試行はない。
+
+この設定では Game A の正規 f 候補は q^L=7^4=2,401 個ある一方、commitment 値は 7 通りしかない。異なる f を最大 8 個見るだけで鳩の巣原理により衝突が保証されるため、今回の 3〜5 候補での衝突は極小設定の性質である。この保証は Game A の任意の公開 A に対するもの。Game B は固定された観測 t に対する第二 opening の探索で、同じ保証を持たず、候補数や時間を Game A と単純比較できない。いずれも正規 opening の列挙を基準にした小規模実験であり、新しい witness 補助攻撃、CMNW24 の実用パラメータへの攻撃、または安全性証明の反例を意味しない。`random.Random` は再現用にすぎず、暗号学的乱数ではない。成功数には独立検査を含む全 7 試行だけを数えた。
+
+provenance は実行前に両 package のトップレベル Python モジュール、`pyproject.toml`、`uv.lock` の 33 ファイルについて hash を記録し、summary で実行後も一致したと確認している。これは記録された範囲の確認であり、全ファイルの完全な attestation ではない。binding-focused tests は 102 件 pass、0 skip をこの記録作成時に再確認した。これは今回の実行での全 CPU テスト再実行を意味せず、GPU テストも実行していない。
+
+成果物（既存結果は不変）: [summary](../results/binding_small_q7_v1.summary.json) · [provenance](../results/binding_small_q7_v1.provenance.json)。個別試行: [A seed 0](../results/binding_small_q7_v1_gamea_seed0.json)、[A seed 1](../results/binding_small_q7_v1_gamea_seed1.json)、[A seed 2](../results/binding_small_q7_v1_gamea_seed2.json)、[A seed 3](../results/binding_small_q7_v1_gamea_seed3.json)、[A seed 4](../results/binding_small_q7_v1_gamea_seed4.json)、[B seed 0](../results/binding_small_q7_v1_gameb_seed0.json)、[B seed 1](../results/binding_small_q7_v1_gameb_seed1.json)。
+
+## 13. 拡大した極小設定での追加調査（2026-12-02、WSL）
+
+記録された HEAD は `36233fb`（`main`）。WSL2/Linux、Python 3.11.15、CPU のみ、隔離した標準ライブラリ環境で実行。全試行で r=2, ℓ=3, δ=2, κ=τ=1、block gadget。q=31 は n=1, L=16, α=5、q=127 は n=2, L=32, α=7。Game A は seed 0〜2、Game B は seed 0/1、各プロファイル5試行、2設定合計10試行（seed 0 の A/B は pilot だが10件の内数）。B は extra=40（48 sessions）、transcript index 1 を改ざん。探索順は重複なしの random（A の探索 seed は 10000+seed、B は 20000+seed）。候補上限100,000、ソフト時間15秒/試行、外側 subprocess ハード上限30秒、評価点上限7。pilot の最長は2.87015秒で、その後の6試行も完了した。
+
+| profile / game | seed | 結果 | 候補数 | CLI秒（JSON） |
+|---|---:|---|---:|---:|
+| q=31, n=1, A | 0 / 1 / 2 | 3件とも binding_broken | 10 / 6 / 10 | 0.00517 / 0.00512 / 0.00552 |
+| q=31, n=1, B | 0 / 1 | 2件とも binding_broken | 114 / 24 | 0.02028 / 0.01738 |
+| q=127, n=2, A | 0 / 1 / 2 | 3件とも binding_broken | 311 / 295 / 322 | 0.03517 / 0.03604 / 0.03626 |
+| q=127, n=2, B | 0 / 1 | 2件とも binding_broken | 31,660 / 4,816 | 2.87015 / 0.45737 |
+
+全10件で f が異なる両 opening は通常 verifier と独立 dense checker に受理され、SIS 検査も成功（全件の SIS norm=1、bound=4）。B は4/4で公開情報から f,s を復元し、改ざん [1] を除外、第二 opening の f は真値と異なることを runner が確認した。q=31 の全5試行の評価観測は fresh challenge 3 round ずつで両方受理。q=127 は評価拡張未実装のため `not_applicable_block_vector`（失敗・成功の判定ではない）。q=127 B の2.87015秒と0.45737秒は recover・探索・検査を含む CLI 全体であり、kernel単体時間ではない。summary の該当集計は CLI 3.48847秒、subprocess 4.09407秒（起動込み）で、別の計測範囲として扱う。resource preflight の B_bytes は123,632,640（q=31）/248,139,360（q=127）だが、モデル上の見積もりで実測RAMではない。
+
+q=31 の commitment space は31、q=127,n=2 は16,129と小さい。Game A は攻撃者が C も選べる衝突探索、Game B は固定 C に対する第二 opening 探索であり、結果を同一の探索難度として比較しない。探索順・パラメータも以前の q=7 記録から変わっているため速度比較や制御されたスケーリングの結論は出さない。この実験は有限体上の基本方式の toy 設定で、実用 CMNW24、SLAP、環方式への攻撃ではない。新しい witness-assisted attack、形式的な最小標本数、安全性確率の主張でもない。q=127 の評価 binding（より大きな PCS forgery を含む）については何も主張しない。
+
+この実行で binding-focused tests は102 pass、0 skip。全体テストの再実行および GPU テストは行っていない。記録された33個のソース hash は実行前後で不変、既存 q=7 結果も不変。hash の対象範囲は provenance 記載の package トップレベル Python モジュール、`pyproject.toml`、`uv.lock` に限る。
+
+成果物: [summary](../results/binding_larger_q31_q127_v1.summary.json) · [provenance](../results/binding_larger_q31_q127_v1.provenance.json)。summary から各試行 JSON と progress 記録を参照できる。
+
+
+## 14. q=127, n=2, seed 3 での再現確認（2026-12-04）
+
+既存の q=127, n=2 反例（seed 0〜2）とは別の random Setup として seed 3 を用い、Game A と Game B を新しい成果物名で再実行した。目的は既存結果の追認ではなく、同じ設定で独立に反例が再現することの確認である。環境は WSL2/Linux、Python 3.11.15、CPU のみ。パラメータは q=127, n=2, r=2, ℓ=3, κ=τ=1, δ=2、block gadget（α=7, L=32）。探索は canonical openings のみ、候補上限 100,000、ソフト時間 15 秒/試行、評価点上限 7。
+
+```bash
+uv run --offline python -m cmnw24_recovery.binding_cli game-a --setup-seed 3 --verifier-seed 0 \
+    --q 127 --n 2 --r 2 --ell 3 --kappa 1 --tau 1 --delta 2 \
+    --order random --search-seed 10003 --max-candidates 100000 --time-limit 15 \
+    --progress-every 1000 --eval-max-points 7 \
+    --out results/binding_confirm_q127_n2_seed3_gamea_v1.json
+
+uv run --offline python -m cmnw24_recovery.binding_cli game-b --seed 3 --extra 40 --tamper 1 \
+    --q 127 --n 2 --r 2 --ell 3 --kappa 1 --tau 1 --delta 2 \
+    --order random --search-seed 20003 --max-candidates 100000 --time-limit 15 \
+    --progress-every 1000 --eval-max-points 7 \
+    --out results/binding_confirm_q127_n2_seed3_gameb_v1.json
+```
+
+| game | 結果 | 候補数 | t | 検査 | CLI 秒 |
+|---|---|---:|---|---|---:|
+| A | binding_broken | 159 | (114, 99) | 通常 open_check 2/2、独立 dense checker 2/2、SIS norm=1（bound 4） | 0.0241 |
+| B | binding_broken | 2,296 | (79, 119) | 通常 open_check 2/2、独立 dense checker 2/2、SIS norm=1（bound 4） | 0.2596 |
+
+両ケースとも f は mod q で異なり、`judge_binding` の `reason` は `distinct_f_both_open`。Game B は 48 sessions（extra=40）から改ざん transcript index 1 を除外して復元し、`recovered_f_equals_true_f` と `recovered_s_equals_true_s` が true、第二 opening の f は真の f と異なった（`second_f_equals_true_f=false`）。保存したケース JSON から `Params`・`SetupRecord`・`Opening` を再構築して `judge_binding` を再実行しても、両ケースとも `binding_broken=true`、`open_check` 2/2、独立 dense checker 2/2、SIS 成功、f 相異だった（summary の `reaudit`）。Game A/B とも評価 binding は `not_applicable_block_vector` であり、q=127 の評価 binding については何も主張しない。
+
+この確認では実行前の source hash snapshot を取得していない。したがって「実行前後で source が不変」とは主張せず、成果物 SHA-256 のみ summary に記録する。binding-focused tests はこの確認の前に 102 件 pass、0 skip。全体 CPU テストと GPU テストは再実行していない。
+
+成果物: [summary](../results/binding_confirm_q127_n2_seed3_v1.summary.json)。個別: [Game A](../results/binding_confirm_q127_n2_seed3_gamea_v1.json)、[Game B](../results/binding_confirm_q127_n2_seed3_gameb_v1.json)。これは toy の基本方式・canonical openings に限る反例であり、Table 4、環方式、実用パラメータ、一般 SIS、評価 binding への攻撃ではない。
