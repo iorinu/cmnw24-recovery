@@ -18,7 +18,7 @@
 | 基本方式の binding（小規模） | **反例確認済み** | [`binding-investigation.md`](binding-investigation.md)、`results/binding_small_q7_v1*`、`results/binding_larger_q31_q127_v1*`、`results/binding_confirm_q127_n2_seed3_*` |
 | 基本方式のゼロコミットメント型攻撃 | 一部の custom 設定で成功 | [`binding-kernel-attack.md`](binding-kernel-attack.md) |
 | Table 4 / 環方式の binding | **未達** | [`binding-kernel-attack.md`](binding-kernel-attack.md) 第 6 節、本書 §4 |
-| 環方式の valid-order 攻撃 | 小型 ring では成功、Table 4 は未完了 | [`ring-valid-order-attack.md`](ring-valid-order-attack.md) |
+| 環方式の valid-order 攻撃 | 小型 ring（`β2 > q/2` でノルム検査が無効）では成立、Table 4 は未完了 | [`ring-valid-order-attack.md`](ring-valid-order-attack.md) |
 | 評価 binding（小規模 q=31） | 観測あり | [`binding-investigation.md`](binding-investigation.md) 第 13 節 |
 | 論文本体の安全性主張の反証 | なし | どの実験もそのような主張をしない |
 
@@ -103,7 +103,7 @@
 
 - Table 4 の commitment binding は、`A2Δ=0`、`GΔ≠0`、`||Δ||∞≤β` を満たす短い `Δ` を必要とする。
 - `A2` 周りの LLL を K'=150/200/300/320/400 で試したが、K'=150 の最短ベクトルは 2^59 台で β に届かず、K'=200 は 900 秒で timeout、K'=300/320/400 は `fast`/`heuristic` で `ReductionError: b'infinite loop in babai'`、`proved` で 21〜23 GiB の OOM になった。
-- 環方式の valid-order 攻撃は小型 ring では成立したが、Table 4 `L=2^12` の完全格子（4,928 次元）は LLL/BKZ/flatter が timeout または OOM した。
+- 環方式の valid-order 攻撃は小型 ring では成立したが（`β2 > q/2` でノルム検査が効かない設定）、Table 4 `L=2^12` の完全格子（4,928 次元）は LLL/BKZ/flatter が timeout または OOM した。
 - 結論は「今回の計算資源・手法では Table 4 の binding 反例を構成できなかった」であり、Table 4 が安全である証明でも、破れない証明でもない。
 
 ### 3.7 検証器の周辺観察
