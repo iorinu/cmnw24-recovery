@@ -17,7 +17,8 @@
 | Table 4 環方式の復元（`L=2^20`、CUDA） | 成功（近似実装） | [`table4-experiment.md`](table4-experiment.md)、[`table4_cuda_L20_seed0_full_v1.json`](../results/table4_cuda_L20_seed0_full_v1.json) |
 | 基本方式の binding（小規模） | **反例確認済み** | [`binding-investigation.md`](binding-investigation.md)、`results/binding_small_q7_v1*`、`results/binding_larger_q31_q127_v1*`、`results/binding_confirm_q127_n2_seed3_*` |
 | 基本方式のゼロコミットメント型攻撃 | 一部の custom 設定で成功 | [`binding-kernel-attack.md`](binding-kernel-attack.md) |
-| Table 4 / 環方式の binding | **未達** | [`binding-kernel-attack.md`](binding-kernel-attack.md) 第 6 節、本書 §4 |
+| Table 4 / 環方式の binding | **未達**（scaled n=1,2,4 は opening-level で成功） | [`ring-binding-checks.md`](ring-binding-checks.md)、[`binding-kernel-attack.md`](binding-kernel-attack.md) 第 6 節、本書 §4 |
+| 環方式の opening 検査・評価観測 | 実装・scaled 成功 | [`ring-binding-checks.md`](ring-binding-checks.md)、`cmnw24_ring/binding.py`、`tests/test_ring_binding.py` |
 | 環方式の valid-order 攻撃 | 小型 ring（`β2 > q/2` でノルム検査が無効）では成立、Table 4 は未完了 | [`ring-valid-order-attack.md`](ring-valid-order-attack.md) |
 | 評価 binding（小規模 q=31） | 観測あり | [`binding-investigation.md`](binding-investigation.md) 第 13 節 |
 | 論文本体の安全性主張の反証 | なし | どの実験もそのような主張をしない |
@@ -105,6 +106,7 @@
 - `A2` 周りの RREF 部分格子の LLL を K'=150/200/300/320/400 で試したが、K'=150 の最短ベクトルは 2^59 台で β に届かず、K'=200 は 900 秒で timeout、K'=300/320/400 は `fast`/`heuristic` で `ReductionError: b'infinite loop in babai'`、`proved` で 21〜23 GiB の OOM になった。
 - 完全 q-ary kernel（自由変数部分 + pivot の `q e_i` 2,432 行）を K'=320/400/500/684 で生成した（次元 10,240 / 12,800 / 16,000 / 21,888、入力 0.5〜1.7 GB）。`flatter -rhf 1.01` を 21 GiB 制限で実行したが、K'=320/400/500 は `GNU MP: Cannot allocate memory`、K'=684 は `std::bad_alloc` で、還元済み格子は得られなかった。`β = δ−1 = 2^20−1` なので存在上界には余裕があるが、このホストでは発見できていない。
 - 環方式の valid-order 攻撃は小型 ring では成立したが（`β2 > q/2` でノルム検査が効かない設定）、Table 4 `L=2^12` の完全格子（4,928 次元）は LLL/BKZ/flatter が timeout または OOM した。
+- 2026-12-06 に K'=130（4,160 次元、Table 4 の部分集合）を生成し、`flatter -rhf 1.01` を実行した。非 triangular では約 66 分で全行 2^59 台、triangular では 12 分で alpha 0.0144 まで還元されたが、行単体の最小ノルムは 2^59 台のままで `β2 ≈ 2^40.17` には届かなかった。自由 scalar 次元 1,728 が q 行 2,432 より小さいためと考えられる。K'=160（5,120 次元）と K'=154（4,928 次元）は 17.8 GiB RSS でメモリ不足になり、23 GiB ホストでは自由次元を q 行より大きくする実行ができなかった。詳細は [`ring-binding-checks.md`](ring-binding-checks.md)。
 - 結論は「今回の計算資源・手法では Table 4 の binding 反例を構成できなかった」であり、Table 4 が安全である証明でも、破れない証明でもない。
 
 ### 3.7 検証器の周辺観察
@@ -115,16 +117,33 @@
 
 ### 3.8 テストと環境
 
-- blockwise checker 追加後の `tests.test_binding` は 90 件 pass。全体 CPU テストは 274 件 pass、1 skip（CUDA または numpy 依存の既存 skip）だった。GPU テストは実行していない。
+- blockwise checker 追加後の `tests.test_binding` は 90 件 pass。`tests.test_ring_binding` は 6 件 pass。全体 CPU テストは 280 件 pass、1 skip（CUDA または numpy 依存の既存 skip）だった。GPU テストは実行していない。
 - 以前の binding 関連テスト 102 件（`tests.test_binding` + `tests.test_binding_cli`）は 102 pass / 0 skip の記録がある。
 - 主な環境: WSL2/Linux、Python 3.11.15、CPU。Table 4 の CUDA 復元は GPU 環境で実行した既存記録を使っている。
 - このリポジトリの Python パッケージは `package = false` であり、wheel 化はしない。
 
+### 3.9 環方式の opening 検査と scaled A2 kernel 攻撃（2026-12-06）
+
+[`ring-binding-checks.md`](ring-binding-checks.md) に、`cmnw24_ring/binding.py` と
+Table 4 と同じ `q,d,δ,κ,r_i` で `n` だけを小さくした scaled 攻撃を記録した。
+
+- n=1（次元 288）、n=2（次元 576）、n=4（triangular 入力、次元 1,152）では、
+  flatter が `A2 y=0`、`G y≠0`、`‖y‖∞ ≤ β2` を満たす `y` を見つけた。
+  n=4 の最良ノルムは 3,709,653（2^21.8）。`t=0` に対して 2 opening を作り、
+  `ring_open_check` 2/2、`judge_openings` の opening-level `binding_broken=True`、
+  `z=0` の評価観測 2/2 受理を確認した。
+- n=8（次元 2,304）の非 triangular 入力では flatter が短い行を出さなかった。
+  部分集合 K'=16（次元 512）は最良 2^40.47 で、`β2` の約 1.23 倍だった。
+  K'=17（次元 544）は 28 分で alpha 0.0407、最良 2^79、K'=20（次元 640）は
+  1 時間 20 分で alpha 0.0399、最良 2^74 だった。
+- これは Table 4 の破りではない。`judge_openings` は `full_gate=False`、
+  `sis_extraction="not_implemented"` のままで、環方式の SIS 抽出器は未実装である。
+
 ## 4. まだできていないこと
 
-1. **Table 4 / 環方式の binding 反例**: 短い `Δ∈ker(A2)` が見つかっていない。完全格子は生成したが、23 GiB ホストの flatter では OOM した。
+1. **Table 4 / 環方式の binding 反例**: 短い `Δ∈ker(A2)` が見つかっていない。完全格子は生成したが、23 GiB ホストの flatter では OOM した。K'=130（4,160 次元）も全行 2^59 台で、scaled n=1,2 の成功を n=76 に一般化できていない。
 2. **Table 4 の valid-order 攻撃**: 4,928 次元の完全格子で、現行の LLL/BKZ/flatter は目標 `β2` に届いていない。
-3. **Table 4 の評価 binding**: 環方式の評価 binding 判定・攻撃は未実装で、成功も失敗も主張していない。
+3. **Table 4 の評価 binding**: 環方式の opening 検査と評価観測は `cmnw24_ring/binding.py` に追加したが、Table 4 の評価 binding 攻撃は未実装で、成功も失敗も主張していない。scaled n=1,2 では `z=0` の 1 点観測のみ確認した。
 4. **論文パラメータの厳密再現**: Table 4 の復元は近似実装で、HNF、確率的ノルム、Fiat–Shamir、知識健全性、MSIS 安全性を評価していない。
 5. **統計的な成功率**: 小規模 binding は seed を限定した観測であり、成功率の推定や安全性の統計的主張ではない。
 
@@ -132,7 +151,7 @@
 
 - 64 GiB 級以上のメモリで `K'` を上げ、`A2` の kernel lattice を再試行する。
 - q-ary 格子向けの専用還元や、より強い BKZ block size を試す。
-- `K'` の選び方・制約の取り方を変えて、valid-order/commitment の格子次元と行列式を下げる。
+- `K'` の選び方・制約の取り方を変えて、valid-order/commitment の格子次元と行列式を下げる。lower-triangular 入力を flatter に渡す方法も試す（[`ring-binding-checks.md`](ring-binding-checks.md) §2.5）。
 - Table 4 は計算的に保留し、実装監査・Fiat–Shamir・評価 binding の検証に進む。
 
 ## 5. 再現用コマンド
