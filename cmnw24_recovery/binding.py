@@ -402,11 +402,18 @@ def _safe_open_check(p, A, t, op: Opening) -> bool:
         return False
 
 
-def judge_binding(p: Params, setup: SetupRecord, t, op0: Opening, op1: Opening) -> dict:
-    """Definition 3 の勝利条件を、同じ A（setup.A）・同じ t について独立に検査する。"""
+def judge_binding(p: Params, setup: SetupRecord, t, op0: Opening, op1: Opening,
+                  checker: str = "dense") -> dict:
+    """Definition 3 の勝利条件を、同じ A（setup.A）・同じ t について独立に検査する。
+
+    checker="dense" は従来の密行列検査、checker="blockwise" は大きな L 向けの
+    ブロック単位検査を使う。どちらも scheme.open_check とは別実装である。
+    """
+    if checker not in ("dense", "blockwise"):
+        raise ValueError("checker は dense か blockwise")
     A = setup.A_list()
     out: dict = {"setup_kind": setup.kind, "setup_seed": setup.seed, "binding_broken": False,
-                 "t": list(t), "sis": None}
+                 "independent_check_mode": checker, "t": list(t), "sis": None}
     try:
         IND.validate_params(p)
     except ValueError:
@@ -420,8 +427,9 @@ def judge_binding(p: Params, setup: SetupRecord, t, op0: Opening, op1: Opening) 
         out.update(reason="malformed_input", open_check=[False, False], independent_check=None)
         return out
     oc = [_safe_open_check(p, A, t, op) for op in (op0, op1)]
+    check = IND.independent_open_check if checker == "dense" else IND.independent_open_check_blockwise
     try:
-        ic = [IND.independent_open_check(p, A, list(t), list(op.f), [list(x) for x in op.s]) for op in (op0, op1)]
+        ic = [check(p, A, list(t), list(op.f), [list(x) for x in op.s]) for op in (op0, op1)]
     except IND.TooLarge as e:
         out.update(open_check=oc, independent_check=None, reason="independent_check_too_large", detail=str(e))
         return out
@@ -440,7 +448,8 @@ def judge_binding(p: Params, setup: SetupRecord, t, op0: Opening, op1: Opening) 
     if not out["f_distinct_mod_q"]:
         out["reason"] = "same_f"
         return out
-    sis = IND.sis_collision_check(p, A, op0, op1)
+    sis_check = IND.sis_collision_check if checker == "dense" else IND.sis_collision_check_blockwise
+    sis = sis_check(p, A, op0, op1)
     out["sis"] = sis
     if not sis["ok"]:
         out["reason"] = "sis_check_failed"

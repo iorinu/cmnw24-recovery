@@ -136,19 +136,19 @@ G s_{0,ℓ} = 0 ≠ GΔ = G s_{1,ℓ}
 
 | 設定 | seed | `Δ` のノルム | `open_check` | `judge_binding` |
 |---|---:|---:|---|---|
-| `L15-r32-a3` | 0 | 3 | 両方 true | 未実行（密行列上限） |
-| `L15-r32-a3` | 1 | 3 | 両方 true | 未実行 |
-| `L15-r32-a3` | 2 | 2 | 両方 true | 未実行 |
-| `L15-r32-a3` | 3 | 2 | 両方 true | 未実行 |
-| `L15-r32-a4` | 0 | 3 | 両方 true | 未実行 |
-| `L15-r8-l4` | 0 | 4 | 両方 true | 未実行 |
-| `L15-r16-k8` | 0 | 3 | 両方 true | 未実行（`κn > 1` の評価拡張は対象外） |
+| `L15-r32-a3` | 0 | 3 | 両方 true | `binding_broken = true`（blockwise + SIS） |
+| `L15-r32-a3` | 1 | 3 | 両方 true | `binding_broken = true`（blockwise + SIS） |
+| `L15-r32-a3` | 2 | 2 | 両方 true | `binding_broken = true`（blockwise + SIS） |
+| `L15-r32-a3` | 3 | 2 | 両方 true | `binding_broken = true`（blockwise + SIS） |
+| `L15-r32-a4` | 0 | 3 | 両方 true | `binding_broken = true`（blockwise + SIS） |
+| `L15-r8-l4` | 0 | 4 | 両方 true | `binding_broken = true`（blockwise + SIS） |
+| `L15-r16-k8` | 0 | 3 | 両方 true | 未実行（今回の PoC は `κ=τ=1` 前提） |
 | `L9-r8-a3` | 0 | 4 | 両方 true | `binding_broken = true`（dense + SIS） |
 | `L1024-r4-l4` | 0 | 17 | 両方 true | `binding_broken = true`（dense + SIS） |
 | `L1024-r4-l4` | 1 | 16 | 両方 true | 未実行 |
 | `L1024-r4-l4` | 2 | 20 | 両方 true | 未実行 |
 
-`L15` は `independent_open_check` が作る密行列が上限 `DENSE_ENTRY_CAP = 4,000,000` 成分を超えるため、`judge_binding` は `independent_check_too_large` を返す。これは opening の無効を意味しない。`open_check` と、以下に示す直接の対話証明で受理を確認した。`L9-r8-a3` と `L1024-r4-l4` は full gate を通る。
+`L15` は dense checker が作る密行列が上限 `DENSE_ENTRY_CAP = 4,000,000` 成分を超えるため、既定の `judge_binding` は `independent_check_too_large` を返す。これは opening の無効を意味しない。そこで `cmnw24_recovery/independent.py` に blockwise な独立検査を追加し、`judge_binding(..., checker="blockwise")` で full gate を通した。上の表の `L15-r32-a3` seed 0〜3、`L15-r32-a4` seed 0、`L15-r8-l4` seed 0 は、通常 `open_check` 2/2、blockwise 独立検査 2/2、SIS 成功、`f` 相異を満たした。`L15-r16-k8` は今回の PoC が `κ=τ=1` を前提にしており、full gate の対象外である。`L9-r8-a3` と `L1024-r4-l4` は従来の dense checker で full gate を通る。
 
 ### 4.3 評価 binding の確認
 
@@ -196,7 +196,20 @@ m = r2 · n · α · d = 3 · 76 · 3 · 32 = 21,888
 λ1 ≤ √m · q^{nd/m} ≈ 2^13.9
 ```
 
-で、`β = δ/2 = 2^19` より小さい。これは短いベクトルの**存在**を示唆するが、21,888 次元でそれを効率的に発見できるかは別問題である。本調査では環方式の短い module-SIS 解を構成しておらず、Table 4 を破ったとは主張しない。artifact の `findMSISdelta` はこの設定を困難側と報告しており、存在上界と攻撃コストの関係は未解決である。
+で、実装上の正規 opening 上限 `β = δ − 1 = 2^20 − 1` より小さい。これは短いベクトルの**存在**を示唆するが、21,888 次元でそれを効率的に発見できるかは別問題である。本調査では環方式の短い module-SIS 解を構成しておらず、Table 4 を破ったとは主張しない。artifact の `findMSISdelta` はこの設定を困難側と報告しており、存在上界と攻撃コストの関係は未解決である。
+
+### 6.1 完全 q-ary kernel 格子の試行（2026-12-04）
+
+既存の K'=150〜400 の試行は、Gauss–Jordan の自由変数だけから作る RREF 部分格子（次元 `(K'−n)d`）を還元していた。完全な `A2` の q-ary kernel は、これに pivot 列の `q e_i` 行（`n·d = 2,432` 行）を加えた次元 `K'·d` を持つ。そこで L=2^12 の `A2` について、次の完全格子を生成した。
+
+| K' | 完全次元 | 自由変数部分 | pivot q 行 | 入力サイズ | 生成時間 |
+|---:|---:|---:|---:|---:|---:|
+| 320 | 10,240 | 7,808 | 2,432 | 約 0.5 GB | 142 秒 |
+| 400 | 12,800 | 10,368 | 2,432 | 約 0.7 GB | 104 秒 |
+| 500 | 16,000 | 13,568 | 2,432 | 約 1.1 GB | 134 秒 |
+| 684 | 21,888 | 19,456 | 2,432 | 約 1.7 GB | 280 秒 |
+
+各格子を `flatter -rhf 1.01`、`ulimit -v 21,000,000`（約 21 GiB）で還元したが、K'=320/400/500 は `GNU MP: Cannot allocate memory (size=8 または 16)`、K'=684 は RSS 約 16.4 GiB で `std::bad_alloc` となり、還元済み格子は出力されなかった。K'=500 は 18 GiB 制限でも同じ `GNU MP` エラーだった。したがって、この 23 GiB ホストでは完全 kernel の flatter 還元は K'=320 でも実行できず、Table 4 の短い `Δ` はまだ構成できていない。K'=300 の完全格子は、先行の 9,601 次元 flatter が 23 GiB で OOM したことから今回は実行していない。
 
 ## 7. 改良版への含意
 
@@ -208,9 +221,9 @@ m = r2 · n · α · d = 3 · 76 · 3 · 32 = 21,888
 ## 8. 制約と未確認点
 
 - `A` は `random.Random` による再現用の乱数で生成した。暗号学的乱数ではない。
-- LLL は純 Python の exact LLL で、`m ≤ 128` の範囲だけを確認した。BKZ や大次元の環方式は未検証。
-- `L15` の full gate は密行列上限のため実行できない。`L9` と `L1024` では full gate を通した。
-- 本調査のために既存のテストスイート全体や GPU テストは再実行していない。コード変更もしていない。
+- 基本方式の LLL は純 Python の exact LLL で、`m ≤ 128` の範囲だけを確認した。環方式の完全 kernel は flatter で還元を試したが OOM し、BKZ や大次元の環方式は未検証。
+- `L15-r32-a3` の seed 0〜3、`L15-r32-a4` seed 0、`L15-r8-l4` seed 0 は、`judge_binding(checker="blockwise")` で full gate を通した。`L15-r16-k8` は `κ=τ=1` を前提にした今回の PoC の対象外である。`L9` と `L1024` は dense checker で full gate を通した。
+- blockwise checker の追加後、`tests.test_binding` 90 件と全体 CPU テスト 274 件（1 skip）を実行して通過した。GPU テストは実行していない。
 - 論文の Table 4・Table 5・環方式の具体的なパラメータに対する攻撃成功は主張しない。
 
 ## 9. 再現条件
@@ -226,4 +239,4 @@ p = Params(q=q60(), n=1, r=32, kappa=1, tau=1, ell=2, delta=2**20)
 
 `A` は `cmnw24_recovery.scheme.setup(p, random.Random(seed))` で生成する。第 3.2 節の q-ary 基底を作り、exact LLL（Lovász 条件 `3/4`）で縮約し、第 3.2 節の 4 条件を満たす行を探す。`Δ` を得たら、第 2.1 節の 2 つの opening を作り、`scheme.open_check`、必要なら `binding.judge_binding` で検査する。
 
-`L15` の評価 binding は、`scheme.univariate_points(p, 0)` と `scheme.evaluate` で `f'` の値を確認し、`binding.HonestProver` と `binding.run_interactive` で両方の opening の対話証明を実行する。検証者のチャレンジは `run_interactive` が内部で生成する。
+`L15` の評価 binding は、`scheme.univariate_points(p, 0)` と `scheme.evaluate` で `f'` の値を確認し、`binding.HonestProver` と `binding.run_interactive` で両方の opening の対話証明を実行する。検証者のチャレンジは `run_interactive` が内部で生成する。コミットメント binding の full gate は `judge_binding(..., checker="blockwise")` で実行する。

@@ -4,7 +4,7 @@
 
 > **最初に結論**
 > - **小規模な基本方式（有限体 `Z_q`、§4）の binding 反例は確認済み**。random Setup、canonical openings の範囲で、異なる `f` を持つ両 opening が通常 verifier・独立 dense checker・SIS 検査を通った。
-> - **論文パラメータ（Table 4 の環方式）の binding は破れていない**。`A2` の短い kernel vector が見つからず、完全格子の還元も完了していない。
+> - **論文パラメータ（Table 4 の環方式）の binding は破れていない**。`A2` の短い kernel vector が見つからず、完全格子は生成できたが 23 GiB ホストの flatter では OOM した。
 > - **Table 4 の復元実験は成功しているが、これは binding 破りでも論文の厳密再現でもない**。`L=2^20` の 814 セッション中 812 セッションで `s1`・`s2`・`f` が正解と一致した、という復元実験の記録である。
 > - 以下の小規模反例を、実用パラメータや Table 4 の安全性への攻撃として一般化しない。
 
@@ -94,15 +94,16 @@
 [`binding-kernel-attack.md`](binding-kernel-attack.md) では、`t=0`、`s_0=0`、`f=0` の正直なゼロコミットメントに対し、`AΔ=0`、`GΔ≠0`、`||Δ||∞≤β` を満たす `Δ` を最上層に置く攻撃を調べた。
 
 - `L9-r8-a3`（`L=512`）と custom `L1024-r4-l4`（`L=1024`）では、`judge_binding` まで含めて成功した。
-- `L15-r32-a3` では `open_check` は通ったが、独立 dense checker が `DENSE_ENTRY_CAP` を超えて `independent_check_too_large` となり、full gate は未実行。
-- これは基本方式の custom パラメータでの結果であり、Table 4・環方式・論文の実用パラメータへの攻撃ではない。
+- `L15-r32-a3` は既定の dense checker では `DENSE_ENTRY_CAP` を超えて `independent_check_too_large` になる。そこで blockwise な独立検査を追加し、`judge_binding(..., checker="blockwise")` で full gate を通した。`L15-r32-a3` seed 0〜3、`L15-r32-a4` seed 0、`L15-r8-l4` seed 0 の 6 ケースで、通常 `open_check` 2/2、blockwise 独立検査 2/2、SIS 成功、`f` 相異を確認した（`Δ` のノルムは 2〜4）。
+- これは基本方式の custom パラメータでの結果であり、Table 4・環方式・論文の実用パラメータへの攻撃ではない。`L15-r16-k8` は今回の PoC の `κ=τ=1` 前提の対象外。
 
 ### 3.6 Table 4 / 環方式の binding と格子還元
 
 [`binding-kernel-attack.md`](binding-kernel-attack.md) 第 6 節と [`ring-valid-order-attack.md`](ring-valid-order-attack.md) に記録した試行。
 
 - Table 4 の commitment binding は、`A2Δ=0`、`GΔ≠0`、`||Δ||∞≤β` を満たす短い `Δ` を必要とする。
-- `A2` 周りの LLL を K'=150/200/300/320/400 で試したが、K'=150 の最短ベクトルは 2^59 台で β に届かず、K'=200 は 900 秒で timeout、K'=300/320/400 は `fast`/`heuristic` で `ReductionError: b'infinite loop in babai'`、`proved` で 21〜23 GiB の OOM になった。
+- `A2` 周りの RREF 部分格子の LLL を K'=150/200/300/320/400 で試したが、K'=150 の最短ベクトルは 2^59 台で β に届かず、K'=200 は 900 秒で timeout、K'=300/320/400 は `fast`/`heuristic` で `ReductionError: b'infinite loop in babai'`、`proved` で 21〜23 GiB の OOM になった。
+- 完全 q-ary kernel（自由変数部分 + pivot の `q e_i` 2,432 行）を K'=320/400/500/684 で生成した（次元 10,240 / 12,800 / 16,000 / 21,888、入力 0.5〜1.7 GB）。`flatter -rhf 1.01` を 21 GiB 制限で実行したが、K'=320/400/500 は `GNU MP: Cannot allocate memory`、K'=684 は `std::bad_alloc` で、還元済み格子は得られなかった。`β = δ−1 = 2^20−1` なので存在上界には余裕があるが、このホストでは発見できていない。
 - 環方式の valid-order 攻撃は小型 ring では成立したが（`β2 > q/2` でノルム検査が効かない設定）、Table 4 `L=2^12` の完全格子（4,928 次元）は LLL/BKZ/flatter が timeout または OOM した。
 - 結論は「今回の計算資源・手法では Table 4 の binding 反例を構成できなかった」であり、Table 4 が安全である証明でも、破れない証明でもない。
 
@@ -114,14 +115,14 @@
 
 ### 3.8 テストと環境
 
-- 2026-12-04 の追加確認前に binding 関連テスト 102 件を実行し、102 pass / 0 skip だった。
-- 全体 CPU テストと GPU テストは今回再実行していない。過去の記録は各専門ドキュメントにある。
+- blockwise checker 追加後の `tests.test_binding` は 90 件 pass。全体 CPU テストは 274 件 pass、1 skip（CUDA または numpy 依存の既存 skip）だった。GPU テストは実行していない。
+- 以前の binding 関連テスト 102 件（`tests.test_binding` + `tests.test_binding_cli`）は 102 pass / 0 skip の記録がある。
 - 主な環境: WSL2/Linux、Python 3.11.15、CPU。Table 4 の CUDA 復元は GPU 環境で実行した既存記録を使っている。
 - このリポジトリの Python パッケージは `package = false` であり、wheel 化はしない。
 
 ## 4. まだできていないこと
 
-1. **Table 4 / 環方式の binding 反例**: 短い `Δ∈ker(A2)` が見つかっていない。完全格子の還元も未完了。
+1. **Table 4 / 環方式の binding 反例**: 短い `Δ∈ker(A2)` が見つかっていない。完全格子は生成したが、23 GiB ホストの flatter では OOM した。
 2. **Table 4 の valid-order 攻撃**: 4,928 次元の完全格子で、現行の LLL/BKZ/flatter は目標 `β2` に届いていない。
 3. **Table 4 の評価 binding**: 環方式の評価 binding 判定・攻撃は未実装で、成功も失敗も主張していない。
 4. **論文パラメータの厳密再現**: Table 4 の復元は近似実装で、HNF、確率的ノルム、Fiat–Shamir、知識健全性、MSIS 安全性を評価していない。

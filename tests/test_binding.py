@@ -14,6 +14,7 @@ from unittest import mock
 
 from cmnw24_recovery import binding as B
 from cmnw24_recovery import independent as IND
+from cmnw24_recovery.kron import gadget
 from cmnw24_recovery.params import Params
 from cmnw24_recovery.recovery import RecoveryResult
 from cmnw24_recovery.scheme import (
@@ -1022,6 +1023,48 @@ class TestSurveyTimeValidation(unittest.TestCase):
         self.assertEqual(out["status"], "time_limit")
         self.assertEqual(out["phase"], "before_recover")
         self.assertIsNone(out["recover_status"])
+
+
+class TestBlockwiseIndependentCheck(unittest.TestCase):
+    def test_blockwise_agrees_with_dense_on_small_honest_and_tampered(self):
+        for p in TestIndependentArithmetic.PARAMS:
+            with self.subTest(p=p):
+                rng = random.Random(11)
+                A = B.random_setup(p, 5).A_list()
+                f = [rng.randrange(p.q) for _ in range(p.L)]
+                t, s = commit(p, A, f)
+                dense = IND.independent_open_check(p, A, t, f, s)
+                blockwise = IND.independent_open_check_blockwise(p, A, t, f, s)
+                self.assertTrue(dense["ok"], dense["failures"])
+                self.assertEqual(blockwise, dense)
+                bad = [list(x) for x in s]
+                bad[0][0] ^= 1
+                self.assertFalse(IND.independent_open_check_blockwise(p, A, t, f, bad)["ok"])
+
+    def test_blockwise_large_l15_zero_A_breaks_binding(self):
+        p = Params(q=1152921504606846883, n=1, r=32, kappa=1, tau=1, ell=2, delta=2**20)
+        A = [[0] * (p.r * p.n * p.alpha)]
+        delta = [0] * (p.r * p.n * p.alpha)
+        delta[0] = 1
+        s_top = [0] * p.s_len(2)
+        s_top[:len(delta)] = delta
+        f = gadget(s_top, p.n, p.alpha, p.delta, p.q, p.gadget_layout)
+        s1 = [[0] * p.s_len(j) for j in range(p.ell)] + [s_top]
+        op0 = B.Opening.of([0] * p.L, [[0] * p.s_len(j) for j in range(p.ell + 1)])
+        op1 = B.Opening.of(f, s1)
+        self.assertTrue(open_check(p, A, [0], list(op0.f), [list(x) for x in op0.s]))
+        self.assertTrue(open_check(p, A, [0], list(op1.f), [list(x) for x in op1.s]))
+        setup = B.adversarial_setup(p, A, "blockwise L15 zero A")
+        j = B.judge_binding(p, setup, [0], op0, op1, checker="blockwise")
+        self.assertTrue(j["binding_broken"], j)
+        self.assertEqual(j["independent_check_mode"], "blockwise")
+        self.assertTrue(j["sis"]["ok"])
+        self.assertEqual(j["sis"]["delta_norm"], 1)
+
+    def test_invalid_checker_is_rejected(self):
+        with self.assertRaises(ValueError):
+            B.judge_binding(P_EX, B.adversarial_setup(P_EX, A_EX, "bad checker"), T_EX,
+                            B.Opening.of(F1, S1), B.Opening.of(F2, S2), checker="unknown")
 
 
 if __name__ == "__main__":

@@ -237,3 +237,22 @@ uv run --offline python -m cmnw24_recovery.binding_cli game-b --seed 3 --extra 4
 この確認では実行前の source hash snapshot を取得していない。したがって「実行前後で source が不変」とは主張せず、成果物 SHA-256 のみ summary に記録する。binding-focused tests はこの確認の前に 102 件 pass、0 skip。全体 CPU テストと GPU テストは再実行していない。
 
 成果物: [summary](../results/binding_confirm_q127_n2_seed3_v1.summary.json)。個別: [Game A](../results/binding_confirm_q127_n2_seed3_gamea_v1.json)、[Game B](../results/binding_confirm_q127_n2_seed3_gameb_v1.json)。これは toy の基本方式・canonical openings に限る反例であり、Table 4、環方式、実用パラメータ、一般 SIS、評価 binding への攻撃ではない。
+
+## 15. L15 の blockwise full gate（2026-12-04）
+
+`binding-kernel-attack.md` のゼロコミットメント型攻撃は、`L15-r32-a3` で `open_check` は通るものの、既定の `independent_open_check` が密行列上限 `DENSE_ENTRY_CAP` を超えて `independent_check_too_large` になり、`judge_binding` の full gate を通せなかった。そこで `cmnw24_recovery/independent.py` に、密行列を作らずに gadget と `I⊗A` を block ごとに計算する `independent_open_check_blockwise` と `sis_collision_check_blockwise` を追加した。`judge_binding` は `checker="blockwise"` を明示した場合だけこの経路を使い、既定は従来の dense checker のままである。両経路は小規模設定で同じ結果になることを確認し、改ざん opening を拒否することもテストした。
+
+L15 の random Setup（`scheme.setup(p, random.Random(seed))`）に対する攻撃を再実行し、`judge_binding(..., checker="blockwise")` で次を確認した。`Δ` は `AΔ=0`、`GΔ≠0`、`||Δ||∞≤β` を満たし、`f=0` と `f=GΔ` の両 opening が通常 `open_check` と blockwise 独立検査を通り、SIS 検査も成功した。
+
+| 設定 | seed | `Δ` のノルム | `judge_binding` | SIS の層 | `2β` |
+|---|---:|---:|---|---:|---:|
+| `L15-r32-a3` | 0 | 3 | `binding_broken=true` | 2 | 2,097,152 |
+| `L15-r32-a3` | 1 | 3 | `binding_broken=true` | 2 | 2,097,152 |
+| `L15-r32-a3` | 2 | 2 | `binding_broken=true` | 2 | 2,097,152 |
+| `L15-r32-a3` | 3 | 2 | `binding_broken=true` | 2 | 2,097,152 |
+| `L15-r32-a4` | 0 | 3 | `binding_broken=true` | 2 | 65,536 |
+| `L15-r8-l4` | 0 | 4 | `binding_broken=true` | 4 | 2,097,152 |
+
+全ケースで `reason` は `distinct_f_both_open`、`open_check` は `[true, true]`、`independent_check_mode` は `blockwise`、SIS は `ok=true`、`G_differs=true` だった。`L15-r16-k8` は今回の PoC が `κ=τ=1` を前提にしているため対象外である。blockwise 変更後の `tests.test_binding` は 90 件 pass、全体 CPU テストは 274 件 pass（1 skip）だった。GPU テストは実行していない。
+
+これは基本方式の custom preset に対する結果であり、Table 4・環方式・論文の実用パラメータの binding を破ったという主張ではない。Table 4 の完全 A2 kernel 格子は生成したが、23 GiB ホストの flatter では OOM した（`binding-kernel-attack.md` 第 6.1 節）。
