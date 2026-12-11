@@ -91,7 +91,11 @@ def find_ternary_kernel_vector(p: Params, A, seed: int = 12345,
 def find_ternary_kernel_vector_numpy(p: Params, A, seed: int = 12345,
                                      batch: int = 200_000,
                                      max_trials: int = 10_000_000) -> tuple[list[int] | None, int]:
-    """NumPy で候補をまとめて生成する。int32 の範囲を超える q では使わない。"""
+    """NumPy で候補をまとめて生成する。
+
+    内積と最後の座標の計算は int64 で行う。`(m-1)q` と `q^2` が
+    int64 に収まる範囲だけを扱い、それ以上は明示的に拒否する。
+    """
     try:
         import numpy as np
     except ImportError as exc:  # pragma: no cover - 環境依存
@@ -99,11 +103,11 @@ def find_ternary_kernel_vector_numpy(p: Params, A, seed: int = 12345,
     if p.n != 1:
         raise ValueError("この探索は n=1 専用")
     m = p.dims()["A"][1]
-    row = np.array([int(x) % p.q for x in A[0]], dtype=np.int32)
+    row = np.array([int(x) % p.q for x in A[0]], dtype=np.int64)
     if len(row) != m:
         raise ValueError("A の形が不正")
-    if (m - 1) * p.q >= 2**31:
-        raise ValueError("この NumPy 経路は (m-1)q < 2^31 の範囲だけを扱う")
+    if (m - 1) * p.q >= 2**63 or p.q * p.q >= 2**63:
+        raise ValueError("この NumPy 経路は int64 の範囲を超える")
     inv_last = _pivot_inverse([int(x) for x in row], p.q)
     rng = np.random.default_rng(seed)
     tried = 0
