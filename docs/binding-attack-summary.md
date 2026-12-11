@@ -5,7 +5,7 @@ CMNW24 のコミットメント binding を破れるか、特に Table 4 の環�
 
 ## 0. 3行要約
 
-- 基本方式の toy 設定（`q=7,31,127`）では binding 反例を確認した。MNO26 が再利用する CMNW commitment でも `q=2,000,003` と `q=4,194,301`（いずれも `n=1`）の toy で反例を確認した。
+- 基本方式の toy 設定（`q=7,31,127`）では binding 反例を確認した。MNO26 が再利用する CMNW commitment でも `q=2,000,003` から `q=67,108,859` まで（`n=1`）の toy で反例を確認した。
 - 環方式は scaled `n=1,2,4` で opening-level の反例を作れたが、`n=8` は `β2` にわずかに届かなかった。
 - Table 4（`n=76`）は `K'=160` でも最小 `2^59` 台で `β2≈2^40` に届かず、full gate も未実装のままである。
 
@@ -23,8 +23,8 @@ CMNW24 のコミットメント binding を破れるか、特に Table 4 の環�
 1. **基本方式（有限体 `Z_q`）の小規模 binding 調査**
    - random Setup と固定 `t` に対して第二 opening を探索し、`q=7,31,127` の toy 設定で
      異なる `f` を持つ 2 opening を確認した。
-   - MNO26 が §4.1 で再利用する CMNW commitment についても、`q=2,000,003, n=1` と
-     `q=4,194,301, n=1` の zero-commitment 型反例を確認した。実装は `cmnw24_recovery/kernel_attack.py`。
+   - MNO26 が §4.1 で再利用する CMNW commitment についても、`q=2,000,003` から
+     `q=67,108,859` まで（`n=1`）の zero-commitment 型反例を確認した。実装は `cmnw24_recovery/kernel_attack.py`。
    - これは小規模な基本方式の反例であり、Table 4 の環方式や MNO26 の論文パラメータの破りではない。
    - 詳細: [`binding-investigation.md`](binding-investigation.md)、
      [`binding-kernel-attack.md`](binding-kernel-attack.md)。
@@ -58,9 +58,7 @@ CMNW24 のコミットメント binding を破れるか、特に Table 4 の環�
 | 対象 | 結果 | 備考 |
 |---|---|---|
 | 基本方式 `q=7,31,127` | binding 反例あり | 小規模な基本方式のみ |
-| MNO26 が使う基本方式 `q=2,000,003, n=1` | binding 反例あり | toy。MNO26 の論文パラメータではない |
-| MNO26 が使う基本方式 `q=4,194,301, n=1` | binding 反例あり | toy。NumPy 探索 1,998,028 trials |
-| MNO26 が使う基本方式 `q=16,777,213, n=1` | binding 反例あり | toy。NumPy 探索 3,228,921 trials |
+| MNO26 が使う基本方式 `q=2,000,003`〜`67,108,859, n=1` | binding 反例あり | toy。§10 に各 q の trials。論文パラメータではない |
 | 環方式 scaled n=1,2,4 | opening-level 成功 | n=4 最良 `3,709,653 ≈2^21.8` |
 | 環方式 n=8 K'=16 | 最良 `1.526×10^12 ≈2^40.47` | `β2` の約 1.23 倍で未達 |
 | Table 4 K'=130 | 最小 `≈2^59.0` | `β2≈2^40.17` に未達 |
@@ -104,6 +102,8 @@ CMNW24 のコミットメント binding を破れるか、特に Table 4 の環�
 - MNO26 への適用（toy）: [`binding-kernel-attack.md`](binding-kernel-attack.md) §10、
   [`binding_mno26_kernel_q2000003_n1_v1.json`](../results/binding_mno26_kernel_q2000003_n1_v1.json)、
   [`binding_mno26_kernel_q4194301_n1_v1.json`](../results/binding_mno26_kernel_q4194301_n1_v1.json)、
-  [`binding_mno26_kernel_q16777213_n1_v1.json`](../results/binding_mno26_kernel_q16777213_n1_v1.json)
+  [`binding_mno26_kernel_q16777213_n1_v1.json`](../results/binding_mno26_kernel_q16777213_n1_v1.json)、
+  [`binding_mno26_kernel_q33554393_n1_v1.json`](../results/binding_mno26_kernel_q33554393_n1_v1.json)、
+  [`binding_mno26_kernel_q67108859_n1_v1.json`](../results/binding_mno26_kernel_q67108859_n1_v1.json)
 - Table 4 の A2 格子結果:
   [`table4_a2_k153_k154_k160_rhf1002_v1.json`](../results/table4_a2_k153_k154_k160_rhf1002_v1.json)
