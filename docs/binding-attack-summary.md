@@ -60,6 +60,7 @@ CMNW24 のコミットメント binding を破れるか、特に Table 4 の環�
 | 基本方式 `q=7,31,127` | binding 反例あり | 小規模な基本方式のみ |
 | MNO26 が使う基本方式 `q=2,000,003, n=1` | binding 反例あり | toy。MNO26 の論文パラメータではない |
 | MNO26 が使う基本方式 `q=4,194,301, n=1` | binding 反例あり | toy。NumPy 探索 1,998,028 trials |
+| MNO26 が使う基本方式 `q=16,777,213, n=1` | binding 反例あり | toy。NumPy 探索 3,228,921 trials |
 | 環方式 scaled n=1,2,4 | opening-level 成功 | n=4 最良 `3,709,653 ≈2^21.8` |
 | 環方式 n=8 K'=16 | 最良 `1.526×10^12 ≈2^40.47` | `β2` の約 1.23 倍で未達 |
 | Table 4 K'=130 | 最小 `≈2^59.0` | `β2≈2^40.17` に未達 |
@@ -102,6 +103,7 @@ CMNW24 のコミットメント binding を破れるか、特に Table 4 の環�
   [`binding-kernel-attack.md`](binding-kernel-attack.md)
 - MNO26 への適用（toy）: [`binding-kernel-attack.md`](binding-kernel-attack.md) §10、
   [`binding_mno26_kernel_q2000003_n1_v1.json`](../results/binding_mno26_kernel_q2000003_n1_v1.json)、
-  [`binding_mno26_kernel_q4194301_n1_v1.json`](../results/binding_mno26_kernel_q4194301_n1_v1.json)
+  [`binding_mno26_kernel_q4194301_n1_v1.json`](../results/binding_mno26_kernel_q4194301_n1_v1.json)、
+  [`binding_mno26_kernel_q16777213_n1_v1.json`](../results/binding_mno26_kernel_q16777213_n1_v1.json)
 - Table 4 の A2 格子結果:
   [`table4_a2_k153_k154_k160_rhf1002_v1.json`](../results/table4_a2_k153_k154_k160_rhf1002_v1.json)

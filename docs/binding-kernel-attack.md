@@ -246,7 +246,7 @@ p = Params(q=q60(), n=1, r=32, kappa=1, tau=1, ell=2, delta=2**20)
 
 Varun Maram, Ngoc Khanh Nguyen, George O'Rourke, *Succinct Lattice-Based Polynomial Commitments with Straight-Line Extractability*, ASIACRYPT 2026（DOI `10.1007/978-3-032-45159-0_14`）を MNO26 と呼ぶ。MNO26 の §4.1 は CMNW24 の `Setup` / `Commit` / `Open` をそのまま使い、binding は CMNW24 Theorem 4 の SIS 帰着を継承すると述べている。したがって第 2 節のゼロコミットメント型攻撃は、MNO26 が使う commitment にもそのまま適用できる。
 
-実装は [`cmnw24_recovery/kernel_attack.py`](../cmnw24_recovery/kernel_attack.py)、結果は [`results/binding_mno26_kernel_q2000003_n1_v1.json`](../results/binding_mno26_kernel_q2000003_n1_v1.json) と [`results/binding_mno26_kernel_q4194301_n1_v1.json`](../results/binding_mno26_kernel_q4194301_n1_v1.json) にある。`n=1` の random Setup に対する toy 反例であり、MNO26 の論文パラメータ・実用パラメータを破ったものではない。
+実装は [`cmnw24_recovery/kernel_attack.py`](../cmnw24_recovery/kernel_attack.py)、結果は [`results/binding_mno26_kernel_q2000003_n1_v1.json`](../results/binding_mno26_kernel_q2000003_n1_v1.json)、[`results/binding_mno26_kernel_q4194301_n1_v1.json`](../results/binding_mno26_kernel_q4194301_n1_v1.json)、[`results/binding_mno26_kernel_q16777213_n1_v1.json`](../results/binding_mno26_kernel_q16777213_n1_v1.json) にある。`n=1` の random Setup に対する toy 反例であり、MNO26 の論文パラメータ・実用パラメータを破ったものではない。
 
 | 項目 | 結果 |
 |---|---|
@@ -257,7 +257,7 @@ Varun Maram, Ngoc Khanh Nguyen, George O'Rourke, *Succinct Lattice-Based Polynom
 | 検査 | `open_check` 2/2、blockwise 独立 checker 2/2、SIS `layer_j=2`, norm `1 ≤ 2β=2`、`binding_broken=true` |
 | 評価 binding | `z=0` で `u=(0, 1030750)`、fresh challenge の base 対話証明 2/2 受理（各 2 チャレンジ） |
 
-追試として `q=4,194,301`（素数、`α=22`、`m=704`）でも同じ構成を確認した。NumPy の探索は 1,998,028 trials で `Δ` を見つけ、`open_check` 2/2、blockwise 独立 checker 2/2、SIS norm 1、評価 `u=(0, 463259)` の 2/2 受理となった。結果は上記 `binding_mno26_kernel_q4194301_n1_v1.json` に記録した。
+追試として `q=4,194,301`（素数、`α=22`、`m=704`）でも同じ構成を確認した。NumPy の探索は 1,998,028 trials で `Δ` を見つけ、`open_check` 2/2、blockwise 独立 checker 2/2、SIS norm 1、評価 `u=(0, 463259)` の 2/2 受理となった。さらに `q=16,777,213`（素数、`α=24`、`m=768`）でも 3,228,921 trials で成功し、同様に `open_check` 2/2、独立 checker 2/2、SIS norm 1、評価 `u=(0, 6892685)` の 2/2 受理を確認した。結果はそれぞれ `binding_mno26_kernel_q4194301_n1_v1.json` と `binding_mno26_kernel_q16777213_n1_v1.json` に記録した。
 
 限界:
 
