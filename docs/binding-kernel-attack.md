@@ -5,6 +5,7 @@
 > **主張しないこと**
 > - 論文の Theorem 4（SIS 帰着）が誤りであるとは主張しない。攻撃は実際に SIS 解を作るため、SIS が困難なら攻撃は失敗する。問題は**具体的なパラメータ選定**である。
 > - 論文の Table 4・Table 5・環方式のパラメータを破ったとは主張しない。環方式への拡張は構造的な仮説と未検証の注意にとどめる。
+> - MNO26 は §4.1 で CMNW24 の Setup/Commit/Open をそのまま使うため、本攻撃の toy 反例は MNO26 の commitment にも適用できる。ただし MNO26 の論文パラメータ・実用パラメータを破ったとは主張しない（第 10 節）。
 > - 暗号学的乱数、定数時間性、Fiat–Shamir、知識健全性、実運用の安全性は評価していない。
 > - 本調査の LLL は研究用の純 Python 実装（`fractions.Fraction` による exact LLL）であり、BKZ などの大規模格子攻撃を評価したものではない。
 
@@ -223,7 +224,7 @@ m = r2 · n · α · d = 3 · 76 · 3 · 32 = 21,888
 - `A` は `random.Random` による再現用の乱数で生成した。暗号学的乱数ではない。
 - 基本方式の LLL は純 Python の exact LLL で、`m ≤ 128` の範囲だけを確認した。環方式の完全 kernel は flatter で還元を試したが OOM し、BKZ や大次元の環方式は未検証。
 - `L15-r32-a3` の seed 0〜3、`L15-r32-a4` seed 0、`L15-r8-l4` seed 0 は、`judge_binding(checker="blockwise")` で full gate を通した。`L15-r16-k8` は `κ=τ=1` を前提にした今回の PoC の対象外である。`L9` と `L1024` は dense checker で full gate を通した。
-- blockwise checker の追加後、`tests.test_binding` 90 件と全体 CPU テスト 274 件（1 skip）を実行して通過した。GPU テストは実行していない。
+- 今回の変更後、全体テスト 292 件（1 skip）を実行して通過した。`tests.test_packed_p_layout.ExplicitPLayoutGPU` はこの環境で実行され通過したが、明示的な `--extra gpu` での再実行はしていない。
 - 論文の Table 4・Table 5・環方式の具体的なパラメータに対する攻撃成功は主張しない。
 
 ## 9. 再現条件
@@ -240,3 +241,35 @@ p = Params(q=q60(), n=1, r=32, kappa=1, tau=1, ell=2, delta=2**20)
 `A` は `cmnw24_recovery.scheme.setup(p, random.Random(seed))` で生成する。第 3.2 節の q-ary 基底を作り、exact LLL（Lovász 条件 `3/4`）で縮約し、第 3.2 節の 4 条件を満たす行を探す。`Δ` を得たら、第 2.1 節の 2 つの opening を作り、`scheme.open_check`、必要なら `binding.judge_binding` で検査する。
 
 `L15` の評価 binding は、`scheme.univariate_points(p, 0)` と `scheme.evaluate` で `f'` の値を確認し、`binding.HonestProver` と `binding.run_interactive` で両方の opening の対話証明を実行する。検証者のチャレンジは `run_interactive` が内部で生成する。コミットメント binding の full gate は `judge_binding(..., checker="blockwise")` で実行する。
+
+## 10. MNO26 への適用（2026-12-11）
+
+Varun Maram, Ngoc Khanh Nguyen, George O'Rourke, *Succinct Lattice-Based Polynomial Commitments with Straight-Line Extractability*, ASIACRYPT 2026（DOI `10.1007/978-3-032-45159-0_14`）を MNO26 と呼ぶ。MNO26 の §4.1 は CMNW24 の `Setup` / `Commit` / `Open` をそのまま使い、binding は CMNW24 Theorem 4 の SIS 帰着を継承すると述べている。したがって第 2 節のゼロコミットメント型攻撃は、MNO26 が使う commitment にもそのまま適用できる。
+
+実装は [`cmnw24_recovery/kernel_attack.py`](../cmnw24_recovery/kernel_attack.py)、結果は [`results/binding_mno26_kernel_q2000003_n1_v1.json`](../results/binding_mno26_kernel_q2000003_n1_v1.json) にある。`n=1` の random Setup に対する toy 反例であり、MNO26 の論文パラメータ・実用パラメータを破ったものではない。
+
+| 項目 | 結果 |
+|---|---|
+| パラメータ | `q=2,000,003`（素数）, `n=1`, `r=32`, `κ=τ=1`, `ℓ=2`, `δ=2`, `β=1`, `α=21`, `L=32768` |
+| Setup | `random_setup(seed=0)` |
+| 探索 | NumPy backend、`search_seed=12345`、`AΔ≡0` かつ `Δ∈{-1,0,1}^672`、`‖Δ‖∞=1` を 456,359 trials で発見 |
+| 2 openings | `t=0` に対し `f=0` と `f'=GΔ≠0` |
+| 検査 | `open_check` 2/2、blockwise 独立 checker 2/2、SIS `layer_j=2`, norm `1 ≤ 2β=2`、`binding_broken=true` |
+| 評価 binding | `z=0` で `u=(0, 1030750)`、fresh challenge の base 対話証明 2/2 受理（各 2 チャレンジ） |
+
+限界:
+
+- `n=1` の toy であり、`q` は暗号学的パラメータよりはるかに小さい。攻撃は実際の SIS 解を構成するため、大きなパラメータでは SIS の困難性に帰着する。
+- MNO26 の ZK 化と多ラウンド Fischlin transform は実装していない。評価 binding は CMNW の base interactive protocol での観測である。
+- したがって「MNO26 の論文パラメータを破った」「MNO26 の安全性主張が誤りである」とは主張しない。
+
+再現（結果ファイルを上書きしないよう、出力先はリポジトリ外の新規パスにする）:
+
+```zsh
+uv run --offline --extra gpu python -m cmnw24_recovery.kernel_attack \
+  --q 2000003 --n 1 --r 32 --kappa 1 --tau 1 --ell 2 --delta 2 --beta 1 \
+  --setup-seed 0 --search-seed 12345 --backend numpy \
+  --out "${TMPDIR:-/tmp}/mno26_kernel_q2000003.json"
+```
+
+NumPy を使わない場合は `--backend python` を指定する。同じ探索を純 Python で行うため、`q=2,000,003` ではかなり遅くなる。
