@@ -1,0 +1,224 @@
+{
+ "paper": {
+  "label": "MNO26",
+  "authors": [
+   "Varun Maram",
+   "Ngoc Khanh Nguyen",
+   "George O'Rourke"
+  ],
+  "title": "Succinct Lattice-Based Polynomial Commitments with Straight-Line Extractability",
+  "venue": "ASIACRYPT 2026",
+  "doi": "10.1007/978-3-032-45159-0_14"
+ },
+ "scope": "β_l* と Minkowski 上界の数値監査。論文パラメータの安全性評価ではなく、Big-O の定数を 1 としたヒューリスティック。",
+ "caveats": [
+  "β_l* の定数は論文に明示されていない。数値は感度分析と一緒に読むこと。",
+  "Minkowski 上界は最短ベクトルの存在上界であり、β0 以下のベクトルの存在を保証しない。",
+  "q e_i は緩和関係の自明な解だが G(q e_i)=0 なので binding 反例ではない。",
+  "RUR の SIS ノルム 2^{ℓ+1}β0 と RSS の β_l* は別物である。"
+ ],
+ "rows": [
+  {
+   "name": "toy_q2000003",
+   "params": {
+    "q": 2000003,
+    "n": 1,
+    "r": 32,
+    "kappa": 1,
+    "tau": 1,
+    "ell": 2,
+    "delta": 2,
+    "beta": 1,
+    "alpha": 21,
+    "L": 32768,
+    "beta0": 1,
+    "gadget_layout": "block"
+   },
+   "m": 672,
+   "log2_q": 20.931571,
+   "log2_beta_star_estimate": 9596997607.175,
+   "log2_beta_star_over_q": 9596997586.243,
+   "hnf_constant": 1.0,
+   "log2_hnf_estimate": 4798498796.265,
+   "log2_minkowski_l1_exact": 4.727307,
+   "log2_minkowski_l1_paper": 4.727409,
+   "log2_minkowski_over_beta0": 4.727307,
+   "log2_rur_sis_norm": 3.0,
+   "log2_relaxation_gap_vs_rur_sis": 9596997604.175,
+   "q_le_beta_star": true,
+   "q_le_rur_sis_norm": false,
+   "q_e_i_in_relaxed_relation": true,
+   "q_e_i_within_rur_sis_norm": false,
+   "q_e_i_gadget_zero": true,
+   "q_e_i_is_binding_collision": false,
+   "expected_ternary_kernel_log2_count": 1044.163,
+   "n1_expected_trials_log2": 19.347,
+   "minkowski_upper_below_beta0": false,
+   "note": "β_l* は Big-O の定数を 1 としたヒューリスティック。q e_i は緩和関係の自明な解だが G(q e_i)=0 なので binding 反例ではない。"
+  },
+  {
+   "name": "toy_q67108859",
+   "params": {
+    "q": 67108859,
+    "n": 1,
+    "r": 32,
+    "kappa": 1,
+    "tau": 1,
+    "ell": 2,
+    "delta": 2,
+    "beta": 1,
+    "alpha": 26,
+    "L": 32768,
+    "beta0": 1,
+    "gadget_layout": "block"
+   },
+   "m": 832,
+   "log2_q": 26.0,
+   "log2_beta_star_estimate": 9596997607.175,
+   "log2_beta_star_over_q": 9596997581.175,
+   "hnf_constant": 1.0,
+   "log2_hnf_estimate": 4798498796.265,
+   "log2_minkowski_l1_exact": 4.88147,
+   "log2_minkowski_l1_paper": 4.88147,
+   "log2_minkowski_over_beta0": 4.88147,
+   "log2_rur_sis_norm": 3.0,
+   "log2_relaxation_gap_vs_rur_sis": 9596997604.175,
+   "q_le_beta_star": true,
+   "q_le_rur_sis_norm": false,
+   "q_e_i_in_relaxed_relation": true,
+   "q_e_i_within_rur_sis_norm": false,
+   "q_e_i_gadget_zero": true,
+   "q_e_i_is_binding_collision": false,
+   "expected_ternary_kernel_log2_count": 1292.689,
+   "n1_expected_trials_log2": 24.415,
+   "minkowski_upper_below_beta0": false,
+   "note": "β_l* は Big-O の定数を 1 としたヒューリスティック。q e_i は緩和関係の自明な解だが G(q e_i)=0 なので binding 反例ではない。"
+  },
+  {
+   "name": "illustrative_64bit_n8",
+   "params": {
+    "q": 18446744073709551557,
+    "n": 8,
+    "r": 8,
+    "kappa": 8,
+    "tau": 1,
+    "ell": 3,
+    "delta": 2,
+    "beta": 1,
+    "alpha": 64,
+    "L": 262144,
+    "beta0": 1,
+    "gadget_layout": "block"
+   },
+   "m": 4096,
+   "log2_q": 64.0,
+   "log2_beta_star_estimate": 261785222245.704,
+   "log2_beta_star_over_q": 261785222181.704,
+   "hnf_constant": 1.0,
+   "log2_hnf_estimate": 87261740740.246,
+   "log2_minkowski_l1_exact": 6.125,
+   "log2_minkowski_l1_paper": 6.125,
+   "log2_minkowski_over_beta0": 6.125,
+   "log2_rur_sis_norm": 4.0,
+   "log2_relaxation_gap_vs_rur_sis": 261785222241.704,
+   "q_le_beta_star": true,
+   "q_le_rur_sis_norm": false,
+   "q_e_i_in_relaxed_relation": true,
+   "q_e_i_within_rur_sis_norm": false,
+   "q_e_i_gadget_zero": true,
+   "q_e_i_is_binding_collision": false,
+   "expected_ternary_kernel_log2_count": 5980.006,
+   "n1_expected_trials_log2": null,
+   "minkowski_upper_below_beta0": false,
+   "note": "β_l* は Big-O の定数を 1 としたヒューリスティック。q e_i は緩和関係の自明な解だが G(q e_i)=0 なので binding 反例ではない。"
+  },
+  {
+   "name": "illustrative_64bit_r32_k4",
+   "params": {
+    "q": 18446744073709551557,
+    "n": 4,
+    "r": 32,
+    "kappa": 4,
+    "tau": 1,
+    "ell": 2,
+    "delta": 2,
+    "beta": 1,
+    "alpha": 64,
+    "L": 524288,
+    "beta0": 1,
+    "gadget_layout": "block"
+   },
+   "m": 8192,
+   "log2_q": 64.0,
+   "log2_beta_star_estimate": 3127920023706.52,
+   "log2_beta_star_over_q": 3127920023642.52,
+   "hnf_constant": 1.0,
+   "log2_hnf_estimate": 1563960011843.938,
+   "log2_minkowski_l1_exact": 6.53125,
+   "log2_minkowski_l1_paper": 6.53125,
+   "log2_minkowski_over_beta0": 6.53125,
+   "log2_rur_sis_norm": 3.0,
+   "log2_relaxation_gap_vs_rur_sis": 3127920023703.52,
+   "q_le_beta_star": true,
+   "q_le_rur_sis_norm": false,
+   "q_e_i_in_relaxed_relation": true,
+   "q_e_i_within_rur_sis_norm": false,
+   "q_e_i_gadget_zero": true,
+   "q_e_i_is_binding_collision": false,
+   "expected_ternary_kernel_log2_count": 12728.013,
+   "n1_expected_trials_log2": null,
+   "minkowski_upper_below_beta0": false,
+   "note": "β_l* は Big-O の定数を 1 としたヒューリスティック。q e_i は緩和関係の自明な解だが G(q e_i)=0 なので binding 反例ではない。"
+  }
+ ],
+ "sensitivity": [
+  {
+   "name": "toy_q2000003",
+   "log2_beta_star_by_hnf_constant": {
+    "0.25": 2399249412.777,
+    "0.5": 4798498810.909,
+    "1.0": 9596997607.175,
+    "2.0": 19193995199.705
+   }
+  },
+  {
+   "name": "toy_q67108859",
+   "log2_beta_star_by_hnf_constant": {
+    "0.25": 2399249412.777,
+    "0.5": 4798498810.909,
+    "1.0": 9596997607.175,
+    "2.0": 19193995199.705
+   }
+  },
+  {
+   "name": "illustrative_64bit_n8",
+   "log2_beta_star_by_hnf_constant": {
+    "0.25": 65446305580.15,
+    "0.5": 130892611135.335,
+    "1.0": 261785222245.704,
+    "2.0": 523570444466.442
+   }
+  },
+  {
+   "name": "illustrative_64bit_r32_k4",
+   "log2_beta_star_by_hnf_constant": {
+    "0.25": 781980005940.613,
+    "0.5": 1563960011862.582,
+    "1.0": 3127920023706.52,
+    "2.0": 6255840047394.395
+   }
+  }
+ ],
+ "run_info": {
+  "argv": [
+   "--preset",
+   "all",
+   "--out",
+   "results/mno26_norm_audit_v1.json"
+  ],
+  "python": "3.11.15",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "wall_seconds": 0.002748353000242787,
+  "note": "決定的な数値監査。乱数は使わない。β_l* はヒューリスティック。"
+ }
+}
