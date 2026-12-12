@@ -48,7 +48,7 @@ MNO26 で新しく見るべき点は次の 4 つ。
 |---|---|---|---|
 | A1 | `β_l*` が `q` や検証者の SIS ノルムより遥かに大きい | 実装・数値監査済み | しない（緩和の定量化） |
 | A2a | 同じ `t`・同じ評価点・同じ `u` を開く 2 opening | toy で成功 | しない（toy、評価点を攻撃者が選ぶモデル） |
-| A2b | 正直な `t` に短い `Δ` を足して same-`u` collision | 未実施 | しない |
+| A2b | 非ゼロ `t` に短い `Δ` を足して same-`u` collision | toy で成功（witness 選択） | しない（toy、witness 選択モデル） |
 | A3 | RSS 抽出器の toy 実装で `β_l*` の実際のノルムを測る | 未実施 | しない |
 | B | Fischlin proof の `t` transcript から witness を復元 | 未実施 | しない（full version 待ち） |
 | C | RUR game の toy 反例（同一 challenge・異なる response） | toy で成功 | しない（toy、RUR 全体の反例ではない） |
@@ -57,11 +57,12 @@ MNO26 で新しく見るべき点は次の 4 つ。
 | F | パラメータ・prover runtime の監査 | 未実施 | しない |
 
 優先順位は A1 → A2a → C → E → A2b → B → A3 → D → F。
-A1・A2a・C は既存コードと既存の toy 結果で完結する。C は同じ seed の
+A1・A2a・C・E・A2b は toy で実装・監査済み。C は同じ seed の
 `run_interactive` を 2 回走らせ、検証者が同じ challenge 列を出した状況で
 first message と response を比較する。E は chapter の §4.1 と base protocol を
 toy で監査済み。full version の hiding variant は未入手なので保留。B は
-full version の challenge space と ZK の詳細が前提。
+full version の challenge space と ZK の詳細が前提。A2b は Δ の support を
+避ける witness を選ぶため、ランダムな正直 witness 一般への攻撃ではない。
 
 ## 3. A1: 緩和ノルム `β_l*` の数値監査
 
@@ -187,7 +188,34 @@ degree が高く、最終 response が異なる。
 - challenge 列を同一にしたのは実験上の構成であり、現実の verifier が同じ
   challenge を出す確率を主張するものではない。
 
-## 5. E: hiding 監査
+## 5. A2b: 非ゼロ `t` への短い Δ 追加
+
+実装: `cmnw24_recovery/mno26_nonzero_collision.py`。
+結果: `results/mno26_nonzero_collision_q67108859_n1_v2.json`。
+v1 は same-`u` を確認する前の記録で、v2 が最終結果。
+
+既存の Δ を正直な opening の最上層 `s_ℓ` に足す。`A Δ = 0` なので
+下位層と `t` は変わらず、`f' = f + GΔ` が同じ `t` の別 opening になる。
+same-`u` は差 `f' - f = GΔ` の評価多項式の根で確認する。この差は Δ だけで
+決まるため、既存の A2a と同じ根 `[5183510, 56353942, 62849794]` を使える。
+
+q=67,108,859、`n=κ=τ=1`、`r=32`、`ℓ=2`、`β0=1` の結果:
+
+- `t = 53623612`（非ゼロ）
+- `s_ℓ` の Δ support 上の値を 0 にした witness を使用
+- `top_norm_before = 1`、`top_norm_after = 1`、`support_overlap = 0`
+- 差の根 `z = 5183510` で `u0 = u1 = 8297770`
+- 両 opening が `open_check` と独立 checker で受理
+- `judge_binding` は `binding_broken=true, reason=distinct_f_both_open`
+- SIS 検査は `layer_j=2, delta_norm=1, bound_2beta=2, kernel_ok=true, G_differs=true`
+
+一方、ランダムな正直 `f` では 8 回中 0 回成功した。`s_ℓ` と Δ の support が
+257〜290 座標で重なり、`s_ℓ + Δ` のノルムが 2 になって `β0=1` を超える。
+つまり最終層のノルム検査は、ランダム witness に対する現実的な障害である。
+今回の成功は「Δ の support 上で `s_ℓ` を 0 にできる witness を選ぶ」モデルに
+依存する。ランダムな正直 witness 一般への攻撃や、論文パラメータへの攻撃ではない。
+
+## 6. E: hiding 監査
 
 実装: `cmnw24_recovery/mno26_hiding.py`。
 結果: `results/mno26_hiding_audit_q67108859_n1_v1.json`。
@@ -232,19 +260,17 @@ ePrint 検索では該当版が見つからず、Springer のページは JS チ
 full version の randomized commitment の分布・パラメータを入手したら、
 同じ hiding game をその variant に適用する。
 
-## 6. 次の実験
+## 7. 次の実験
 
-1. **A2b: 正直な `t` への Δ 追加**。`s_ℓ` に短い Δ を足し、`f' = f + GΔ` として
-   same-`u` になるかを調べる。最終ラウンドのノルム検査 `β0` が障害になる。
-2. **B: Fischlin proof からの復元**。1 proof に `t` 個の transcript が入る。
+1. **B: Fischlin proof からの復元**。1 proof に `t` 個の transcript が入る。
    非 ZK base の `y_0 = s_0` を使い、`t = O(n)` と `r^ℓ = L/(rκn)` の比を
    パラメータで評価する。full version の challenge space が必要。
-3. **A3/D: RSS 抽出器の toy 実装**。Lemma 15 の HNF 右逆元を小さな `r,κ` で構成し、
+2. **A3/D: RSS 抽出器の toy 実装**。Lemma 15 の HNF 右逆元を小さな `r,κ` で構成し、
    抽出ノルムと `β_l*` の実際の値を測る。LLL/HNF の実装コストに注意。
-4. **F: prover runtime**。`β_l*` の式は proof サイズ・検証時間にどう効くか。
+3. **F: prover runtime**。`β_l*` の式は proof サイズ・検証時間にどう効くか。
    論文の asymptotic 選択と実装パラメータを照合する。
 
-## 7. 再現コマンド
+## 8. 再現コマンド
 
 ```bash
 uv run --offline python -m cmnw24_recovery.mno26_audit \
@@ -257,21 +283,29 @@ uv run --offline python -m cmnw24_recovery.mno26_eval_collision \
 uv run --offline python -m cmnw24_recovery.mno26_hiding \
   --out results/mno26_hiding_audit_q67108859_n1_v1.json
 
+uv run --offline python -m cmnw24_recovery.mno26_nonzero_collision \
+  --source-result results/binding_mno26_kernel_q67108859_n1_v1.json \
+  --out results/mno26_nonzero_collision_q67108859_n1_v2.json
+
 uv run --offline python -m unittest \
   tests.test_mno26_audit tests.test_mno26_eval_collision \
-  tests.test_mno26_hiding -v
+  tests.test_mno26_hiding tests.test_mno26_nonzero_collision -v
 ```
 
 `mno26_eval_collision` は既存結果の Δ を読むだけで、新しい kernel 探索は行わない。
 q=67M の Δ の探索条件は source result の `search` と `run_info` に記録されている。
 
-## 8. 現時点の結論
+## 9. 現時点の結論
 
 - A1: `β_l*` のヒューリスティックは `q` より遥かに大きく、RUR の SIS ノルムとは
   桁違いに離れる。これは緩和の定量的な懸念であり、binding 破りではない。
 - A2a: toy の `t=0` で、同じ `t`・同じ評価点・同じ `u` を開く 2 opening が
   実際に受理される。ただし評価点を攻撃者が選ぶモデルで、論文パラメータの
   主張ではない。
+- A2b: 非ゼロ `t=53623612` に対して、Δ の support を避けた witness を使い、
+  同じ評価点 `z=5183510`・同じ `u=8297770` で 2 つの opening が受理される toy の
+  same-`u` collision を確認した。ただしランダムな正直 witness ではノルム検査
+  （`β0=1`）が障害になり、8 回中 0 回だった。witness 選択モデルに依存する。
 - C: 同じ根では first message と challenge 列も一致し、異なる final response が
   両方受理される toy の RUR event が観測できる。これも `t=0` の binding 反例に
   従属し、MNO26 の RUR 定理全体の反例ではない。
