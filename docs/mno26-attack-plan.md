@@ -52,19 +52,20 @@ MNO26 で新しく見るべき点は次の 4 つ。
 | A3 | RSS 抽出器の toy 実装で `β_l*` の実際のノルムを測る | HNF・抽出式を toy で実装（合成 witness） | しない（合成データ、toy） |
 | B | Fischlin proof の `t` transcript から witness を復元 | 未実施 | しない（full version 待ち） |
 | C | RUR game の toy 反例（同一 challenge・異なる response） | toy で成功 | しない（toy、RUR 全体の反例ではない） |
-| D | 右逆元 H のノルム・HNF の頑健性 | 未実施 | しない |
+| D | 右逆元 H のノルム・HNF の頑健性 | random binary challenge の toy survey | しない（toy、random survey） |
 | E | §4.1 の決定的 commitment は hiding でない | toy で識別成功・base protocol の漏洩確認 | full version の variant 次第 |
 | F | パラメータ・prover runtime の監査 | 未実施 | しない |
 
 優先順位は A1 → A2a → C → E → A2b → B → A3 → D → F。
-A1・A2a・C・E・A2b・A3 は toy で実装・監査済み。C は同じ seed の
+A1・A2a・C・E・A2b・A3・D は toy で実装・監査済み。C は同じ seed の
 `run_interactive` を 2 回走らせ、検証者が同じ challenge 列を出した状況で
 first message と response を比較する。E は chapter の §4.1 と base protocol を
 toy で監査済み。full version の hiding variant は未入手なので保留。B は
 full version の challenge space と ZK の詳細が前提。A2b は Δ の support を
 避ける witness を選ぶため、ランダムな正直 witness 一般への攻撃ではない。
 A3 は HNF 右逆元と抽出式を実装したが、次層 witness は合成データであり、
-実際の CWSS tree からの抽出ではない。
+実際の CWSS tree からの抽出ではない。D は random binary challenge の
+HNF 右逆元 survey で、最悪ケース構成ではない。
 
 ## 3. A1: 緩和ノルム `β_l*` の数値監査
 
@@ -243,12 +244,39 @@ H の最悪ケース係数は Lemma 13 の `2^{O(m^4 log m)}` まで大きくな
 「論文パラメータでも小さい」ことの根拠にはならない。実 transcript からの
 抽出、CWSS tree の構成、RSS の成功確率は未検証である。
 
-## 7. E: hiding 監査
+## 7. D: HNF 右逆元の toy survey
+
+実装: `cmnw24_recovery/mno26_hnf_robustness.py`。
+結果: `results/mno26_hnf_robustness_v1.json`。
+
+`n = rκ` を 2〜16 に変え、random binary challenge `C ∈ {0,1}^{n×5n}` に対して
+HNF 右逆元 `H` を計算した。各 `n` で 10 seed を試し、`C H = I` を満たすか、
+`max |H_ij|` のビット長、右逆元が見つからない割合を記録した。
+
+| `n` | `m=5n` | 成功率 | 最大 bits | 中央値 bits | Lemma 13 の naive `log2` |
+|---|---|---|---|---|---|
+| 2 | 10 | 10/10 | 1 | 1 | 43,219 |
+| 4 | 20 | 10/10 | 2 | 1 | 851,508 |
+| 6 | 30 | 10/10 | 3 | 2 | 4,784,581 |
+| 8 | 40 | 10/10 | 5 | 3.5 | 16,184,136 |
+| 10 | 50 | 10/10 | 9 | 4 | 41,524,101 |
+| 12 | 60 | 10/10 | 15 | 8 | 89,513,302 |
+| 16 | 80 | 10/10 | 48 | 28 | 299,906,175 |
+
+random challenge では 10/10 で右逆元が見つかり、H の係数ビット長は `n` とともに
+増えた。`n=16` では最大 48 bits、中央値 28 bits で、Lemma 13 の
+`2^{O(m^4 log m)}` の naive 比較値（約 3×10^8 bits）より遥かに小さい。
+ただし seed 依存の分散が大きく、この survey は最悪ケースを構成していない。
+右逆元を持たない行列（例: `[[2,0],[0,1]]`）を `None` として拒否する回帰テストは
+`tests/test_mno26_hnf_robustness.py` にある。失敗確率の推定や、論文パラメータでの
+H ノルムの評価ではない。
+
+## 8. E: hiding 監査
 
 実装: `cmnw24_recovery/mno26_hiding.py`。
 結果: `results/mno26_hiding_audit_q67108859_n1_v1.json`。
 
-### 5.1 chapter の §4.1 commitment は決定的
+### 8.1 chapter の §4.1 commitment は決定的
 
 MNO26 の abstract は statistically hiding PCS を主張している。一方、chapter で
 具体的に定義されている §4.1 の commitment は
@@ -268,14 +296,14 @@ q=67,108,859、`n=1, r=32, κ=1, ℓ=2` の toy では `t_0 = [0]`、
 `t_1 = [62089604]` で、2 回とも正解する（`advantage = 1.0`）。これは
 「commitment が決定的である」ことの直接の帰結であり、格子仮定を破るものではない。
 
-### 5.2 base protocol の first message 漏洩
+### 8.2 base protocol の first message 漏洩
 
 `run_session` の最初のメッセージは `y_0 = s_0` である。toy では
 `y_0 == s_0`、`recovered_s0 == y_0`、transcript は受理された。これは
 MNO26 が ZK 化する前の base interactive protocol の漏洩であり、
 chapter の ZK/masking variant の反例ではない。
 
-### 5.3 full version の hiding variant
+### 8.3 full version の hiding variant
 
 full version の randomized commitment / ZK protocol は未入手である。
 ePrint 検索では該当版が見つからず、Springer のページは JS チャレンジで
@@ -288,17 +316,15 @@ ePrint 検索では該当版が見つからず、Springer のページは JS チ
 full version の randomized commitment の分布・パラメータを入手したら、
 同じ hiding game をその variant に適用する。
 
-## 8. 次の実験
+## 9. 次の実験
 
 1. **B: Fischlin proof からの復元**。1 proof に `t` 個の transcript が入る。
    非 ZK base の `y_0 = s_0` を使い、`t = O(n)` と `r^ℓ = L/(rκn)` の比を
    パラメータで評価する。full version の challenge space が必要。
-2. **D: 右逆元 H のノルム・HNF の頑健性**。A3 の HNF 実装を大きめの toy に広げ、
-   最悪ケースの係数サイズと格子還元との関係を調べる。
-3. **F: prover runtime**。`β_l*` の式は proof サイズ・検証時間にどう効くか。
+2. **F: prover runtime**。`β_l*` の式は proof サイズ・検証時間にどう効くか。
    論文の asymptotic 選択と実装パラメータを照合する。
 
-## 9. 再現コマンド
+## 10. 再現コマンド
 
 ```bash
 uv run --offline python -m cmnw24_recovery.mno26_audit \
@@ -318,16 +344,19 @@ uv run --offline python -m cmnw24_recovery.mno26_nonzero_collision \
 uv run --offline python -m cmnw24_recovery.mno26_rss_extract \
   --out results/mno26_rss_toy_v1.json
 
+uv run --offline python -m cmnw24_recovery.mno26_hnf_robustness \
+  --out results/mno26_hnf_robustness_v1.json
+
 uv run --offline python -m unittest \
   tests.test_mno26_audit tests.test_mno26_eval_collision \
   tests.test_mno26_hiding tests.test_mno26_nonzero_collision \
-  tests.test_mno26_rss_extract -v
+  tests.test_mno26_rss_extract tests.test_mno26_hnf_robustness -v
 ```
 
 `mno26_eval_collision` は既存結果の Δ を読むだけで、新しい kernel 探索は行わない。
 q=67M の Δ の探索条件は source result の `search` と `run_info` に記録されている。
 
-## 10. 現時点の結論
+## 11. 現時点の結論
 
 - A1: `β_l*` のヒューリスティックは `q` より遥かに大きく、RUR の SIS ノルムとは
   桁違いに離れる。これは緩和の定量的な懸念であり、binding 破りではない。
@@ -343,6 +372,10 @@ q=67M の Δ の探索条件は source result の `search` と `run_info` に記
   A1 の Big-O ヒューリスティックより遥かに小さい。ただし次層 witness は合成で、
   実際の transcript / CWSS tree からの抽出ではなく、論文パラメータの安全性や
   β_l* の妥当性を評価したものではない。
+- D: random binary challenge の HNF 右逆元を `n=2..16` で survey した。
+  10/10 で右逆元が見つかり、H の係数ビット長は `n=2` の 1 bit から
+  `n=16` の最大 48 bits まで増えた。Lemma 13 の naive 上界より遥かに小さいが、
+  最悪ケース構成ではなく、失敗確率の推定でもない。
 - C: 同じ根では first message と challenge 列も一致し、異なる final response が
   両方受理される toy の RUR event が観測できる。これも `t=0` の binding 反例に
   従属し、MNO26 の RUR 定理全体の反例ではない。
