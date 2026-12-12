@@ -1,0 +1,282 @@
+# MNO26 攻撃・監査計画（2026-12-12）
+
+対象論文: Varun Maram, Ngoc Khanh Nguyen, George O'Rourke,
+"Succinct Lattice-Based Polynomial Commitments with Straight-Line Extractability",
+ASIACRYPT 2026, DOI `10.1007/978-3-032-45159-0_14`。
+手元の資料は `~/papers/MNO26-chapter.pdf`（31 ページ）と論文集全体
+`~/papers/MNO26.pdf`。本章には MNO26 の RSS/RUR/Fischlin transform と
+パラメータの漸近式が含まれる。abstract は statistically hiding PCS を主張するが、
+hiding を実現する randomized commitment と ZK protocol の詳細は
+「full version」にしかない。
+
+> **主張しないこと**
+> - 論文の Theorem 4（SIS 帰着）や RUR 定理が誤りであるとは主張しない。
+> - MNO26 の論文パラメータ・実用パラメータを破ったとは主張しない。
+> - `β_l*` の数値は Big-O の定数を 1 とした**ヒューリスティック**であり、
+>   証明された上界でも、論文の具体的なパラメータでもない。
+> - MNO26 の ZK、Fischlin transform、full version の randomized commitment は
+>   まだ実装・検証していない。chapter の §4.1 は決定的であり、そのままでは
+>   hiding でないことを toy で確認したが、full version の hiding variant の
+>   反例ではない。
+> - toy の $t=0$ 反例は commitment binding の反例であり、MNO26 の
+>   knowledge soundness 全体の反例ではない。
+
+## 1. なぜ MNO26 を見るか
+
+MNO26 は §4.1 で CMNW24 の Setup/Commit/Open をそのまま再利用する。
+したがって、既存の `cmnw24_recovery/kernel_attack.py` のゼロコミットメント型
+binding 反例は、少なくとも MNO26 の commitment 部分に適用できる。既存実験は
+`n=1`、`r=32`、`κ=1`、`ℓ=2`、`δ=2`、`β=1` の toy で、`q` は
+2,000,003 から 67,108,859 まで。これは論文パラメータではない。
+
+MNO26 で新しく見るべき点は次の 4 つ。
+
+1. **RSS 抽出器**: 5r 個の binary challenge と整数右逆元 H で witness を抽出する。
+   抽出 witness のノルム上限が `β_l* = 2^{O(l(rκ)^4 log(rκ))} β0`。
+2. **RUR**: 同じ challenge に対する 2 つの response から witness を取り出す。
+3. **Fischlin transform**: 1 つの proof が `t` 個の transcript を含む。
+   非 ZK の base protocol では最初のメッセージが `y_0 = s_0` なので、
+   proof から witness の情報が漏れる可能性がある。
+4. **ZK/hiding**: abstract は statistically hiding PCS を主張する。
+   しかし §4.1 の commitment は決定的で、そのままでは hiding ではない。
+   full version で randomized commitment と ZK protocol が追加されるはずだが、
+   手元の chapter では確認できない。
+
+## 2. 攻撃仮説と優先度
+
+| ID | 仮説 | 現状 | 論文パラメータへの主張 |
+|---|---|---|---|
+| A1 | `β_l*` が `q` や検証者の SIS ノルムより遥かに大きい | 実装・数値監査済み | しない（緩和の定量化） |
+| A2a | 同じ `t`・同じ評価点・同じ `u` を開く 2 opening | toy で成功 | しない（toy、評価点を攻撃者が選ぶモデル） |
+| A2b | 正直な `t` に短い `Δ` を足して same-`u` collision | 未実施 | しない |
+| A3 | RSS 抽出器の toy 実装で `β_l*` の実際のノルムを測る | 未実施 | しない |
+| B | Fischlin proof の `t` transcript から witness を復元 | 未実施 | しない（full version 待ち） |
+| C | RUR game の toy 反例（同一 challenge・異なる response） | toy で成功 | しない（toy、RUR 全体の反例ではない） |
+| D | 右逆元 H のノルム・HNF の頑健性 | 未実施 | しない |
+| E | §4.1 の決定的 commitment は hiding でない | toy で識別成功・base protocol の漏洩確認 | full version の variant 次第 |
+| F | パラメータ・prover runtime の監査 | 未実施 | しない |
+
+優先順位は A1 → A2a → C → E → A2b → B → A3 → D → F。
+A1・A2a・C は既存コードと既存の toy 結果で完結する。C は同じ seed の
+`run_interactive` を 2 回走らせ、検証者が同じ challenge 列を出した状況で
+first message と response を比較する。E は chapter の §4.1 と base protocol を
+toy で監査済み。full version の hiding variant は未入手なので保留。B は
+full version の challenge space と ZK の詳細が前提。
+
+## 3. A1: 緩和ノルム `β_l*` の数値監査
+
+実装: `cmnw24_recovery/mno26_audit.py`。
+結果: `results/mno26_norm_audit_v1.json`。
+
+計算式:
+
+```
+m = r n α,  α = ⌈log_δ q⌉
+λ1(Λ) ≤ sqrt(m) · q^{n/m} = sqrt(m) · 2^{1/r}   （q ≤ 2^α）
+β_l* ≈ 2^{ℓ · (log2(5rκ) + (5rκ)^4 log2(5rκ))} · β0
+RUR の SIS ノルム = 2^{ℓ+1} β0
+```
+
+`(5rκ)^4 log2(5rκ)` は Lemma 13 の `m = 5rκ` に対する H の係数サイズ
+`2^{O(m^4 log m)}` を、定数 1 で置いたもの。`5rκ` の線形因子も各層に足している。
+
+| preset | q | n | r | κ | ℓ | log2 q | log2 β_l* | log2 λ1 上界 | q ≤ β_l* | q ≤ SIS ノルム |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
+| toy_q2000003 | 2,000,003 | 1 | 32 | 1 | 2 | 20.93 | 9.60e9 | 4.73 | yes | no |
+| toy_q67108859 | 67,108,859 | 1 | 32 | 1 | 2 | 26.00 | 9.60e9 | 4.88 | yes | no |
+| illustrative_64bit_n8 | 2^64 近傍 | 8 | 8 | 8 | 3 | 64.00 | 2.62e11 | 6.13 | yes | no |
+| illustrative_64bit_r32_k4 | 2^64 近傍 | 4 | 32 | 4 | 2 | 64.00 | 3.13e12 | 6.53 | yes | no |
+
+（`illustrative_*` は論文 Table 1 の値ではなく、`q ≈ 2^64` で式の挙動を見るための
+例。`log2 β_l*` は H の定数を 1 としたヒューリスティック。定数を 0.25〜2 に
+変えると、toy では `2.40e9`〜`1.92e10`、n8 では `6.54e10`〜`5.24e11` になる。
+感度は JSON の `sensitivity` に保存した。）
+
+### 3.1 読み方
+
+- **`q e_i` は緩和関係の自明な解**である。`A(q e_i) = q A e_i = 0 mod q` なので
+  kernel に入り、`‖q e_i‖∞ = q ≤ β_l*` なら緩和関係のノルム条件も満たす。
+  しかし `G(q e_i) = q G(e_i) = 0 mod q` なので、`f = 0` と区別できない。
+  **binding 反例ではない**。この区別を JSON の
+  `q_e_i_is_binding_collision: false` に明示した。
+- **RUR の SIS ノルム `2^{ℓ+1}β0` と `β_l*` は別物**。表の `q ≤ SIS ノルム` は
+  RUR 定理が仮定する短い SIS 解のノルムとの比較で、すべて no。つまり
+  `q e_i` は RUR の SIS 解としては短くない。
+- **Minkowski 上界は `β0` 以下ではない**。toy では `λ1 ≤ 2^4.7` 程度で、
+  `β0 = 1` より大きい。短い kernel ベクトルの存在は言えるが、`β0` 以下の
+  opening 差分の存在は言えない。
+- それでも **`β_l*` と検証者のノルムの差は非常に大きい**。抽出された witness の
+  ノルムは `q` よりも遥かに大きく、RUR の SIS ノルムとは `10^9`〜`10^12` ビット
+  規模で乖離する。これは「抽出 witness は短くない」という定量的な懸念であり、
+  直ちに binding 破りではない。論文の RUR 定理がどのノルムで何を保証するかを
+  full version の定義と照合する必要がある。
+
+## 4. A2a: 同じ評価点・同じ評価値の 2 opening
+
+実装: `cmnw24_recovery/mno26_eval_collision.py`。
+結果: `results/mno26_same_u_eval_q67108859_n1_v1.json`。
+入力 Δ は既存の
+`results/binding_mno26_kernel_q67108859_n1_v1.json` の `claim.delta`
+（ノルム 1、探索 trials は同ファイルの `search.trials`）。新しい探索はしていない。
+
+`n=κ=τ=1` では `evaluate` は普通の多項式評価になる。差の多項式
+`F'(x) = f_1(x) - f_0(x)` の根を有限体上で求め、その点を評価点にする。
+q = 67,108,859 の Δ では
+
+```
+roots = [5183510, 56353942, 62849794]
+```
+
+が得られた。最初の根 `z = 5183510` を使うと、`t = 0`、`u_0 = u_1 = 0` で、
+2 つの opening がどちらも受理される。
+
+```
+status: same_u_both_accepted
+point: 5183510
+u: [[0], [0]]
+same_u: true
+f_distinct_mod_q: true
+judge.binding_broken: true
+judge.open_check: [true, true]
+judge.independent_check_ok: [true, true]
+accepted: [true, true]
+```
+
+q=7 の回帰テストでも、Δ = `[-1,0,1,0,-1,0]`、差の多項式 `3 + 5x`、
+根 `z=5` で同じ結果になる（`tests/test_mno26_eval_collision.py`）。
+
+### 4.1 限界
+
+- これは **toy の $t=0$ ゼロコミットメント攻撃の延長**。同じ `t` を開く 2 opening が
+  既に存在するため、evaluation binding の破れは commitment binding の破れに
+  従属する。単独の evaluation binding 反例ではない。
+- **評価点を攻撃者が選べるモデル**である。MNO26 の PC では検証者が commit 後に
+  `z` を選ぶので、この攻撃をそのまま適用できない。根の個数は 3 個 / q なので、
+  検証者が一様に `z` を選ぶと成功率は約 `3/q`。
+- したがって「same-`u` の構成が toy で可能」という構成的な結果であり、
+  論文パラメータの evaluation binding を破った主張ではない。
+
+### 4.2 C: RUR toy event
+
+同じ根 `z = 5183510` では、部分評価 `v_0` も 0 になる。したがって 2 つの
+opening の **first message が完全に一致**する。同じ `eval_seed` から
+`random.Random` を作り直して `run_interactive` を 2 回走らせると、検証者の
+challenge 列も一致する。結果:
+
+```
+same_first_message: true
+same_challenges: true
+responses_differ: true
+rur_event: true
+accepted: [true, true]
+```
+
+これは「同じ first message・同じ challenge 列に対して、異なる final response が
+両方受理される」toy のイベントである。q=7 の回帰テストでは first message と
+challenge は一致するが、最終 response まで一致してしまうため `rur_event` は
+false になる（`tests/test_mno26_eval_collision.py`）。q=67M では `f_1` の
+degree が高く、最終 response が異なる。
+
+限界:
+
+- これも **toy の `t=0` ゼロコミットメント攻撃の帰結**であり、MNO26 の
+  RUR 定理全体の反例ではない。同じ `t` を開く 2 opening が存在する状況を
+  再利用している。
+- MNO26 の ZK/Fischlin wrapper を通した RUR game は実装していない。
+  したがって論文の RUR 定義を満たすかは、full version の game 定義との照合が必要。
+- challenge 列を同一にしたのは実験上の構成であり、現実の verifier が同じ
+  challenge を出す確率を主張するものではない。
+
+## 5. E: hiding 監査
+
+実装: `cmnw24_recovery/mno26_hiding.py`。
+結果: `results/mno26_hiding_audit_q67108859_n1_v1.json`。
+
+### 5.1 chapter の §4.1 commitment は決定的
+
+MNO26 の abstract は statistically hiding PCS を主張している。一方、chapter で
+具体的に定義されている §4.1 の commitment は
+
+```
+t = (I_κ ⊗ A) · s_0
+```
+
+で、乱数を含まない。同じ `f` には常に同じ `t` が付く。したがって、この実装を
+そのまま hiding PCS として使うと、次の単純な識別者が advantage 1 で勝つ。
+
+1. 攻撃者は `f_0 = 0` と `f_1 = e_0` を選ぶ（どちらも valid）。
+2. challenger は `b ← {0,1}` を選び、`t_b = Commit(f_b)` を返す。
+3. 攻撃者は `t = t_0` なら `b=0`、そうでなければ `b=1` と出力する。
+
+q=67,108,859、`n=1, r=32, κ=1, ℓ=2` の toy では `t_0 = [0]`、
+`t_1 = [62089604]` で、2 回とも正解する（`advantage = 1.0`）。これは
+「commitment が決定的である」ことの直接の帰結であり、格子仮定を破るものではない。
+
+### 5.2 base protocol の first message 漏洩
+
+`run_session` の最初のメッセージは `y_0 = s_0` である。toy では
+`y_0 == s_0`、`recovered_s0 == y_0`、transcript は受理された。これは
+MNO26 が ZK 化する前の base interactive protocol の漏洩であり、
+chapter の ZK/masking variant の反例ではない。
+
+### 5.3 full version の hiding variant
+
+full version の randomized commitment / ZK protocol は未入手である。
+ePrint 検索では該当版が見つからず、Springer のページは JS チャレンジで
+取得できなかった。現時点で言えるのは
+
+- chapter の §4.1 をそのまま使う限り hiding ではない、
+- base protocol は `s_0` を平文で送る、
+
+まで。MNO26 が主張する statistically hiding PCS 全体の反例ではない。
+full version の randomized commitment の分布・パラメータを入手したら、
+同じ hiding game をその variant に適用する。
+
+## 6. 次の実験
+
+1. **A2b: 正直な `t` への Δ 追加**。`s_ℓ` に短い Δ を足し、`f' = f + GΔ` として
+   same-`u` になるかを調べる。最終ラウンドのノルム検査 `β0` が障害になる。
+2. **B: Fischlin proof からの復元**。1 proof に `t` 個の transcript が入る。
+   非 ZK base の `y_0 = s_0` を使い、`t = O(n)` と `r^ℓ = L/(rκn)` の比を
+   パラメータで評価する。full version の challenge space が必要。
+3. **A3/D: RSS 抽出器の toy 実装**。Lemma 15 の HNF 右逆元を小さな `r,κ` で構成し、
+   抽出ノルムと `β_l*` の実際の値を測る。LLL/HNF の実装コストに注意。
+4. **F: prover runtime**。`β_l*` の式は proof サイズ・検証時間にどう効くか。
+   論文の asymptotic 選択と実装パラメータを照合する。
+
+## 7. 再現コマンド
+
+```bash
+uv run --offline python -m cmnw24_recovery.mno26_audit \
+  --preset all --out results/mno26_norm_audit_v1.json
+
+uv run --offline python -m cmnw24_recovery.mno26_eval_collision \
+  --source-result results/binding_mno26_kernel_q67108859_n1_v1.json \
+  --out results/mno26_same_u_eval_q67108859_n1_v1.json
+
+uv run --offline python -m cmnw24_recovery.mno26_hiding \
+  --out results/mno26_hiding_audit_q67108859_n1_v1.json
+
+uv run --offline python -m unittest \
+  tests.test_mno26_audit tests.test_mno26_eval_collision \
+  tests.test_mno26_hiding -v
+```
+
+`mno26_eval_collision` は既存結果の Δ を読むだけで、新しい kernel 探索は行わない。
+q=67M の Δ の探索条件は source result の `search` と `run_info` に記録されている。
+
+## 8. 現時点の結論
+
+- A1: `β_l*` のヒューリスティックは `q` より遥かに大きく、RUR の SIS ノルムとは
+  桁違いに離れる。これは緩和の定量的な懸念であり、binding 破りではない。
+- A2a: toy の `t=0` で、同じ `t`・同じ評価点・同じ `u` を開く 2 opening が
+  実際に受理される。ただし評価点を攻撃者が選ぶモデルで、論文パラメータの
+  主張ではない。
+- C: 同じ根では first message と challenge 列も一致し、異なる final response が
+  両方受理される toy の RUR event が観測できる。これも `t=0` の binding 反例に
+  従属し、MNO26 の RUR 定理全体の反例ではない。
+- E: chapter の §4.1 commitment は決定的で、toy の hiding game で advantage 1 の
+  識別ができる。base protocol の first message は `y_0 = s_0` を漏らす。
+  ただし full version の randomized hiding variant は未入手で、その反例ではない。
+- 論文パラメータの破り、RUR 全体の反例、Fischlin proof からの witness 復元、
+  full version の statistically hiding PCS の破りはまだ主張しない。
