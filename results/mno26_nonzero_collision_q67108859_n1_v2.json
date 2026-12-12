@@ -1,0 +1,166 @@
+{
+ "status": "nonzero_t_same_u_both_accepted",
+ "found": true,
+ "paper": {
+  "label": "MNO26",
+  "title": "Succinct Lattice-Based Polynomial Commitments with Straight-Line Extractability",
+  "venue": "ASIACRYPT 2026",
+  "doi": "10.1007/978-3-032-45159-0_14"
+ },
+ "params": {
+  "q": 67108859,
+  "n": 1,
+  "r": 32,
+  "kappa": 1,
+  "tau": 1,
+  "ell": 2,
+  "delta": 2,
+  "beta": 1,
+  "alpha": 26,
+  "L": 32768,
+  "beta0": 1
+ },
+ "setup": {
+  "kind": "random_setup",
+  "seed": 0
+ },
+ "delta": {
+  "norm": 1,
+  "support_size": 543,
+  "length": 832
+ },
+ "same_u": true,
+ "point": 5183510,
+ "crafted": {
+  "t": [
+   53623612
+  ],
+  "t_nonzero": true,
+  "top_norm_before": 1,
+  "top_norm_after": 1,
+  "support_overlap": 0,
+  "f_distinct_mod_q": true,
+  "judge": {
+   "binding_broken": true,
+   "reason": "distinct_f_both_open",
+   "open_check": [
+    true,
+    true
+   ],
+   "independent_check_ok": [
+    true,
+    true
+   ],
+   "sis": {
+    "ok": true,
+    "layer_j": 2,
+    "delta_norm": 1,
+    "bound_2beta": 2,
+    "delta_nonzero": true,
+    "kernel_ok": true,
+    "G_differs": true
+   }
+  },
+  "accepted": true,
+  "same_u_roots": [
+   5183510,
+   56353942,
+   62849794
+  ],
+  "point": 5183510,
+  "u0": [
+   8297770
+  ],
+  "u1": [
+   8297770
+  ],
+  "same_u": true
+ },
+ "random_honest": {
+  "attempts": 8,
+  "successes": 0,
+  "results": [
+   {
+    "t_nonzero": true,
+    "top_norm_before": 1,
+    "top_norm_after": 2,
+    "support_overlap": 265,
+    "opening_valid": false
+   },
+   {
+    "t_nonzero": true,
+    "top_norm_before": 1,
+    "top_norm_after": 2,
+    "support_overlap": 286,
+    "opening_valid": false
+   },
+   {
+    "t_nonzero": true,
+    "top_norm_before": 1,
+    "top_norm_after": 2,
+    "support_overlap": 290,
+    "opening_valid": false
+   },
+   {
+    "t_nonzero": true,
+    "top_norm_before": 1,
+    "top_norm_after": 2,
+    "support_overlap": 257,
+    "opening_valid": false
+   },
+   {
+    "t_nonzero": true,
+    "top_norm_before": 1,
+    "top_norm_after": 2,
+    "support_overlap": 282,
+    "opening_valid": false
+   },
+   {
+    "t_nonzero": true,
+    "top_norm_before": 1,
+    "top_norm_after": 2,
+    "support_overlap": 265,
+    "opening_valid": false
+   },
+   {
+    "t_nonzero": true,
+    "top_norm_before": 1,
+    "top_norm_after": 2,
+    "support_overlap": 277,
+    "opening_valid": false
+   },
+   {
+    "t_nonzero": true,
+    "top_norm_before": 1,
+    "top_norm_after": 2,
+    "support_overlap": 269,
+    "opening_valid": false
+   }
+  ],
+  "note": "Δ が密な場合、ランダムな s_ℓ は support 上で重なり、s_ℓ + Δ のノルムが β0 を超える。"
+ },
+ "scope": "toy の n=1 における非ゼロ t 衝突。Δ の support を避けるようwitness を選んでいる。論文パラメータの binding 破りではない。",
+ "caveats": [
+  "A2b は攻撃者が witness を選べるモデルでの構成であり、ランダムな正直 witness 一般で成功するわけではない。",
+  "Δ の support 上で s_ℓ を 0 にできるため、最上層のノルム検査 β0 を回避している。",
+  "toy の random.Random を使った実験で、暗号学的乱数ではない。",
+  "MNO26 の論文パラメータ・実装パラメータへの攻撃ではない。"
+ ],
+ "source_result": "results/binding_mno26_kernel_q67108859_n1_v1.json",
+ "source_claim": {
+  "delta_norm": 1,
+  "search_trials": 13805004
+ },
+ "run_info": {
+  "argv": [
+   "--source-result",
+   "results/binding_mno26_kernel_q67108859_n1_v1.json",
+   "--out",
+   "results/mno26_nonzero_collision_q67108859_n1_v2.json"
+  ],
+  "python": "3.11.15",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "wall_seconds": 6.422751043999597,
+  "note": "source result の Δ を読み、新しい kernel 探索は行わない。"
+ }
+}
