@@ -49,7 +49,7 @@ MNO26 で新しく見るべき点は次の 4 つ。
 | A1 | `β_l*` が `q` や検証者の SIS ノルムより遥かに大きい | 実装・数値監査済み | しない（緩和の定量化） |
 | A2a | 同じ `t`・同じ評価点・同じ `u` を開く 2 opening | toy で成功 | しない（toy、評価点を攻撃者が選ぶモデル） |
 | A2b | 非ゼロ `t` に短い `Δ` を足して same-`u` collision | toy で成功（witness 選択） | しない（toy、witness 選択モデル） |
-| A3 | RSS 抽出器の toy 実装で `β_l*` の実際のノルムを測る | 未実施 | しない |
+| A3 | RSS 抽出器の toy 実装で `β_l*` の実際のノルムを測る | HNF・抽出式を toy で実装（合成 witness） | しない（合成データ、toy） |
 | B | Fischlin proof の `t` transcript から witness を復元 | 未実施 | しない（full version 待ち） |
 | C | RUR game の toy 反例（同一 challenge・異なる response） | toy で成功 | しない（toy、RUR 全体の反例ではない） |
 | D | 右逆元 H のノルム・HNF の頑健性 | 未実施 | しない |
@@ -57,12 +57,14 @@ MNO26 で新しく見るべき点は次の 4 つ。
 | F | パラメータ・prover runtime の監査 | 未実施 | しない |
 
 優先順位は A1 → A2a → C → E → A2b → B → A3 → D → F。
-A1・A2a・C・E・A2b は toy で実装・監査済み。C は同じ seed の
+A1・A2a・C・E・A2b・A3 は toy で実装・監査済み。C は同じ seed の
 `run_interactive` を 2 回走らせ、検証者が同じ challenge 列を出した状況で
 first message と response を比較する。E は chapter の §4.1 と base protocol を
 toy で監査済み。full version の hiding variant は未入手なので保留。B は
 full version の challenge space と ZK の詳細が前提。A2b は Δ の support を
 避ける witness を選ぶため、ランダムな正直 witness 一般への攻撃ではない。
+A3 は HNF 右逆元と抽出式を実装したが、次層 witness は合成データであり、
+実際の CWSS tree からの抽出ではない。
 
 ## 3. A1: 緩和ノルム `β_l*` の数値監査
 
@@ -215,7 +217,33 @@ q=67,108,859、`n=κ=τ=1`、`r=32`、`ℓ=2`、`β0=1` の結果:
 今回の成功は「Δ の support 上で `s_ℓ` を 0 にできる witness を選ぶ」モデルに
 依存する。ランダムな正直 witness 一般への攻撃や、論文パラメータへの攻撃ではない。
 
-## 6. E: hiding 監査
+## 6. A3: RSS 抽出式と HNF 右逆元の toy 監査
+
+実装: `cmnw24_recovery/mno26_rss_extract.py`。
+結果: `results/mno26_rss_toy_v1.json`。
+
+5r 個の binary challenge を横に並べた `C = [C_1 | ... | C_{5r}]` を作り、
+HNF で整数右逆元 `H`（`5rκ × rκ`、`C H = I`）を計算する。次に Lemma 14 の
+`s_j = (H ⊗ I_{r^j n α}) · [s_{j-1,1}; ...; s_{j-1,5r}]` を toy で実行し、
+各層のノルム増幅を測る。次層 witness は各層のノルム上限で一様ランダムに
+生成した合成データであり、実際の transcript から抽出したものではない。
+
+結果（`β0 = 1`、5 trial の最大）:
+
+| preset | `r,κ,ℓ` | `max |H|` | H bits | 実測 `log2` ノルム（層 1..ℓ） | heuristic `log2 β_l*` |
+|---|---|---|---|---|---|
+| `toy_r2_k1_l2` | 2,1,2 | 1 | 1 | 1.000, 2.000 | 33,222.603, 66,445.206 |
+| `toy_r2_k1_l3` | 2,1,3 | 1 | 1 | 1.000, 2.000, 3.000 | 33,222.603, 66,445.206, 99,667.809 |
+| `toy_r4_k2_l2` | 4,2,2 | 10 | 4 | 3.459, 6.687 | 13,624,141.245, 27,248,282.490 |
+
+toy では H の係数が 1〜10、抽出ノルムも数ビット程度に収まり、A1 の
+Big-O ヒューリスティック（数万〜数千万ビット）より遥かに小さい。
+これは **ヒューリスティックが toy では非常に緩い**ことを示す。一方で、
+H の最悪ケース係数は Lemma 13 の `2^{O(m^4 log m)}` まで大きくなり得るため、
+「論文パラメータでも小さい」ことの根拠にはならない。実 transcript からの
+抽出、CWSS tree の構成、RSS の成功確率は未検証である。
+
+## 7. E: hiding 監査
 
 実装: `cmnw24_recovery/mno26_hiding.py`。
 結果: `results/mno26_hiding_audit_q67108859_n1_v1.json`。
@@ -260,17 +288,17 @@ ePrint 検索では該当版が見つからず、Springer のページは JS チ
 full version の randomized commitment の分布・パラメータを入手したら、
 同じ hiding game をその variant に適用する。
 
-## 7. 次の実験
+## 8. 次の実験
 
 1. **B: Fischlin proof からの復元**。1 proof に `t` 個の transcript が入る。
    非 ZK base の `y_0 = s_0` を使い、`t = O(n)` と `r^ℓ = L/(rκn)` の比を
    パラメータで評価する。full version の challenge space が必要。
-2. **A3/D: RSS 抽出器の toy 実装**。Lemma 15 の HNF 右逆元を小さな `r,κ` で構成し、
-   抽出ノルムと `β_l*` の実際の値を測る。LLL/HNF の実装コストに注意。
+2. **D: 右逆元 H のノルム・HNF の頑健性**。A3 の HNF 実装を大きめの toy に広げ、
+   最悪ケースの係数サイズと格子還元との関係を調べる。
 3. **F: prover runtime**。`β_l*` の式は proof サイズ・検証時間にどう効くか。
    論文の asymptotic 選択と実装パラメータを照合する。
 
-## 8. 再現コマンド
+## 9. 再現コマンド
 
 ```bash
 uv run --offline python -m cmnw24_recovery.mno26_audit \
@@ -287,15 +315,19 @@ uv run --offline python -m cmnw24_recovery.mno26_nonzero_collision \
   --source-result results/binding_mno26_kernel_q67108859_n1_v1.json \
   --out results/mno26_nonzero_collision_q67108859_n1_v2.json
 
+uv run --offline python -m cmnw24_recovery.mno26_rss_extract \
+  --out results/mno26_rss_toy_v1.json
+
 uv run --offline python -m unittest \
   tests.test_mno26_audit tests.test_mno26_eval_collision \
-  tests.test_mno26_hiding tests.test_mno26_nonzero_collision -v
+  tests.test_mno26_hiding tests.test_mno26_nonzero_collision \
+  tests.test_mno26_rss_extract -v
 ```
 
 `mno26_eval_collision` は既存結果の Δ を読むだけで、新しい kernel 探索は行わない。
 q=67M の Δ の探索条件は source result の `search` と `run_info` に記録されている。
 
-## 9. 現時点の結論
+## 10. 現時点の結論
 
 - A1: `β_l*` のヒューリスティックは `q` より遥かに大きく、RUR の SIS ノルムとは
   桁違いに離れる。これは緩和の定量的な懸念であり、binding 破りではない。
@@ -306,6 +338,11 @@ q=67M の Δ の探索条件は source result の `search` と `run_info` に記
   同じ評価点 `z=5183510`・同じ `u=8297770` で 2 つの opening が受理される toy の
   same-`u` collision を確認した。ただしランダムな正直 witness ではノルム検査
   （`β0=1`）が障害になり、8 回中 0 回だった。witness 選択モデルに依存する。
+- A3: toy の random binary challenge に対して HNF 右逆元を実際に計算し、
+  Lemma 14 の抽出式でノルム増幅を測った。H は 1〜10、抽出ノルムは数ビットで、
+  A1 の Big-O ヒューリスティックより遥かに小さい。ただし次層 witness は合成で、
+  実際の transcript / CWSS tree からの抽出ではなく、論文パラメータの安全性や
+  β_l* の妥当性を評価したものではない。
 - C: 同じ根では first message と challenge 列も一致し、異なる final response が
   両方受理される toy の RUR event が観測できる。これも `t=0` の binding 反例に
   従属し、MNO26 の RUR 定理全体の反例ではない。
