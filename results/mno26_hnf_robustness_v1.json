@@ -1,0 +1,560 @@
+{
+ "paper": {
+  "label": "MNO26",
+  "title": "Succinct Lattice-Based Polynomial Commitments with Straight-Line Extractability",
+  "venue": "ASIACRYPT 2026",
+  "doi": "10.1007/978-3-032-45159-0_14"
+ },
+ "scope": "random binary challenge の HNF 右逆元 survey。toy の n=rκ で、最悪ケース構成や論文パラメータの評価ではない。",
+ "rows": [
+  {
+   "n": 2,
+   "m": 10,
+   "trials": 10,
+   "successes": 10,
+   "failures": 0,
+   "success_rate": 1.0,
+   "max_abs": 1,
+   "max_bit_length": 1,
+   "median_max_bit_length": 1.0,
+   "mean_max_bit_length": 1.0,
+   "lemma13_log2_naive": 43219.281,
+   "actual_log2_max": 0.0,
+   "per_trial": [
+    {
+     "ok": true,
+     "max_abs": 1,
+     "bit_length": 1,
+     "seconds": 7.593300142616499e-05
+    },
+    {
+     "ok": true,
+     "max_abs": 1,
+     "bit_length": 1,
+     "seconds": 6.0061000112909824e-05
+    },
+    {
+     "ok": true,
+     "max_abs": 1,
+     "bit_length": 1,
+     "seconds": 5.9386999055277556e-05
+    },
+    {
+     "ok": true,
+     "max_abs": 1,
+     "bit_length": 1,
+     "seconds": 5.625599987979513e-05
+    },
+    {
+     "ok": true,
+     "max_abs": 1,
+     "bit_length": 1,
+     "seconds": 8.243199954449665e-05
+    },
+    {
+     "ok": true,
+     "max_abs": 1,
+     "bit_length": 1,
+     "seconds": 6.130899964773562e-05
+    },
+    {
+     "ok": true,
+     "max_abs": 1,
+     "bit_length": 1,
+     "seconds": 5.464199966809247e-05
+    },
+    {
+     "ok": true,
+     "max_abs": 1,
+     "bit_length": 1,
+     "seconds": 6.149799992272165e-05
+    },
+    {
+     "ok": true,
+     "max_abs": 1,
+     "bit_length": 1,
+     "seconds": 5.2243000027374364e-05
+    },
+    {
+     "ok": true,
+     "max_abs": 1,
+     "bit_length": 1,
+     "seconds": 5.7237000874010846e-05
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "m": 20,
+   "trials": 10,
+   "successes": 10,
+   "failures": 0,
+   "success_rate": 1.0,
+   "max_abs": 3,
+   "max_bit_length": 2,
+   "median_max_bit_length": 1.0,
+   "mean_max_bit_length": 1.2,
+   "lemma13_log2_naive": 851508.495,
+   "actual_log2_max": 1.585,
+   "per_trial": [
+    {
+     "ok": true,
+     "max_abs": 1,
+     "bit_length": 1,
+     "seconds": 0.00028934600049979053
+    },
+    {
+     "ok": true,
+     "max_abs": 1,
+     "bit_length": 1,
+     "seconds": 0.0003422330009925645
+    },
+    {
+     "ok": true,
+     "max_abs": 2,
+     "bit_length": 2,
+     "seconds": 0.0003509919988573529
+    },
+    {
+     "ok": true,
+     "max_abs": 1,
+     "bit_length": 1,
+     "seconds": 0.00032493500111741014
+    },
+    {
+     "ok": true,
+     "max_abs": 3,
+     "bit_length": 2,
+     "seconds": 0.00038523299917869736
+    },
+    {
+     "ok": true,
+     "max_abs": 1,
+     "bit_length": 1,
+     "seconds": 0.00038969199886196293
+    },
+    {
+     "ok": true,
+     "max_abs": 1,
+     "bit_length": 1,
+     "seconds": 0.0003514279997034464
+    },
+    {
+     "ok": true,
+     "max_abs": 1,
+     "bit_length": 1,
+     "seconds": 0.00029328900018299464
+    },
+    {
+     "ok": true,
+     "max_abs": 1,
+     "bit_length": 1,
+     "seconds": 0.00031040000067150686
+    },
+    {
+     "ok": true,
+     "max_abs": 1,
+     "bit_length": 1,
+     "seconds": 0.0003408459997444879
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "m": 30,
+   "trials": 10,
+   "successes": 10,
+   "failures": 0,
+   "success_rate": 1.0,
+   "max_abs": 4,
+   "max_bit_length": 3,
+   "median_max_bit_length": 2.0,
+   "mean_max_bit_length": 2.2,
+   "lemma13_log2_naive": 4784581.382,
+   "actual_log2_max": 2.0,
+   "per_trial": [
+    {
+     "ok": true,
+     "max_abs": 3,
+     "bit_length": 2,
+     "seconds": 0.001155125000877888
+    },
+    {
+     "ok": true,
+     "max_abs": 1,
+     "bit_length": 1,
+     "seconds": 0.0011586319997149985
+    },
+    {
+     "ok": true,
+     "max_abs": 4,
+     "bit_length": 3,
+     "seconds": 0.001232491000337177
+    },
+    {
+     "ok": true,
+     "max_abs": 3,
+     "bit_length": 2,
+     "seconds": 0.0014916449999873294
+    },
+    {
+     "ok": true,
+     "max_abs": 4,
+     "bit_length": 3,
+     "seconds": 0.001333919999524369
+    },
+    {
+     "ok": true,
+     "max_abs": 3,
+     "bit_length": 2,
+     "seconds": 0.0012207939998916117
+    },
+    {
+     "ok": true,
+     "max_abs": 4,
+     "bit_length": 3,
+     "seconds": 0.0012397370010148734
+    },
+    {
+     "ok": true,
+     "max_abs": 2,
+     "bit_length": 2,
+     "seconds": 0.0013079319996904815
+    },
+    {
+     "ok": true,
+     "max_abs": 2,
+     "bit_length": 2,
+     "seconds": 0.0012402920001477469
+    },
+    {
+     "ok": true,
+     "max_abs": 3,
+     "bit_length": 2,
+     "seconds": 0.0011796959988714661
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "m": 40,
+   "trials": 10,
+   "successes": 10,
+   "failures": 0,
+   "success_rate": 1.0,
+   "max_abs": 29,
+   "max_bit_length": 5,
+   "median_max_bit_length": 3.5,
+   "mean_max_bit_length": 3.5,
+   "lemma13_log2_naive": 16184135.923,
+   "actual_log2_max": 4.858,
+   "per_trial": [
+    {
+     "ok": true,
+     "max_abs": 12,
+     "bit_length": 4,
+     "seconds": 0.003634302000136813
+    },
+    {
+     "ok": true,
+     "max_abs": 3,
+     "bit_length": 2,
+     "seconds": 0.003732686000148533
+    },
+    {
+     "ok": true,
+     "max_abs": 7,
+     "bit_length": 3,
+     "seconds": 0.00344605400096043
+    },
+    {
+     "ok": true,
+     "max_abs": 29,
+     "bit_length": 5,
+     "seconds": 0.0036708580009872094
+    },
+    {
+     "ok": true,
+     "max_abs": 2,
+     "bit_length": 2,
+     "seconds": 0.004926449999402394
+    },
+    {
+     "ok": true,
+     "max_abs": 8,
+     "bit_length": 4,
+     "seconds": 0.004857116000493988
+    },
+    {
+     "ok": true,
+     "max_abs": 25,
+     "bit_length": 5,
+     "seconds": 0.003377446000740747
+    },
+    {
+     "ok": true,
+     "max_abs": 7,
+     "bit_length": 3,
+     "seconds": 0.004113416998734465
+    },
+    {
+     "ok": true,
+     "max_abs": 17,
+     "bit_length": 5,
+     "seconds": 0.004004554000857752
+    },
+    {
+     "ok": true,
+     "max_abs": 3,
+     "bit_length": 2,
+     "seconds": 0.00464300000021467
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "m": 50,
+   "trials": 10,
+   "successes": 10,
+   "failures": 0,
+   "success_rate": 1.0,
+   "max_abs": 490,
+   "max_bit_length": 9,
+   "median_max_bit_length": 4.0,
+   "mean_max_bit_length": 4.7,
+   "lemma13_log2_naive": 41524101.186,
+   "actual_log2_max": 8.937,
+   "per_trial": [
+    {
+     "ok": true,
+     "max_abs": 5,
+     "bit_length": 3,
+     "seconds": 0.010806542000864283
+    },
+    {
+     "ok": true,
+     "max_abs": 12,
+     "bit_length": 4,
+     "seconds": 0.008311089999551768
+    },
+    {
+     "ok": true,
+     "max_abs": 204,
+     "bit_length": 8,
+     "seconds": 0.007741470999462763
+    },
+    {
+     "ok": true,
+     "max_abs": 490,
+     "bit_length": 9,
+     "seconds": 0.007303914000658551
+    },
+    {
+     "ok": true,
+     "max_abs": 33,
+     "bit_length": 6,
+     "seconds": 0.007429604000208201
+    },
+    {
+     "ok": true,
+     "max_abs": 10,
+     "bit_length": 4,
+     "seconds": 0.007487831999242189
+    },
+    {
+     "ok": true,
+     "max_abs": 11,
+     "bit_length": 4,
+     "seconds": 0.007672017000004416
+    },
+    {
+     "ok": true,
+     "max_abs": 3,
+     "bit_length": 2,
+     "seconds": 0.008716946998902131
+    },
+    {
+     "ok": true,
+     "max_abs": 7,
+     "bit_length": 3,
+     "seconds": 0.007917163999081822
+    },
+    {
+     "ok": true,
+     "max_abs": 10,
+     "bit_length": 4,
+     "seconds": 0.007444475000738748
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "m": 60,
+   "trials": 10,
+   "successes": 10,
+   "failures": 0,
+   "success_rate": 1.0,
+   "max_abs": 19152,
+   "max_bit_length": 15,
+   "median_max_bit_length": 8.0,
+   "mean_max_bit_length": 8.4,
+   "lemma13_log2_naive": 89513302.119,
+   "actual_log2_max": 14.225,
+   "per_trial": [
+    {
+     "ok": true,
+     "max_abs": 205,
+     "bit_length": 8,
+     "seconds": 0.01616126500084647
+    },
+    {
+     "ok": true,
+     "max_abs": 43,
+     "bit_length": 6,
+     "seconds": 0.015456823999556946
+    },
+    {
+     "ok": true,
+     "max_abs": 379,
+     "bit_length": 9,
+     "seconds": 0.015127460999792675
+    },
+    {
+     "ok": true,
+     "max_abs": 57,
+     "bit_length": 6,
+     "seconds": 0.015696156000558403
+    },
+    {
+     "ok": true,
+     "max_abs": 208,
+     "bit_length": 8,
+     "seconds": 0.015575826000713278
+    },
+    {
+     "ok": true,
+     "max_abs": 19152,
+     "bit_length": 15,
+     "seconds": 0.01577783500033547
+    },
+    {
+     "ok": true,
+     "max_abs": 18,
+     "bit_length": 5,
+     "seconds": 0.015207039999950211
+    },
+    {
+     "ok": true,
+     "max_abs": 215,
+     "bit_length": 8,
+     "seconds": 0.014961644999857526
+    },
+    {
+     "ok": true,
+     "max_abs": 339,
+     "bit_length": 9,
+     "seconds": 0.015147811000133515
+    },
+    {
+     "ok": true,
+     "max_abs": 709,
+     "bit_length": 10,
+     "seconds": 0.015309495998735656
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "m": 80,
+   "trials": 10,
+   "successes": 10,
+   "failures": 0,
+   "success_rate": 1.0,
+   "max_abs": 187658073604148,
+   "max_bit_length": 48,
+   "median_max_bit_length": 28.0,
+   "mean_max_bit_length": 28.1,
+   "lemma13_log2_naive": 299906174.767,
+   "actual_log2_max": 47.415,
+   "per_trial": [
+    {
+     "ok": true,
+     "max_abs": 79430,
+     "bit_length": 17,
+     "seconds": 0.051399368998318096
+    },
+    {
+     "ok": true,
+     "max_abs": 8540,
+     "bit_length": 14,
+     "seconds": 0.05154432900053507
+    },
+    {
+     "ok": true,
+     "max_abs": 485755,
+     "bit_length": 19,
+     "seconds": 0.05428916399978334
+    },
+    {
+     "ok": true,
+     "max_abs": 1040304669,
+     "bit_length": 30,
+     "seconds": 0.05431493800097087
+    },
+    {
+     "ok": true,
+     "max_abs": 12758966567,
+     "bit_length": 34,
+     "seconds": 0.0629470969997783
+    },
+    {
+     "ok": true,
+     "max_abs": 46454022,
+     "bit_length": 26,
+     "seconds": 0.07544455700008257
+    },
+    {
+     "ok": true,
+     "max_abs": 535054799174,
+     "bit_length": 39,
+     "seconds": 0.0563610190001782
+    },
+    {
+     "ok": true,
+     "max_abs": 161661647606,
+     "bit_length": 38,
+     "seconds": 0.08252133300084097
+    },
+    {
+     "ok": true,
+     "max_abs": 187658073604148,
+     "bit_length": 48,
+     "seconds": 0.05786802200054808
+    },
+    {
+     "ok": true,
+     "max_abs": 61026,
+     "bit_length": 16,
+     "seconds": 0.07790545100033341
+    }
+   ]
+  }
+ ],
+ "caveats": [
+  "random binary challenge の有限個の seed だけを試した survey であり、失敗確率の推定ではない。",
+  "H の最大係数は seed 依存で分散が大きい。最大値だけを一般的な係数サイズとみなさない。",
+  "Lemma 13 の上界は Big-O で、ここでは定数 1 の非常に粗い比較値を使っている。",
+  "HNF の実装は小さい整数行列用で、大きな n の多項式時間性や最悪ケースを検証しない。",
+  "MNO26 の論文パラメータ・実装パラメータへの攻撃ではない。"
+ ],
+ "run_info": {
+  "argv": [
+   "--out",
+   "results/mno26_hnf_robustness_v1.json"
+  ],
+  "python": "3.11.15",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "wall_seconds": 0.9307101009999315,
+  "note": "random binary challenge の HNF 右逆元 survey。乱数は random.Random。"
+ }
+}
