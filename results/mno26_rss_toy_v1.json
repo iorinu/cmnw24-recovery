@@ -1,0 +1,227 @@
+{
+ "status": "ok",
+ "rows": {
+  "toy_r2_k1_l2": {
+   "paper": {
+    "label": "MNO26",
+    "title": "Succinct Lattice-Based Polynomial Commitments with Straight-Line Extractability",
+    "venue": "ASIACRYPT 2026",
+    "doi": "10.1007/978-3-032-45159-0_14"
+   },
+   "params": {
+    "q": 67108859,
+    "n": 1,
+    "r": 2,
+    "kappa": 1,
+    "tau": 1,
+    "ell": 2,
+    "delta": 2,
+    "beta": 1,
+    "alpha": 26,
+    "L": 8,
+    "beta0": 1
+   },
+   "scope": "Lemma 14 の HNF 右逆元と抽出式を toy で実行し、実際の H の係数とノルム増幅を測る。実際の CWSS tree / transcript からの抽出ではない。",
+   "hnf": {
+    "trials": 5,
+    "challenge_attempts": 5,
+    "max_abs_by_trial": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "mean_max_abs": 1.0,
+    "max_abs": 1,
+    "max_bit_length": 1,
+    "hnf_log2_estimate": 33219.281
+   },
+   "extraction": {
+    "trials": 5,
+    "max_norm_by_layer": [
+     2,
+     4
+    ],
+    "log2_max_norm_by_layer": [
+     1.0,
+     2.0
+    ]
+   },
+   "beta_star": {
+    "heuristic_log2_by_layer": [
+     33222.603,
+     66445.206
+    ],
+    "actual_log2_by_layer": [
+     1.0,
+     2.0
+    ],
+    "actual_minus_heuristic": [
+     -33221.603,
+     -66443.206
+    ]
+   },
+   "caveats": [
+    "次の層の witness は各層のノルム上限で一様ランダムに生成した合成データであり、実際の transcript ではない。",
+    "したがって RSS の成功確率、CWSS tree の構成、抽出器全体の完全性は検証していない。",
+    "HNF 右逆元は実際の random binary challenge に対して計算したが、 toy の小さい r, κ のみ。",
+    "β_l* の Big-O 定数は論文にないため、heuristic は定数 1 の比較値にすぎない。",
+    "論文パラメータ・実装パラメータの攻撃ではない。"
+   ]
+  },
+  "toy_r2_k1_l3": {
+   "paper": {
+    "label": "MNO26",
+    "title": "Succinct Lattice-Based Polynomial Commitments with Straight-Line Extractability",
+    "venue": "ASIACRYPT 2026",
+    "doi": "10.1007/978-3-032-45159-0_14"
+   },
+   "params": {
+    "q": 67108859,
+    "n": 1,
+    "r": 2,
+    "kappa": 1,
+    "tau": 1,
+    "ell": 3,
+    "delta": 2,
+    "beta": 1,
+    "alpha": 26,
+    "L": 16,
+    "beta0": 1
+   },
+   "scope": "Lemma 14 の HNF 右逆元と抽出式を toy で実行し、実際の H の係数とノルム増幅を測る。実際の CWSS tree / transcript からの抽出ではない。",
+   "hnf": {
+    "trials": 5,
+    "challenge_attempts": 5,
+    "max_abs_by_trial": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "mean_max_abs": 1.0,
+    "max_abs": 1,
+    "max_bit_length": 1,
+    "hnf_log2_estimate": 33219.281
+   },
+   "extraction": {
+    "trials": 5,
+    "max_norm_by_layer": [
+     2,
+     4,
+     8
+    ],
+    "log2_max_norm_by_layer": [
+     1.0,
+     2.0,
+     3.0
+    ]
+   },
+   "beta_star": {
+    "heuristic_log2_by_layer": [
+     33222.603,
+     66445.206,
+     99667.809
+    ],
+    "actual_log2_by_layer": [
+     1.0,
+     2.0,
+     3.0
+    ],
+    "actual_minus_heuristic": [
+     -33221.603,
+     -66443.206,
+     -99664.809
+    ]
+   },
+   "caveats": [
+    "次の層の witness は各層のノルム上限で一様ランダムに生成した合成データであり、実際の transcript ではない。",
+    "したがって RSS の成功確率、CWSS tree の構成、抽出器全体の完全性は検証していない。",
+    "HNF 右逆元は実際の random binary challenge に対して計算したが、 toy の小さい r, κ のみ。",
+    "β_l* の Big-O 定数は論文にないため、heuristic は定数 1 の比較値にすぎない。",
+    "論文パラメータ・実装パラメータの攻撃ではない。"
+   ]
+  },
+  "toy_r4_k2_l2": {
+   "paper": {
+    "label": "MNO26",
+    "title": "Succinct Lattice-Based Polynomial Commitments with Straight-Line Extractability",
+    "venue": "ASIACRYPT 2026",
+    "doi": "10.1007/978-3-032-45159-0_14"
+   },
+   "params": {
+    "q": 67108859,
+    "n": 1,
+    "r": 4,
+    "kappa": 2,
+    "tau": 1,
+    "ell": 2,
+    "delta": 2,
+    "beta": 1,
+    "alpha": 26,
+    "L": 128,
+    "beta0": 1
+   },
+   "scope": "Lemma 14 の HNF 右逆元と抽出式を toy で実行し、実際の H の係数とノルム増幅を測る。実際の CWSS tree / transcript からの抽出ではない。",
+   "hnf": {
+    "trials": 5,
+    "challenge_attempts": 5,
+    "max_abs_by_trial": [
+     3,
+     10,
+     3,
+     5,
+     4
+    ],
+    "mean_max_abs": 5.0,
+    "max_abs": 10,
+    "max_bit_length": 4,
+    "hnf_log2_estimate": 13624135.923
+   },
+   "extraction": {
+    "trials": 5,
+    "max_norm_by_layer": [
+     11,
+     103
+    ],
+    "log2_max_norm_by_layer": [
+     3.459,
+     6.687
+    ]
+   },
+   "beta_star": {
+    "heuristic_log2_by_layer": [
+     13624141.245,
+     27248282.49
+    ],
+    "actual_log2_by_layer": [
+     3.459,
+     6.687
+    ],
+    "actual_minus_heuristic": [
+     -13624137.786,
+     -27248275.803
+    ]
+   },
+   "caveats": [
+    "次の層の witness は各層のノルム上限で一様ランダムに生成した合成データであり、実際の transcript ではない。",
+    "したがって RSS の成功確率、CWSS tree の構成、抽出器全体の完全性は検証していない。",
+    "HNF 右逆元は実際の random binary challenge に対して計算したが、 toy の小さい r, κ のみ。",
+    "β_l* の Big-O 定数は論文にないため、heuristic は定数 1 の比較値にすぎない。",
+    "論文パラメータ・実装パラメータの攻撃ではない。"
+   ]
+  }
+ },
+ "run_info": {
+  "argv": [
+   "--out",
+   "results/mno26_rss_toy_v1.json"
+  ],
+  "python": "3.11.15",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "wall_seconds": 0.07817376399907516,
+  "note": "HNF と抽出式の toy 監査。次層 witness は合成。実際の transcript からの抽出ではない。"
+ }
+}
