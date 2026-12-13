@@ -35,8 +35,9 @@ MNO26 で新しく見るべき点は次の 4 つ。
    抽出 witness のノルム上限が `β_l* = 2^{O(l(rκ)^4 log(rκ))} β0`。
 2. **RUR**: 同じ challenge に対する 2 つの response から witness を取り出す。
 3. **Fischlin transform**: 1 つの proof が `t` 個の transcript を含む。
-   非 ZK の base protocol では最初のメッセージが `y_0 = s_0` なので、
-   proof から witness の情報が漏れる可能性がある。
+   非 ZK の base protocol では各 transcript の最初のメッセージが `y_0 = s_0`
+   なので、proof から `s_0` が漏れる。toy では `t=1` で `s_0` だけが復元でき、
+   `t=16` で全層が復元できた。論文の `t ∈ O(n)` での完全復元は主張しない。
 4. **ZK/hiding**: abstract は statistically hiding PCS を主張する。
    しかし §4.1 の commitment は決定的で、そのままでは hiding ではない。
    full version で randomized commitment と ZK protocol が追加されるはずだが、
@@ -50,23 +51,25 @@ MNO26 で新しく見るべき点は次の 4 つ。
 | A2a | 同じ `t`・同じ評価点・同じ `u` を開く 2 opening | toy で成功 | しない（toy、評価点を攻撃者が選ぶモデル） |
 | A2b | 非ゼロ `t` に短い `Δ` を足して same-`u` collision | toy で成功（witness 選択） | しない（toy、witness 選択モデル） |
 | A3 | RSS 抽出器の toy 実装で `β_l*` の実際のノルムを測る | HNF・抽出式を toy で実装（合成 witness） | しない（合成データ、toy） |
-| B | Fischlin proof の `t` transcript から witness を復元 | 未実施 | しない（full version 待ち） |
+| B | Fischlin proof の `t` transcript から witness を復元 | toy で `s_0` 漏洩・限定的な完全復元 | しない（toy、独立 transcript モデル） |
 | C | RUR game の toy 反例（同一 challenge・異なる response） | toy で成功 | しない（toy、RUR 全体の反例ではない） |
 | D | 右逆元 H のノルム・HNF の頑健性 | random binary challenge の toy survey | しない（toy、random survey） |
 | E | §4.1 の決定的 commitment は hiding でない | toy で識別成功・base protocol の漏洩確認 | full version の variant 次第 |
 | F | パラメータ・prover runtime の監査 | 実装・数値監査済み | しない（式の数値監査、toy） |
 
 優先順位は A1 → A2a → C → E → A2b → B → A3 → D → F。
-A1・A2a・C・E・A2b・A3・D・F は toy で実装・監査済み。C は同じ seed の
+A1・A2a・C・E・A2b・A3・D・F・B は toy で実装・監査済み。C は同じ seed の
 `run_interactive` を 2 回走らせ、検証者が同じ challenge 列を出した状況で
 first message と response を比較する。E は chapter の §4.1 と base protocol を
 toy で監査済み。full version の hiding variant は未入手なので保留。B は
-full version の challenge space と ZK の詳細が前提。A2b は Δ の support を
-避ける witness を選ぶため、ランダムな正直 witness 一般への攻撃ではない。
-A3 は HNF 右逆元と抽出式を実装したが、次層 witness は合成データであり、
-実際の CWSS tree からの抽出ではない。D は random binary challenge の
-HNF 右逆元 survey で、最悪ケース構成ではない。F は §5.3 の式と演算数の
-数値監査で、Fischlin proof 全体や実測ベンチマークではない。
+chapter §3 の transcript 構造だけを独立 challenge でモデル化した toy 監査で、
+実際の Fiat-Shamir `F_m` と proof-of-work tree、full version の ZK variant は
+未実装。A2b は Δ の support を避ける witness を選ぶため、ランダムな正直
+witness 一般への攻撃ではない。A3 は HNF 右逆元と抽出式を実装したが、次層
+witness は合成データであり、実際の CWSS tree からの抽出ではない。D は
+random binary challenge の HNF 右逆元 survey で、最悪ケース構成ではない。
+F は §5.3 の式と演算数の数値監査で、Fischlin proof 全体や実測ベンチマーク
+ではない。
 
 ## 3. A1: 緩和ノルム `β_l*` の数値監査
 
@@ -403,14 +406,59 @@ A1 のヒューリスティックをそのまま q の選択に使うと、toy �
   上界ではない。q の仮想ケースは感度分析であり、論文パラメータの破りではない。
 - 実測時間は小さい toy の 1 回だけで、スケーリングや実装性能を主張しない。
 
-## 10. 残る実験
+## 10. B: Fischlin proof の transcript leak 監査
 
-1. **B: Fischlin proof からの復元**。1 proof に `t` 個の transcript が入る。
-   非 ZK base の `y_0 = s_0` を使い、`t = O(n)` と `r^ℓ = L/(rκn)` の比を
-   パラメータで評価する。full version の challenge space が必要。
-   F は §9 で実装・監査済み。
+実装: `cmnw24_recovery/mno26_fischlin_leak.py`。
+結果: `results/mno26_fischlin_leak_v1.json`。
 
-## 11. 再現コマンド
+chapter §3 の transform は、base protocol の `t` 個の受理済み transcript を
+final proof に含む。§5.3 では `t ∈ O(n)`。base protocol は ZK ではないので、
+各 transcript の最初の prover message `y_0 = s_0` から `s_0` が読める。
+ここでは実際の `F_m` や proof-of-work tree は作らず、同じ statement/witness の
+受理済み transcript を独立な challenge で `t` 個生成し、`y_0, ..., y_ℓ` から
+公開情報だけで `s_j` を逐次復元できるか測った。
+
+toy: `q=67,108,859, n=1, r=2, κ=1, τ=1, ℓ=2, δ=2, β=1`。
+`L=8`, `α=26`, `|y_i|=52`, `|s_0|=52`, `|s_1|=104`, `|s_2|=208`。
+復元は `y_j` の `t` 本の線形方程式を mod q で解き、各層の方程式を
+公開 challenge で再検査する。真の witness との比較は runner だけで行う。
+
+| t | 復元できた層 | s1 rank | s2 rank | 状態 |
+|---:|---|---:|---:|---|
+| 1 | s0 | 0/104 | 0/208 | s0_leak_only |
+| 5 | s0,s1 | 104/104 | 156/208 | partial_recovery |
+| 16 | s0,s1,s2 | 104/104 | 208/208 | full_witness_recovered |
+
+`t=16` では復元した全層から `f = G(s_2)` を作り、`open_check` と `evaluate` が
+受理され、真の witness とも一致した。一方、`t=5` は次元だけの必要条件
+`t ≥ r^ℓ = 4` を満たすが、challenge 行列の rank が足りず `s_2` は復元できなかった。
+完全復元に必要な `t ≥ r^ℓ` は必要条件で、十分条件ではない。
+
+論文の漸近選択は `t ∈ O(n)`、`r^ℓ = L/(rκn)`（τ=1）。toy の `n=1` では
+`t=O(1)` に対して `r^ℓ=4`、実際の rank は `t=16` 必要だった。したがって
+論文パラメータで `t` 個の transcript から全 witness が復元できるとは
+主張しない。base protocol の `s_0` 漏洩と、その後の線形復元が多数の
+transcript を要することを示した toy 監査である。
+
+限界:
+- `C_i` は独立一様に生成した。実際の transform は `F_m` の出力で、
+  proof-of-work tree と final proof の検証を実装していない。
+- 同じ witness の決定的 commitment なので、全 transcript で `y_0` が一致する。
+  full version の randomized/ZK variant では `s_0` がマスクされ得る。
+- `t ∈ O(n)` の定数、論文パラメータ、`F_m` の具体的な出力分布は未検証。
+- 復元の成功は toy の rank に依存し、暗号学的な成功確率の評価ではない。
+
+## 11. 残る作業
+
+1. **E: full version の hiding variant**。randomized commitment と ZK protocol が
+   未入手なので保留。chapter §4.1 の決定的 commitment と base protocol の漏洩だけを
+   監査済み。
+2. **B の実 transform**: `F_m`、proof-of-work tree、final proof の検証を実装し、
+   実際の challenge 分布で rank と必要 `t` を測る。現状は独立 transcript モデル。
+3. **論文パラメータの主張**: `β_l*` の定数、`t` の定数、q の具体的選択が
+   未公開なので、論文パラメータでの binding/hiding/Fischlin 復元は主張しない。
+
+## 12. 再現コマンド
 
 ```bash
 uv run --offline python -m cmnw24_recovery.mno26_audit \
@@ -436,17 +484,21 @@ uv run --offline python -m cmnw24_recovery.mno26_hnf_robustness \
 uv run --offline python -m cmnw24_recovery.mno26_runtime_audit \
   --out results/mno26_runtime_audit_v1.json
 
+uv run --offline python -m cmnw24_recovery.mno26_fischlin_leak \
+  --preset toy_r2_k1_l2 --t-values 1,5,16 \
+  --out results/mno26_fischlin_leak_v1.json
+
 uv run --offline python -m unittest \
   tests.test_mno26_audit tests.test_mno26_eval_collision \
   tests.test_mno26_hiding tests.test_mno26_nonzero_collision \
   tests.test_mno26_rss_extract tests.test_mno26_hnf_robustness \
-  tests.test_mno26_runtime_audit -v
+  tests.test_mno26_runtime_audit tests.test_mno26_fischlin_leak -v
 ```
 
 `mno26_eval_collision` は既存結果の Δ を読むだけで、新しい kernel 探索は行わない。
 q=67M の Δ の探索条件は source result の `search` と `run_info` に記録されている。
 
-## 12. 現時点の結論
+## 13. 現時点の結論
 
 - A1: `β_l*` のヒューリスティックは `q` より遥かに大きく、RUR の SIS ノルムとは
   桁違いに離れる。これは緩和の定量的な懸念であり、binding 破りではない。
@@ -475,8 +527,13 @@ q=67M の Δ の探索条件は source result の `search` と `run_info` に記
   合わせると proof は 2.5×10^3〜4.1×10^9 倍に膨らむ。これは `q=poly(β_l*)`
   のコストを示す仮想計算で、論文パラメータの破りではない。実測は小さい toy の
   1 回だけで、Fischlin proof 全体やベンチマークではない。
+- B: chapter §3 の `t` transcript 構造を独立 challenge でモデル化した。toy では
+  `t=1` で `s_0` だけ、`t=5` で `s_1` まで、`t=16` で `s_2` まで復元でき、
+  公開関係と真の witness に一致した。`t ≥ r^ℓ` は必要条件だが十分ではなく、
+  この toy では rank のため `t=16` が必要だった。論文の `t ∈ O(n)` での
+  完全復元は主張しない。
 - E: chapter の §4.1 commitment は決定的で、toy の hiding game で advantage 1 の
   識別ができる。base protocol の first message は `y_0 = s_0` を漏らす。
   ただし full version の randomized hiding variant は未入手で、その反例ではない。
-- 論文パラメータの破り、RUR 全体の反例、Fischlin proof からの witness 復元、
-  full version の statistically hiding PCS の破りはまだ主張しない。
+- 論文パラメータの破り、RUR 全体の反例、実際の Fiat-Shamir/Fischlin proof からの
+  witness 復元、full version の statistically hiding PCS の破りはまだ主張しない。
