@@ -54,10 +54,10 @@ MNO26 で新しく見るべき点は次の 4 つ。
 | C | RUR game の toy 反例（同一 challenge・異なる response） | toy で成功 | しない（toy、RUR 全体の反例ではない） |
 | D | 右逆元 H のノルム・HNF の頑健性 | random binary challenge の toy survey | しない（toy、random survey） |
 | E | §4.1 の決定的 commitment は hiding でない | toy で識別成功・base protocol の漏洩確認 | full version の variant 次第 |
-| F | パラメータ・prover runtime の監査 | 未実施 | しない |
+| F | パラメータ・prover runtime の監査 | 実装・数値監査済み | しない（式の数値監査、toy） |
 
 優先順位は A1 → A2a → C → E → A2b → B → A3 → D → F。
-A1・A2a・C・E・A2b・A3・D は toy で実装・監査済み。C は同じ seed の
+A1・A2a・C・E・A2b・A3・D・F は toy で実装・監査済み。C は同じ seed の
 `run_interactive` を 2 回走らせ、検証者が同じ challenge 列を出した状況で
 first message と response を比較する。E は chapter の §4.1 と base protocol を
 toy で監査済み。full version の hiding variant は未入手なので保留。B は
@@ -65,7 +65,8 @@ full version の challenge space と ZK の詳細が前提。A2b は Δ の supp
 避ける witness を選ぶため、ランダムな正直 witness 一般への攻撃ではない。
 A3 は HNF 右逆元と抽出式を実装したが、次層 witness は合成データであり、
 実際の CWSS tree からの抽出ではない。D は random binary challenge の
-HNF 右逆元 survey で、最悪ケース構成ではない。
+HNF 右逆元 survey で、最悪ケース構成ではない。F は §5.3 の式と演算数の
+数値監査で、Fischlin proof 全体や実測ベンチマークではない。
 
 ## 3. A1: 緩和ノルム `β_l*` の数値監査
 
@@ -316,15 +317,100 @@ ePrint 検索では該当版が見つからず、Springer のページは JS チ
 full version の randomized commitment の分布・パラメータを入手したら、
 同じ hiding game をその variant に適用する。
 
-## 9. 次の実験
+## 9. F: proof size・prover/verifier 演算数の監査
+
+実装: `cmnw24_recovery/mno26_runtime_audit.py`。
+結果: `results/mno26_runtime_audit_v1.json`。
+
+`β_l*` は §5.3 の proof size 式に直接現れない。論文の漸近選択
+`q = poly(β_l*)` を通して `log q` と `α = ceil(log_δ q)` に効き、
+proof size と commit/検証の演算数に影響する。ここでは実装式に数値を入れ、
+実際の q と、q のビット長をヒューリスティック `log2 β_l*` に置いた
+仮想ケースを比較した。論文の Table 1 は漸近選択であり、以下の
+`toy_*` と `illustrative_*` は論文パラメータではない。
+
+### 9.1 実際の q でのサイズと演算数
+
+`proof bits` は §5.3 の base protocol の式、`ops` は行列・ベクトル演算の
+要素数概算。`L` は `r^{ℓ+1}κnτ`。
+
+| preset | L | log2 L | q bits | α | proof bits | proof/L | commit ops/L | session ops/L | verify ops/L |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| toy_r2_k1_l2 | 8 | 3 | 26 | 26 | 312 | 39.0 | 45.5 | 57.5 | 20.0 |
+| toy_r2_k1_l10 | 2,048 | 11 | 26 | 26 | 3,432 | 1.676 | 51.975 | 125.389 | 0.289 |
+| toy_r4_k2_l2 | 128 | 7 | 26 | 26 | 2,496 | 19.5 | 34.125 | 44.25 | 5.0 |
+| toy_r8_k4_l2 | 2,048 | 11 | 26 | 26 | 14,976 | 7.313 | 29.656 | 37.625 | 1.25 |
+| illustrative_64bit_n8_r8_k8_l3 | 262,144 | 18 | 64 | 64 | 1,310,720 | 5.0 | 585.0 | 90.141 | 4.006 |
+| illustrative_64bit_n4_r32_k4_l2 | 524,288 | 19 | 64 | 64 | 786,432 | 1.5 | 264.25 | 73.031 | 0.752 |
+
+読み方:
+
+- `r=2, κ=1, ℓ=2 → 10` で `L` は 8 → 2,048（256 倍）だが、proof は
+  312 → 3,432 bits（約 11 倍）にしか増えない。`proof/L` は 39 → 1.676 bits に
+  下がり、proof size が `L` に対して polylog 的であることと整合する。
+- commit の `A` 適用は `L` に対してほぼ線形で、ops/L は 45〜52 程度で安定する。
+  session ops/L は `ℓ` とともに増える（57.5 → 125.4）。部分評価を毎ラウンド
+  やり直す実装のためで、proof size の polylog 性とは別のコストである。
+- `illustrative_*` は `n=8` の `n^2` 因子により commit ops/L が 585 まで上がる。
+  パラメータ `n` が prover コストに強く効くことが分かる。
+- `proof bits` は §5.3 の式をそのまま使うため、`β_y(i)=1` の層
+  （特に `i=0`）を `ceil(log2 1)=0` bit と数える。符号付き要素の実際の
+  エンコード長ではなく、絶対値は過小評価である。ここではスケーリングの
+  比較にだけ使う。
+- これは base protocol の proof であり、Fischlin transform 後の
+  `t` 個の transcript を含む NIZK proof 全体ではない。
+
+### 9.2 q を `β_l*` 程度にした場合の感度
+
+A1 のヒューリスティック `log2 β_l*` を q のビット長に置くと、§5.3 の式は
+次のようになる。`q = poly(β_l*)` の定数を 1 と読んだ仮想計算であり、
+論文の具体的な選択でも、証明された上界でもない。
+
+| preset | log2 β_l* | q bits 仮想 | α 仮想 | proof bits | proof/L | 実 q からの増加 |
+|---|---:|---:|---:|---:|---:|---:|
+| toy_r2_k1_l2 | 66,445.206 | 66,445 | 66,446 | 797,352 | 99,669 | 2,555.6x |
+| toy_r4_k2_l2 | 27,248,282.490 | 27,248,282 | 27,248,283 | 2,615,835,168 | 20,436,212 | 1,048,010.9x |
+| toy_r8_k4_l2 | 9,596,997,607.175 | 9,596,997,607 | 9,596,997,608 | 5,527,870,622,208 | 2,699,155,577 | 3.69e8 x |
+| illustrative_64bit_n8_r8_k8_l3 | 261,785,222,245.704 | 261,785,222,245 | 261,785,222,246 | 5,361,361,351,598,080 | 20,451,970,488 | 4.09e9 x |
+
+A1 のヒューリスティックをそのまま q の選択に使うと、toy の proof は
+数千倍から数億倍に膨らむ。実際の toy の `q = 67,108,859` は
+`log2 β_l*` より遥かに小さいため、この toy は `q = poly(β_l*)` の
+漸近レジームを再現していない。F の実測 proof size はその前提を満たさない
+参考値である。論文の漸近選択と toy の数値を混同しないこと。
+
+### 9.3 小さい toy の実測 wall-clock
+
+| preset | commit | 1 session | verify |
+|---|---:|---:|---|
+| toy_r2_k1_l2 | 約 0.06 ms | 約 0.07 ms | accepted |
+| toy_r2_k1_l10 | 約 13.7 ms | 約 9.9 ms | accepted |
+| illustrative_64bit_n8_r8_k8_l3 | 約 12.1 s | 約 2.0 s | accepted |
+| illustrative_64bit_n4_r32_k4_l2 | 約 12.1 s | 約 2.3 s | accepted |
+
+1 回だけの wall-clock で、ベンチマークではない。Python の整数演算と
+リスト実装に依存し、CPU・メモリ・最適化を含む性能比較には使えない。
+
+### 9.4 限界
+
+- proof size は §5.3 の base protocol の式で、Fischlin transform の
+  `t` 個の transcript を含む NIZK proof ではない。`t ∈ O(n)` の増幅は未計上。
+- proof bits はノルム上界の log をそのまま使う論文式の再現で、
+  `β_y(i)=1` の層を 0 bit と数える。実際の符号付きエンコード長ではない。
+- ops は行列・ベクトル演算だけで、gadget 逆変換、乱数生成、ハッシュ、
+  ノルム検査、メモリ、定数倍を含まない。
+- `β_l*` の値は Big-O の定数を 1 としたヒューリスティックで、証明された
+  上界ではない。q の仮想ケースは感度分析であり、論文パラメータの破りではない。
+- 実測時間は小さい toy の 1 回だけで、スケーリングや実装性能を主張しない。
+
+## 10. 残る実験
 
 1. **B: Fischlin proof からの復元**。1 proof に `t` 個の transcript が入る。
    非 ZK base の `y_0 = s_0` を使い、`t = O(n)` と `r^ℓ = L/(rκn)` の比を
    パラメータで評価する。full version の challenge space が必要。
-2. **F: prover runtime**。`β_l*` の式は proof サイズ・検証時間にどう効くか。
-   論文の asymptotic 選択と実装パラメータを照合する。
+   F は §9 で実装・監査済み。
 
-## 10. 再現コマンド
+## 11. 再現コマンド
 
 ```bash
 uv run --offline python -m cmnw24_recovery.mno26_audit \
@@ -347,16 +433,20 @@ uv run --offline python -m cmnw24_recovery.mno26_rss_extract \
 uv run --offline python -m cmnw24_recovery.mno26_hnf_robustness \
   --out results/mno26_hnf_robustness_v1.json
 
+uv run --offline python -m cmnw24_recovery.mno26_runtime_audit \
+  --out results/mno26_runtime_audit_v1.json
+
 uv run --offline python -m unittest \
   tests.test_mno26_audit tests.test_mno26_eval_collision \
   tests.test_mno26_hiding tests.test_mno26_nonzero_collision \
-  tests.test_mno26_rss_extract tests.test_mno26_hnf_robustness -v
+  tests.test_mno26_rss_extract tests.test_mno26_hnf_robustness \
+  tests.test_mno26_runtime_audit -v
 ```
 
 `mno26_eval_collision` は既存結果の Δ を読むだけで、新しい kernel 探索は行わない。
 q=67M の Δ の探索条件は source result の `search` と `run_info` に記録されている。
 
-## 11. 現時点の結論
+## 12. 現時点の結論
 
 - A1: `β_l*` のヒューリスティックは `q` より遥かに大きく、RUR の SIS ノルムとは
   桁違いに離れる。これは緩和の定量的な懸念であり、binding 破りではない。
@@ -379,6 +469,12 @@ q=67M の Δ の探索条件は source result の `search` と `run_info` に記
 - C: 同じ根では first message と challenge 列も一致し、異なる final response が
   両方受理される toy の RUR event が観測できる。これも `t=0` の binding 反例に
   従属し、MNO26 の RUR 定理全体の反例ではない。
+- F: §5.3 の proof size 式と commit/session/verify の演算数を数値監査した。
+  toy では `L` を 256 倍にしても proof/L は 39 → 1.676 bits に下がり、
+  polylog 的だった。一方、q のビット長を A1 の `β_l*` ヒューリスティックに
+  合わせると proof は 2.5×10^3〜4.1×10^9 倍に膨らむ。これは `q=poly(β_l*)`
+  のコストを示す仮想計算で、論文パラメータの破りではない。実測は小さい toy の
+  1 回だけで、Fischlin proof 全体やベンチマークではない。
 - E: chapter の §4.1 commitment は決定的で、toy の hiding game で advantage 1 の
   識別ができる。base protocol の first message は `y_0 = s_0` を漏らす。
   ただし full version の randomized hiding variant は未入手で、その反例ではない。
