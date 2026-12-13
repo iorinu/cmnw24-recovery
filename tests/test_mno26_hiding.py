@@ -3,6 +3,7 @@ import unittest
 from cmnw24_recovery.binding import random_setup
 from cmnw24_recovery.mno26_hiding import (
     commitment_hiding_game,
+    determinism_audit,
     find_distinguishing_pair,
     first_message_leak,
     run_hiding_audit,
@@ -29,6 +30,12 @@ class TestMno26Hiding(unittest.TestCase):
         self.assertEqual(game["wins"], 2)
         self.assertEqual(game["advantage"], 1.0)
 
+    def test_determinism_audit_proves_hiding_impossibility(self):
+        audit = determinism_audit(self.p, self.A, max_candidates=4)
+        self.assertTrue(audit["commit_repeatable"])
+        self.assertTrue(audit["distinguishing_pair_found"])
+        self.assertGreaterEqual(audit["distinct_commitments"], 2)
+
     def test_equal_commitments_give_no_advantage(self):
         pair = {"t0": [0], "t1": [0]}
         game = commitment_hiding_game(self.p, self.A, pair)
@@ -49,6 +56,8 @@ class TestMno26Hiding(unittest.TestCase):
         self.assertTrue(result["first_message"]["y0_equals_s0"])
         self.assertIn("full version", " ".join(result["caveats"]))
         self.assertFalse(result["commitment"]["randomized"])
+        self.assertTrue(result["hiding_impossible_if_deterministic"])
+        self.assertTrue(result["commitment"]["determinism"]["commit_repeatable"])
 
 if __name__ == "__main__":
     unittest.main()

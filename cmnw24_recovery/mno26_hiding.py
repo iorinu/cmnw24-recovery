@@ -94,6 +94,41 @@ def find_distinguishing_pair(p: Params, A, message_seed: int = 0,
     return None
 
 
+def determinism_audit(p: Params, A, max_candidates: int = 16) -> dict:
+    """commit の再現性と、valid message 間の commitment 衝突を数える。
+
+    決定的な commitment では、同じ f の t は常に一致する。異なる valid f の
+    t が異なれば、t を見ただけで f を識別できる。ここでは zero と unit vector
+    の範囲で、その直接的な証拠を記録する。
+    """
+    f0 = [0] * p.L
+    t0, _ = commit(p, A, f0)
+    t0_repeat, _ = commit(p, A, f0)
+    candidates = min(max_candidates, p.L)
+    unit_commitments = []
+    for i in range(candidates):
+        t, _ = commit(p, A, _unit_message(p, i))
+        unit_commitments.append({
+            "index": i,
+            "t": t,
+            "equals_zero": t == t0,
+        })
+    distinct = {tuple(t0)}
+    for item in unit_commitments:
+        distinct.add(tuple(item["t"]))
+    zero_collisions = [item["index"] for item in unit_commitments
+                       if item["t"] == t0]
+    return {
+        "commit_repeatable": t0_repeat == t0,
+        "candidates": candidates,
+        "distinct_commitments": len(distinct),
+        "zero_collisions": zero_collisions,
+        "distinguishing_pair_found": len(distinct) >= 2,
+        "t0": t0,
+        "unit_commitments": unit_commitments,
+    }
+
+
 def commitment_hiding_game(p: Params, A, pair: dict) -> dict:
     """決定的 commitment に対する hiding game。
 
@@ -149,6 +184,7 @@ def run_hiding_audit(p: Params, setup_seed: int = 0, message_seed: int = 0,
                      session_seed: int = 0, max_candidates: int = 16) -> dict:
     setup = B.random_setup(p, setup_seed)
     A = setup.A_list()
+    determinism = determinism_audit(p, A, max_candidates)
     pair = find_distinguishing_pair(p, A, message_seed, max_candidates)
     if pair is None:
         commitment_game = {
@@ -171,8 +207,11 @@ def run_hiding_audit(p: Params, setup_seed: int = 0, message_seed: int = 0,
     else:
         f[0] = 1
     leak = first_message_leak(p, A, f, session_seed)
+    hiding_impossible = (determinism["commit_repeatable"]
+                         and determinism["distinguishing_pair_found"])
     return {
         "status": status,
+        "hiding_impossible_if_deterministic": hiding_impossible,
         "paper": {
             "label": "MNO26",
             "title": "Succinct Lattice-Based Polynomial Commitments with Straight-Line Extractability",
@@ -187,6 +226,7 @@ def run_hiding_audit(p: Params, setup_seed: int = 0, message_seed: int = 0,
             "randomized": False,
             "pair": pair,
             "game": commitment_game,
+            "determinism": determinism,
         },
         "first_message": leak,
         "scope": ("chapter §4.1 の決定的 commitment と base interactive protocol の監査。"
@@ -197,6 +237,7 @@ def run_hiding_audit(p: Params, setup_seed: int = 0, message_seed: int = 0,
             "full version の hiding variant は未入手であり、この結果はその variant の反例ではない。",
             "first message の漏洩は ZK 化前の base protocol についての観測である。",
             "random.Random は再現用で、暗号学的乱数ではない。",
+            "決定的 commitment で異なる valid message の t が異なるなら、hiding は成立しない。",
         ],
     }
 
@@ -247,6 +288,7 @@ def main(argv=None) -> None:
         "L": p.L,
         "distinguishing": result["commitment"]["game"]["distinguishing"],
         "advantage": result["commitment"]["game"]["advantage"],
+        "hiding_impossible_if_deterministic": result["hiding_impossible_if_deterministic"],
         "y0_equals_s0": result["first_message"]["y0_equals_s0"],
         "accepted": result["first_message"]["accepted"],
     }, ensure_ascii=False, indent=1))
