@@ -1,0 +1,567 @@
+{
+ "paper": {
+  "label": "MNO26",
+  "title": "Succinct Lattice-Based Polynomial Commitments with Straight-Line Extractability",
+  "venue": "ASIACRYPT 2026",
+  "doi": "10.1007/978-3-032-45159-0_14"
+ },
+ "scope": "実装パラメータの式に数値を入れた proof size・演算数の監査。実測時間は小さい toy の commit と 1 セッションのみ。",
+ "rows": [
+  {
+   "name": "toy_r2_k1_l2",
+   "params": {
+    "q": 67108859,
+    "q_bits": 26.0,
+    "n": 1,
+    "r": 2,
+    "kappa": 1,
+    "tau": 1,
+    "ell": 2,
+    "delta": 2,
+    "alpha": 26,
+    "L": 8,
+    "log2_L": 3.0
+   },
+   "sizes": {
+    "commit_bits": 26,
+    "proof_bits": 312,
+    "proof_plus_commit_bits": 338,
+    "proof_bits_per_L": 39.0,
+    "commit_bits_per_L": 3.25,
+    "y_len": 52,
+    "v_len": 2,
+    "transcript_entries": 162
+   },
+   "ops": {
+    "commit_ops": 364,
+    "session_ops": 460,
+    "verifier_ops": 160,
+    "prover_total_ops": 824,
+    "commit_ops_per_L": 45.5,
+    "session_ops_per_L": 57.5,
+    "verifier_ops_per_L": 20.0
+   },
+   "beta": {
+    "log2_beta0": 0.0,
+    "log2_beta_y_ell": 2.0,
+    "log2_beta_star_estimate": 66445.206,
+    "beta_star_q_bits_over_q_bits": 66419.206,
+    "q_bits_ge_beta_star_estimate": false,
+    "q_bits_ge_beta_y_ell": true,
+    "hnf_constant": 1.0
+   },
+   "if_q_bits_near_beta_star": {
+    "q_bits": 66445.206,
+    "alpha": 66446,
+    "commit_bits": 66446,
+    "proof_bits": 797352,
+    "proof_bits_over_L": 99669.0,
+    "proof_inflation_factor": 2555.615385,
+    "commit_inflation_factor": 2555.615385,
+    "note": "q のビット長をヒューリスティック log2 β_l* に置いた仮想値。"
+   },
+   "caveats": [
+    "proof size 式は §5.3 の base protocol のもので、Fischlin transform 後の t 個の transcript は含まない。",
+    "proof_bits は §5.3 の式をそのまま使い、β_y(i)=1 の層では ceil(log2 1)=0 と数える。符号付き要素の実際のエンコード長ではない。",
+    "ops は行列・ベクトル演算の概算で、gadget 逆変換・乱数生成・ハッシュ・ノルム検査、定数倍、メモリ、実装言語の速度を含まない。",
+    "if_q_bits_near_beta_star は q=poly(β_l*) を定数 1 で読んだ仮想値で、論文の具体的な選択ではない。"
+   ]
+  },
+  {
+   "name": "toy_r2_k1_l4",
+   "params": {
+    "q": 67108859,
+    "q_bits": 26.0,
+    "n": 1,
+    "r": 2,
+    "kappa": 1,
+    "tau": 1,
+    "ell": 4,
+    "delta": 2,
+    "alpha": 26,
+    "L": 32,
+    "log2_L": 5.0
+   },
+   "sizes": {
+    "commit_bits": 26,
+    "proof_bits": 780,
+    "proof_plus_commit_bits": 806,
+    "proof_bits_per_L": 24.375,
+    "commit_bits_per_L": 0.8125,
+    "y_len": 52,
+    "v_len": 2,
+    "transcript_entries": 270
+   },
+   "ops": {
+    "commit_ops": 1612,
+    "session_ops": 3020,
+    "verifier_ops": 268,
+    "prover_total_ops": 4632,
+    "commit_ops_per_L": 50.375,
+    "session_ops_per_L": 94.375,
+    "verifier_ops_per_L": 8.375
+   },
+   "beta": {
+    "log2_beta0": 0.0,
+    "log2_beta_y_ell": 4.0,
+    "log2_beta_star_estimate": 132890.412,
+    "beta_star_q_bits_over_q_bits": 132864.412,
+    "q_bits_ge_beta_star_estimate": false,
+    "q_bits_ge_beta_y_ell": true,
+    "hnf_constant": 1.0
+   },
+   "if_q_bits_near_beta_star": {
+    "q_bits": 132890.412,
+    "alpha": 132891,
+    "commit_bits": 132891,
+    "proof_bits": 3986730,
+    "proof_bits_over_L": 124585.3125,
+    "proof_inflation_factor": 5111.192308,
+    "commit_inflation_factor": 5111.192308,
+    "note": "q のビット長をヒューリスティック log2 β_l* に置いた仮想値。"
+   },
+   "caveats": [
+    "proof size 式は §5.3 の base protocol のもので、Fischlin transform 後の t 個の transcript は含まない。",
+    "proof_bits は §5.3 の式をそのまま使い、β_y(i)=1 の層では ceil(log2 1)=0 と数える。符号付き要素の実際のエンコード長ではない。",
+    "ops は行列・ベクトル演算の概算で、gadget 逆変換・乱数生成・ハッシュ・ノルム検査、定数倍、メモリ、実装言語の速度を含まない。",
+    "if_q_bits_near_beta_star は q=poly(β_l*) を定数 1 で読んだ仮想値で、論文の具体的な選択ではない。"
+   ]
+  },
+  {
+   "name": "toy_r2_k1_l10",
+   "params": {
+    "q": 67108859,
+    "q_bits": 26.0,
+    "n": 1,
+    "r": 2,
+    "kappa": 1,
+    "tau": 1,
+    "ell": 10,
+    "delta": 2,
+    "alpha": 26,
+    "L": 2048,
+    "log2_L": 11.0
+   },
+   "sizes": {
+    "commit_bits": 26,
+    "proof_bits": 3432,
+    "proof_plus_commit_bits": 3458,
+    "proof_bits_per_L": 1.675781,
+    "commit_bits_per_L": 0.012695,
+    "y_len": 52,
+    "v_len": 2,
+    "transcript_entries": 594
+   },
+   "ops": {
+    "commit_ops": 106444,
+    "session_ops": 256796,
+    "verifier_ops": 592,
+    "prover_total_ops": 363240,
+    "commit_ops_per_L": 51.974609,
+    "session_ops_per_L": 125.388672,
+    "verifier_ops_per_L": 0.289062
+   },
+   "beta": {
+    "log2_beta0": 0.0,
+    "log2_beta_y_ell": 10.0,
+    "log2_beta_star_estimate": 332226.029,
+    "beta_star_q_bits_over_q_bits": 332200.029,
+    "q_bits_ge_beta_star_estimate": false,
+    "q_bits_ge_beta_y_ell": true,
+    "hnf_constant": 1.0
+   },
+   "if_q_bits_near_beta_star": {
+    "q_bits": 332226.029,
+    "alpha": 332227,
+    "commit_bits": 332227,
+    "proof_bits": 43853964,
+    "proof_bits_over_L": 21413.068359,
+    "proof_inflation_factor": 12777.961538,
+    "commit_inflation_factor": 12777.961538,
+    "note": "q のビット長をヒューリスティック log2 β_l* に置いた仮想値。"
+   },
+   "caveats": [
+    "proof size 式は §5.3 の base protocol のもので、Fischlin transform 後の t 個の transcript は含まない。",
+    "proof_bits は §5.3 の式をそのまま使い、β_y(i)=1 の層では ceil(log2 1)=0 と数える。符号付き要素の実際のエンコード長ではない。",
+    "ops は行列・ベクトル演算の概算で、gadget 逆変換・乱数生成・ハッシュ・ノルム検査、定数倍、メモリ、実装言語の速度を含まない。",
+    "if_q_bits_near_beta_star は q=poly(β_l*) を定数 1 で読んだ仮想値で、論文の具体的な選択ではない。"
+   ]
+  },
+  {
+   "name": "toy_r4_k2_l2",
+   "params": {
+    "q": 67108859,
+    "q_bits": 26.0,
+    "n": 1,
+    "r": 4,
+    "kappa": 2,
+    "tau": 1,
+    "ell": 2,
+    "delta": 2,
+    "alpha": 26,
+    "L": 128,
+    "log2_L": 7.0
+   },
+   "sizes": {
+    "commit_bits": 52,
+    "proof_bits": 2496,
+    "proof_plus_commit_bits": 2548,
+    "proof_bits_per_L": 19.5,
+    "commit_bits_per_L": 0.40625,
+    "y_len": 208,
+    "v_len": 8,
+    "transcript_entries": 648
+   },
+   "ops": {
+    "commit_ops": 4368,
+    "session_ops": 5664,
+    "verifier_ops": 640,
+    "prover_total_ops": 10032,
+    "commit_ops_per_L": 34.125,
+    "session_ops_per_L": 44.25,
+    "verifier_ops_per_L": 5.0
+   },
+   "beta": {
+    "log2_beta0": 0.0,
+    "log2_beta_y_ell": 6.0,
+    "log2_beta_star_estimate": 27248282.49,
+    "beta_star_q_bits_over_q_bits": 27248256.49,
+    "q_bits_ge_beta_star_estimate": false,
+    "q_bits_ge_beta_y_ell": true,
+    "hnf_constant": 1.0
+   },
+   "if_q_bits_near_beta_star": {
+    "q_bits": 27248282.49,
+    "alpha": 27248283,
+    "commit_bits": 54496566,
+    "proof_bits": 2615835168,
+    "proof_bits_over_L": 20436212.25,
+    "proof_inflation_factor": 1048010.884615,
+    "commit_inflation_factor": 1048010.884615,
+    "note": "q のビット長をヒューリスティック log2 β_l* に置いた仮想値。"
+   },
+   "caveats": [
+    "proof size 式は §5.3 の base protocol のもので、Fischlin transform 後の t 個の transcript は含まない。",
+    "proof_bits は §5.3 の式をそのまま使い、β_y(i)=1 の層では ceil(log2 1)=0 と数える。符号付き要素の実際のエンコード長ではない。",
+    "ops は行列・ベクトル演算の概算で、gadget 逆変換・乱数生成・ハッシュ・ノルム検査、定数倍、メモリ、実装言語の速度を含まない。",
+    "if_q_bits_near_beta_star は q=poly(β_l*) を定数 1 で読んだ仮想値で、論文の具体的な選択ではない。"
+   ]
+  },
+  {
+   "name": "toy_r4_k2_l3",
+   "params": {
+    "q": 67108859,
+    "q_bits": 26.0,
+    "n": 1,
+    "r": 4,
+    "kappa": 2,
+    "tau": 1,
+    "ell": 3,
+    "delta": 2,
+    "alpha": 26,
+    "L": 512,
+    "log2_L": 9.0
+   },
+   "sizes": {
+    "commit_bits": 52,
+    "proof_bits": 4576,
+    "proof_plus_commit_bits": 4628,
+    "proof_bits_per_L": 8.9375,
+    "commit_bits_per_L": 0.101562,
+    "y_len": 208,
+    "v_len": 8,
+    "transcript_entries": 864
+   },
+   "ops": {
+    "commit_ops": 17680,
+    "session_ops": 26208,
+    "verifier_ops": 856,
+    "prover_total_ops": 43888,
+    "commit_ops_per_L": 34.53125,
+    "session_ops_per_L": 51.1875,
+    "verifier_ops_per_L": 1.671875
+   },
+   "beta": {
+    "log2_beta0": 0.0,
+    "log2_beta_y_ell": 9.0,
+    "log2_beta_star_estimate": 40872423.735,
+    "beta_star_q_bits_over_q_bits": 40872397.735,
+    "q_bits_ge_beta_star_estimate": false,
+    "q_bits_ge_beta_y_ell": true,
+    "hnf_constant": 1.0
+   },
+   "if_q_bits_near_beta_star": {
+    "q_bits": 40872423.735,
+    "alpha": 40872424,
+    "commit_bits": 81744848,
+    "proof_bits": 7193546624,
+    "proof_bits_over_L": 14049895.75,
+    "proof_inflation_factor": 1572016.307692,
+    "commit_inflation_factor": 1572016.307692,
+    "note": "q のビット長をヒューリスティック log2 β_l* に置いた仮想値。"
+   },
+   "caveats": [
+    "proof size 式は §5.3 の base protocol のもので、Fischlin transform 後の t 個の transcript は含まない。",
+    "proof_bits は §5.3 の式をそのまま使い、β_y(i)=1 の層では ceil(log2 1)=0 と数える。符号付き要素の実際のエンコード長ではない。",
+    "ops は行列・ベクトル演算の概算で、gadget 逆変換・乱数生成・ハッシュ・ノルム検査、定数倍、メモリ、実装言語の速度を含まない。",
+    "if_q_bits_near_beta_star は q=poly(β_l*) を定数 1 で読んだ仮想値で、論文の具体的な選択ではない。"
+   ]
+  },
+  {
+   "name": "toy_r8_k4_l2",
+   "params": {
+    "q": 67108859,
+    "q_bits": 26.0,
+    "n": 1,
+    "r": 8,
+    "kappa": 4,
+    "tau": 1,
+    "ell": 2,
+    "delta": 2,
+    "alpha": 26,
+    "L": 2048,
+    "log2_L": 11.0
+   },
+   "sizes": {
+    "commit_bits": 104,
+    "proof_bits": 14976,
+    "proof_plus_commit_bits": 15080,
+    "proof_bits_per_L": 7.3125,
+    "commit_bits_per_L": 0.050781,
+    "y_len": 832,
+    "v_len": 32,
+    "transcript_entries": 2592
+   },
+   "ops": {
+    "commit_ops": 60736,
+    "session_ops": 77056,
+    "verifier_ops": 2560,
+    "prover_total_ops": 137792,
+    "commit_ops_per_L": 29.65625,
+    "session_ops_per_L": 37.625,
+    "verifier_ops_per_L": 1.25
+   },
+   "beta": {
+    "log2_beta0": 0.0,
+    "log2_beta_y_ell": 10.0,
+    "log2_beta_star_estimate": 9596997607.175,
+    "beta_star_q_bits_over_q_bits": 9596997581.175,
+    "q_bits_ge_beta_star_estimate": false,
+    "q_bits_ge_beta_y_ell": true,
+    "hnf_constant": 1.0
+   },
+   "if_q_bits_near_beta_star": {
+    "q_bits": 9596997607.175,
+    "alpha": 9596997608,
+    "commit_bits": 38387990432,
+    "proof_bits": 5527870622208,
+    "proof_bits_over_L": 2699155577.25,
+    "proof_inflation_factor": 369115292.615385,
+    "commit_inflation_factor": 369115292.615385,
+    "note": "q のビット長をヒューリスティック log2 β_l* に置いた仮想値。"
+   },
+   "caveats": [
+    "proof size 式は §5.3 の base protocol のもので、Fischlin transform 後の t 個の transcript は含まない。",
+    "proof_bits は §5.3 の式をそのまま使い、β_y(i)=1 の層では ceil(log2 1)=0 と数える。符号付き要素の実際のエンコード長ではない。",
+    "ops は行列・ベクトル演算の概算で、gadget 逆変換・乱数生成・ハッシュ・ノルム検査、定数倍、メモリ、実装言語の速度を含まない。",
+    "if_q_bits_near_beta_star は q=poly(β_l*) を定数 1 で読んだ仮想値で、論文の具体的な選択ではない。"
+   ]
+  },
+  {
+   "name": "illustrative_64bit_n8_r8_k8_l3",
+   "params": {
+    "q": 18446744073709551557,
+    "q_bits": 64.0,
+    "n": 8,
+    "r": 8,
+    "kappa": 8,
+    "tau": 1,
+    "ell": 3,
+    "delta": 2,
+    "alpha": 64,
+    "L": 262144,
+    "log2_L": 18.0
+   },
+   "sizes": {
+    "commit_bits": 4096,
+    "proof_bits": 1310720,
+    "proof_plus_commit_bits": 1314816,
+    "proof_bits_per_L": 5.0,
+    "commit_bits_per_L": 0.015625,
+    "y_len": 32768,
+    "v_len": 512,
+    "transcript_entries": 133120
+   },
+   "ops": {
+    "commit_ops": 153354240,
+    "session_ops": 23629824,
+    "verifier_ops": 1050112,
+    "prover_total_ops": 176984064,
+    "commit_ops_per_L": 585.0,
+    "session_ops_per_L": 90.140625,
+    "verifier_ops_per_L": 4.005859
+   },
+   "beta": {
+    "log2_beta0": 0.0,
+    "log2_beta_y_ell": 18.0,
+    "log2_beta_star_estimate": 261785222245.704,
+    "beta_star_q_bits_over_q_bits": 261785222181.704,
+    "q_bits_ge_beta_star_estimate": false,
+    "q_bits_ge_beta_y_ell": true,
+    "hnf_constant": 1.0
+   },
+   "if_q_bits_near_beta_star": {
+    "q_bits": 261785222245.704,
+    "alpha": 261785222246,
+    "commit_bits": 16754254223744,
+    "proof_bits": 5361361351598080,
+    "proof_bits_over_L": 20451970487.96875,
+    "proof_inflation_factor": 4090394097.59375,
+    "commit_inflation_factor": 4090394097.59375,
+    "note": "q のビット長をヒューリスティック log2 β_l* に置いた仮想値。"
+   },
+   "caveats": [
+    "proof size 式は §5.3 の base protocol のもので、Fischlin transform 後の t 個の transcript は含まない。",
+    "proof_bits は §5.3 の式をそのまま使い、β_y(i)=1 の層では ceil(log2 1)=0 と数える。符号付き要素の実際のエンコード長ではない。",
+    "ops は行列・ベクトル演算の概算で、gadget 逆変換・乱数生成・ハッシュ・ノルム検査、定数倍、メモリ、実装言語の速度を含まない。",
+    "if_q_bits_near_beta_star は q=poly(β_l*) を定数 1 で読んだ仮想値で、論文の具体的な選択ではない。"
+   ]
+  },
+  {
+   "name": "illustrative_64bit_n4_r32_k4_l2",
+   "params": {
+    "q": 18446744073709551557,
+    "q_bits": 64.0,
+    "n": 4,
+    "r": 32,
+    "kappa": 4,
+    "tau": 1,
+    "ell": 2,
+    "delta": 2,
+    "alpha": 64,
+    "L": 524288,
+    "log2_L": 19.0
+   },
+   "sizes": {
+    "commit_bits": 1024,
+    "proof_bits": 786432,
+    "proof_plus_commit_bits": 787456,
+    "proof_bits_per_L": 1.5,
+    "commit_bits_per_L": 0.001953,
+    "y_len": 32768,
+    "v_len": 512,
+    "transcript_entries": 99840
+   },
+   "ops": {
+    "commit_ops": 138543104,
+    "session_ops": 38289408,
+    "verifier_ops": 394240,
+    "prover_total_ops": 176832512,
+    "commit_ops_per_L": 264.25,
+    "session_ops_per_L": 73.03125,
+    "verifier_ops_per_L": 0.751953
+   },
+   "beta": {
+    "log2_beta0": 0.0,
+    "log2_beta_y_ell": 14.0,
+    "log2_beta_star_estimate": 3127920023706.52,
+    "beta_star_q_bits_over_q_bits": 3127920023642.52,
+    "q_bits_ge_beta_star_estimate": false,
+    "q_bits_ge_beta_y_ell": true,
+    "hnf_constant": 1.0
+   },
+   "if_q_bits_near_beta_star": {
+    "q_bits": 3127920023706.52,
+    "alpha": 3127920023707,
+    "commit_bits": 50046720379312,
+    "proof_bits": 38435881251311616,
+    "proof_bits_over_L": 73310625555.63281,
+    "proof_inflation_factor": 48873750370.421875,
+    "commit_inflation_factor": 48873750370.421875,
+    "note": "q のビット長をヒューリスティック log2 β_l* に置いた仮想値。"
+   },
+   "caveats": [
+    "proof size 式は §5.3 の base protocol のもので、Fischlin transform 後の t 個の transcript は含まない。",
+    "proof_bits は §5.3 の式をそのまま使い、β_y(i)=1 の層では ceil(log2 1)=0 と数える。符号付き要素の実際のエンコード長ではない。",
+    "ops は行列・ベクトル演算の概算で、gadget 逆変換・乱数生成・ハッシュ・ノルム検査、定数倍、メモリ、実装言語の速度を含まない。",
+    "if_q_bits_near_beta_star は q=poly(β_l*) を定数 1 で読んだ仮想値で、論文の具体的な選択ではない。"
+   ]
+  }
+ ],
+ "measurements": {
+  "toy_r2_k1_l2": {
+   "commit_seconds": 6.443899474106729e-05,
+   "session_seconds": 7.330499647650868e-05,
+   "verified": true,
+   "verify_reason": "accepted",
+   "note": "1 回だけの wall-clock。ベンチマークではない。"
+  },
+  "toy_r2_k1_l4": {
+   "commit_seconds": 0.00035500899684848264,
+   "session_seconds": 0.00016443399363197386,
+   "verified": true,
+   "verify_reason": "accepted",
+   "note": "1 回だけの wall-clock。ベンチマークではない。"
+  },
+  "toy_r2_k1_l10": {
+   "commit_seconds": 0.013672592998773325,
+   "session_seconds": 0.009917226998368278,
+   "verified": true,
+   "verify_reason": "accepted",
+   "note": "1 回だけの wall-clock。ベンチマークではない。"
+  },
+  "toy_r4_k2_l2": {
+   "commit_seconds": 0.0005112180006108247,
+   "session_seconds": 0.00024056199617916718,
+   "verified": true,
+   "verify_reason": "accepted",
+   "note": "1 回だけの wall-clock。ベンチマークではない。"
+  },
+  "toy_r4_k2_l3": {
+   "commit_seconds": 0.0021434939990285784,
+   "session_seconds": 0.0007768189971102402,
+   "verified": true,
+   "verify_reason": "accepted",
+   "note": "1 回だけの wall-clock。ベンチマークではない。"
+  },
+  "toy_r8_k4_l2": {
+   "commit_seconds": 0.007534201002272312,
+   "session_seconds": 0.0030162760012899525,
+   "verified": true,
+   "verify_reason": "accepted",
+   "note": "1 回だけの wall-clock。ベンチマークではない。"
+  },
+  "illustrative_64bit_n8_r8_k8_l3": {
+   "commit_seconds": 12.051090105000185,
+   "session_seconds": 2.007517864003603,
+   "verified": true,
+   "verify_reason": "accepted",
+   "note": "1 回だけの wall-clock。ベンチマークではない。"
+  },
+  "illustrative_64bit_n4_r32_k4_l2": {
+   "commit_seconds": 12.107914788000926,
+   "session_seconds": 2.3443922180013033,
+   "verified": true,
+   "verify_reason": "accepted",
+   "note": "1 回だけの wall-clock。ベンチマークではない。"
+  }
+ },
+ "caveats": [
+  "論文 Table 1 は漸近選択であり、ここで使う q,n,r,κ,ℓ は toy または式の挙動を見るための例。",
+  "β_l* は Big-O の定数を 1 としたヒューリスティックで、証明された上界ではない。",
+  "ops は定数倍を含まない要素演算数で、実測時間のスケーリングを主張しない。",
+  "proof size は §5.3 の base protocol で、Fischlin transform の proof（t 個の transcript）ではない。",
+  "proof_bits は β_y(i)=1 の層を 0 bit と数える論文式の再現で、実際の符号付きエンコード長ではない。",
+  "論文パラメータの性能評価でも、実装のベンチマークでもない。"
+ ],
+ "run_info": {
+  "argv": [
+   "--out",
+   "results/mno26_runtime_audit_v1.json"
+  ],
+  "python": "3.11.15",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "wall_seconds": 53.17786702200101,
+  "note": "proof size・演算数の式監査。実測時間は小さい toy の 1 回だけ。"
+ }
+}
