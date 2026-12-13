@@ -278,7 +278,8 @@ H ノルムの評価ではない。
 ## 8. E: hiding 監査
 
 実装: `cmnw24_recovery/mno26_hiding.py`。
-結果: `results/mno26_hiding_audit_q67108859_n1_v1.json`。
+結果: `results/mno26_hiding_audit_q67108859_n1_v1.json`、
+`results/mno26_hiding_audit_q67108859_n1_v2.json`（determinism_audit 追加）。
 
 ### 8.1 chapter の §4.1 commitment は決定的
 
@@ -300,6 +301,15 @@ q=67,108,859、`n=1, r=32, κ=1, ℓ=2` の toy では `t_0 = [0]`、
 `t_1 = [62089604]` で、2 回とも正解する（`advantage = 1.0`）。これは
 「commitment が決定的である」ことの直接の帰結であり、格子仮定を破るものではない。
 
+v2 では `determinism_audit` を追加し、zero と 16 個の unit vector の
+commitment を列挙した。`commit_repeatable = true`、`distinct_commitments = 17`、
+`zero_collisions = []` で、異なる valid message が異なる `t` を持つことを確認した。
+一般に、決定的な commitment で `t(f_0) ≠ t(f_1)` となる valid な `f_0, f_1` が
+存在すれば、`t` を見る識別者は advantage 1 で勝つ。したがって §4.1 の
+commitment は、そのままでは hiding PCS になり得ない。これは格子仮定の破りではなく、
+構成の性質から直ちに従う。full version が `s_l` や `t` をランダム化している場合、
+この議論はその variant には適用されない。
+
 ### 8.2 base protocol の first message 漏洩
 
 `run_session` の最初のメッセージは `y_0 = s_0` である。toy では
@@ -310,11 +320,23 @@ chapter の ZK/masking variant の反例ではない。
 ### 8.3 full version の hiding variant
 
 full version の randomized commitment / ZK protocol は未入手である。
-ePrint 検索では該当版が見つからず、Springer のページは JS チャレンジで
-取得できなかった。現時点で言えるのは
+ePrint、OpenAlex、Crossref、著者ページ、Google Scholar を確認したが、
+full version の PDF は見つからなかった。Springer の chapter 本文は取得できたが、
+内容は手元の 31 ページ chapter と同じで、hiding variant の構成・パラメータは
+含まれていない。
+
+ASIACRYPT 2026 の講演スライド
+`https://iacr.org/submit/files/slides/2026/asiacrypt/asiacrypt2026/844/844_slides.pptx`
+も確認した。スライド 9 は hiding を「commitment `t` が random と識別不能」と
+説明し、スライド 19 は ZK evaluation protocol と合わせて「also hiding」と述べる。
+ただし、スライドにも randomized commitment の具体的な構成はない。
+
+現時点で言えるのは
 
 - chapter の §4.1 をそのまま使う限り hiding ではない、
 - base protocol は `s_0` を平文で送る、
+- full version は `t` をランダム化する別構成を持つ可能性があるが、その分布・
+  パラメータは公開 chapter からは決められない、
 
 まで。MNO26 が主張する statistically hiding PCS 全体の反例ではない。
 full version の randomized commitment の分布・パラメータを入手したら、
@@ -450,9 +472,10 @@ transcript を要することを示した toy 監査である。
 
 ## 11. 残る作業
 
-1. **E: full version の hiding variant**。randomized commitment と ZK protocol が
-   未入手なので保留。chapter §4.1 の決定的 commitment と base protocol の漏洩だけを
-   監査済み。
+1. **E: full version の hiding variant**。chapter §4.1 の決定的 commitment が
+   hiding でないことは、一般的な決定的 commitment の議論と v2 の再現性監査で
+   確認済み。randomized commitment と ZK protocol は未入手なので、full version の
+   統計的 hiding 主張はまだ検証・反証していない。
 2. **B の実 transform**: `F_m`、proof-of-work tree、final proof の検証を実装し、
    実際の challenge 分布で rank と必要 `t` を測る。現状は独立 transcript モデル。
 3. **論文パラメータの主張**: `β_l*` の定数、`t` の定数、q の具体的選択が
@@ -470,6 +493,9 @@ uv run --offline python -m cmnw24_recovery.mno26_eval_collision \
 
 uv run --offline python -m cmnw24_recovery.mno26_hiding \
   --out results/mno26_hiding_audit_q67108859_n1_v1.json
+
+uv run --offline python -m cmnw24_recovery.mno26_hiding \
+  --out results/mno26_hiding_audit_q67108859_n1_v2.json
 
 uv run --offline python -m cmnw24_recovery.mno26_nonzero_collision \
   --source-result results/binding_mno26_kernel_q67108859_n1_v1.json \
@@ -533,7 +559,10 @@ q=67M の Δ の探索条件は source result の `search` と `run_info` に記
   この toy では rank のため `t=16` が必要だった。論文の `t ∈ O(n)` での
   完全復元は主張しない。
 - E: chapter の §4.1 commitment は決定的で、toy の hiding game で advantage 1 の
-  識別ができる。base protocol の first message は `y_0 = s_0` を漏らす。
-  ただし full version の randomized hiding variant は未入手で、その反例ではない。
+  識別ができる。v2 では zero と 16 個の unit vector の commitment が 17 個とも
+  異なることを確認した。一般に、決定的 commitment で `t(f_0) ≠ t(f_1)` なら
+  その時点で hiding は成立しない。base protocol の first message は `y_0 = s_0` を
+  漏らす。ただし full version の randomized hiding variant は未入手で、その反例
+  ではない。
 - 論文パラメータの破り、RUR 全体の反例、実際の Fiat-Shamir/Fischlin proof からの
   witness 復元、full version の statistically hiding PCS の破りはまだ主張しない。
