@@ -16,9 +16,27 @@ DOI `10.1007/978-3-032-45159-0_14`。
 > - 実験で確認したのは、chapter の情報から自然に作れる候補モデルに対する
 >   条件付きの性質のみである。
 
-## 1. 論文の主張と公開 chapter に書かれていること
+## 1. CMNW24 との関係
 
-### 1.1 主張
+最初に扱っていた CMNW24（Cini–Malavolta–Nguyen–Wee, CRYPTO 2024）は PCS の
+構成であり、CMNW24 §2.1 で "we do not require hiding"（PDF p.4）と明言して hiding を
+要求していない。基本方式では最初のメッセージ `y_0` が秘密の一部 `s_0` そのものに
+なるため、hiding を主張しない。
+
+MNO26 は CMNW24 の PCS を variant にして multi-round Fischlin transform を適用し、
+RSS などの性質を証明する。その過程で、CMNW24 の構成に対する最初の
+(honest-verifier) zero-knowledge polynomial evaluation protocol を与え、
+abstract / §1.1 では PCS を (statistically) hiding にできると主張する。
+
+したがって位置づけは「CMNW24 が持っていた hiding を改善した」のではなく、
+「CMNW24 は hiding を要求していなかったが、MNO26 はその variant に HVZK
+evaluation protocol と statistically hiding な PCS の構成を追加すると主張して
+いる」である。公開 chapter §4.1 の commitment 自体は CMNW24 の決定的なままで
+あり、hiding 化の具体構成は full version に先送りされている。
+
+## 2. 論文の主張と公開 chapter に書かれていること
+
+### 2.1 主張
 
 - Abstract（p.414）は "the first lattice-based hiding polynomial commitment
   scheme which is both succinct and straight-line extractable" と主張する。
@@ -28,7 +46,7 @@ DOI `10.1007/978-3-032-45159-0_14`。
   組み合わせて "succinct, straight-line extractable, hiding lattice-based
   polynomial commitment scheme" を得たと主張する。
 
-### 1.2 §4.1 の commitment は決定的
+### 2.2 §4.1 の commitment は決定的
 
 公開 chapter の §4.1 "CMNW Commitment Scheme"（pp.432–433 付近）では、
 Setup で `params = (L, q, n, r, κ, β)` と `A ← Z_q^{n × r n α}` をサンプルし、
@@ -46,7 +64,7 @@ t = (I_κ ⊗ A) · s_0
 これは hiding PCS の主張そのものと整合しないため、hiding を実現する別の
 randomized commitment が full version にあるはずである。
 
-### 1.3 公開されている randomization の手掛かりは §1.2 の ZK masking のみ
+### 2.3 公開されている randomization の手掛かりは §1.2 の ZK masking のみ
 
 §1.2 "Zero-Knowledge"（pp.418–419 付近）には、評価プロトコルの HVZK の
 main idea のスケッチがある。一様な `h ← Z_q^L` を選び、
@@ -71,7 +89,7 @@ w       := (I_κ ⊗ A) · y_0
 - §1.2 の HVZK evaluation protocol が PCS の commitment hiding をどのように
   導くのか、あるいは別の randomized commitment が存在するのかの構成・証明。
 
-### 1.4 full version への先送り
+### 2.4 full version への先送り
 
 公開 chapter には "full version" への参照が少なくとも 3 箇所ある。
 
@@ -83,9 +101,21 @@ w       := (I_κ ⊗ A) · y_0
 
 そのため、公開 chapter だけでは hiding の構成も安全性証明も検証できない。
 
-## 2. 理論的におかしい点
+## 3. 理論的におかしい点
 
-### 2.1 PCS の hiding 主張と §4.1 の決定的 commitment の不整合
+「hiding が破れそう」というとき、次の 3 つの層を区別する。
+
+1. **§4.1 をそのまま使うと hiding が自明に失敗する**（定義レベル。確認済み）。
+   決定的 commitment なので識別容易だが、これは full version の実物への反例ではない。
+2. **§1.2 の mask を自然に commitment に流用すると、hiding と binding が両立しない**
+   （条件付きモデル。確認済み）。単一ベクトル型は一様 mask で hiding を保つが
+   binding が壊れ、ペア型は binding を守る代わりに hiding が壊れる。ここで
+   「hiding の破れ」と「binding の破れ」を混同しない。
+3. **statistically hiding を成立させる構成・パラメータ条件・証明が未公開**
+   （未確認）。そのため full version の hiding が成立するか破れるかは、公開情報
+   だけでは判定できない。
+
+### 3.1 PCS の hiding 主張と §4.1 の決定的 commitment の不整合
 
 PCS の hiding は、commitment の分布が異なるメッセージ間で識別不能であることを
 要求する。§4.1 の `t = (I_κ ⊗ A) s_0` は決定的であり、この性質を満たさない。
@@ -93,7 +123,7 @@ PCS の hiding は、commitment の分布が異なるメッセージ間で識別
 full version に randomized variant があるとしても、chapter の §4.1 と abstract /
 §1.1 の主張を直接つなぐ構成も証明も公開されていない。
 
-### 2.2 §1.2 の masking を自然に commitment へ流用すると hiding と binding が両立しない
+### 3.2 §1.2 の masking を自然に commitment へ流用すると hiding と binding が両立しない
 
 chapter の mask `y` を commitment に使う自然な候補は 2 つあるが、どちらも
 単純には hiding と binding を両立しない（条件付きモデル）。
@@ -123,7 +153,7 @@ full version が mask を hash / CRS / lossy key などで commitment に bind �
 BDLOP/MLWE 型の独立な乱数を使ったりすれば、この二者択一を回避できる可能性がある。
 しかしその構成は公開 chapter からは決まらず、検証できない。
 
-### 2.3 "statistically hiding" のパラメータ条件と証明が公開されていない
+### 3.3 "statistically hiding" のパラメータ条件と証明が公開されていない
 
 §1.2 の `G^{-1}_rand` は `σ > 0` の離散 Gaussian を `Gy = u` で条件付けた分布と
 説明されるが、公開 chapter には `σ` の具体的な条件、`q` や次元との関係、
@@ -131,7 +161,7 @@ rejection sampling の棄却確率、統計的距離の上界、full version の
 したがって「statistically hiding」がどのパラメータ領域で、どの commitment
 分布に対して成立するのかを公開情報から確認できない。
 
-## 3. 現時点の full version 探索状況（2026-12-15）
+## 4. 現時点の full version 探索状況（2026-12-15）
 
 以下の場所を確認したが、full version の PDF や randomized commitment の詳細は
 見つからなかった。
@@ -152,7 +182,7 @@ rejection sampling の棄却確率、統計的距離の上界、full version の
 
 詳細な探索記録は `docs/mno26-attack-plan.md` §8.3 を参照。
 
-## 4. 条件付き実験で確認したこと
+## 5. 条件付き実験で確認したこと
 
 公開 chapter の情報から作った自然な候補モデルに対する確認（full version の
 実装ではない）:
@@ -178,7 +208,7 @@ rejection sampling の棄却確率、統計的距離の上界、full version の
   `results/mno26_hiding_variant_assumed_q2p61m1_v1.json`
 - 詳細: `docs/mno26-attack-plan.md` §8.4
 
-## 5. 何が得られれば解決するか
+## 6. 何が得られれば解決するか
 
 full version の次の情報を入手したら、同じ枠組みで実物を検証できる。
 
