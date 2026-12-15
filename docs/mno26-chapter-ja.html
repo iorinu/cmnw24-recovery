@@ -1,0 +1,2677 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>簡潔な格子ベース多項式コミットメントと straight-line 抽出可能性（日本語訳）</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #ffffff;
+    --fg: #1f2328;
+    --muted: #57606a;
+    --border: #d0d7de;
+    --accent: #0969da;
+    --box: #f6f8fa;
+    --warn: #9a6700;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1117;
+      --fg: #e6edf3;
+      --muted: #8d96a0;
+      --border: #30363d;
+      --accent: #58a6ff;
+      --box: #161b22;
+      --warn: #d29922;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 2rem 1rem 4rem;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans",
+      "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
+    line-height: 1.95;
+  }
+  main { max-width: 980px; margin: 0 auto; }
+  header.paper {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1.4rem;
+    margin-bottom: 1.6rem;
+  }
+  h1 {
+    font-size: 1.75rem;
+    line-height: 1.45;
+    margin: 0 0 .7rem;
+    text-align: center;
+  }
+  .authors { text-align: center; margin: .4rem 0; font-size: 1.05rem; }
+  .affil { text-align: center; color: var(--muted); font-size: .92rem; margin: .1rem 0; }
+  .citation { text-align: center; color: var(--muted); font-size: .85rem; margin-top: .8rem; }
+  .notice {
+    background: var(--box);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: .8rem 1rem;
+    font-size: .88rem;
+    color: var(--muted);
+    margin: 1rem 0 1.4rem;
+  }
+  .abstract {
+    background: var(--box);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.1rem 1.3rem;
+    margin: 1rem 0;
+  }
+  .abstract h2 { margin-top: 0; border: 0; padding: 0; font-size: 1.05rem; }
+  .keywords { font-size: .94rem; margin-top: .8rem; }
+  nav.toc {
+    background: var(--box);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.3rem;
+    margin: 1.6rem 0 2.2rem;
+    font-size: .92rem;
+  }
+  nav.toc h2 { margin: 0 0 .4rem; padding: 0; border: 0; font-size: 1rem; }
+  nav.toc ol { margin: .3rem 0 .3rem 1.2rem; padding: 0; }
+  nav.toc ol ol { margin-top: .15rem; }
+  nav.toc li { margin: .15rem 0; }
+  nav.toc a { color: var(--accent); text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+  h2 {
+    font-size: 1.35rem;
+    line-height: 1.5;
+    margin: 2.4rem 0 1rem;
+    padding-bottom: .35rem;
+    border-bottom: 1px solid var(--border);
+  }
+  h3 {
+    font-size: 1.12rem;
+    line-height: 1.5;
+    margin: 1.8rem 0 .7rem;
+  }
+  h4 {
+    font-size: 1rem;
+    margin: 1.4rem 0 .5rem;
+  }
+  p { margin: .8rem 0; text-align: justify; }
+  .lead { font-weight: 700; margin-right: .35em; }
+  .em { font-style: italic; }
+  .thm, .def, .lem, .cor, .remark {
+    border: 1px solid var(--border);
+    border-left-width: 4px;
+    border-radius: 8px;
+    padding: .8rem 1rem;
+    margin: 1.1rem 0;
+    background: var(--box);
+  }
+  .thm { border-left-color: #8250df; }
+  .def { border-left-color: #0969da; }
+  .lem { border-left-color: #1a7f37; }
+  .remark { border-left-color: #9a6700; }
+  .thm-title, .def-title, .lem-title, .remark-title {
+    font-weight: 700;
+    margin-right: .4em;
+  }
+  .thm p, .def p, .lem p, .remark p { margin: .45rem 0; }
+  .protocol {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin: 1.2rem 0;
+    overflow: hidden;
+  }
+  .protocol-title {
+    background: var(--box);
+    border-bottom: 1px solid var(--border);
+    padding: .45rem .9rem;
+    font-weight: 700;
+    font-size: .95rem;
+  }
+  .protocol-body { padding: .7rem 1rem; font-size: .94rem; }
+  .protocol-body ol, .protocol-body ul { margin: .3rem 0 .3rem 1.3rem; padding: 0; }
+  .protocol-body li { margin: .22rem 0; }
+  .protocol-body p { margin: .35rem 0; text-align: left; }
+  .two-col {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1rem;
+  }
+  @media (max-width: 720px) {
+    .two-col { grid-template-columns: 1fr; }
+  }
+  .figcaption {
+    font-size: .9rem;
+    color: var(--muted);
+    margin: -.5rem 0 1.4rem;
+    text-align: justify;
+  }
+  .figcaption b { color: var(--fg); }
+  .eq-note { color: var(--muted); font-size: .88rem; }
+  mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
+  table.param {
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 760px;
+    margin: 1rem auto 1.4rem;
+    font-size: .94rem;
+  }
+  table.param caption { caption-side: top; text-align: left; padding-bottom: .5rem; color: var(--muted); }
+  table.param th, table.param td {
+    border: 1px solid var(--border);
+    padding: .4rem .7rem;
+    text-align: left;
+  }
+  table.param th { background: var(--box); }
+  .footnotes {
+    margin-top: 2.5rem;
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+    font-size: .88rem;
+    color: var(--muted);
+  }
+  .footnotes li { margin: .35rem 0; }
+  .refs { font-size: .9rem; line-height: 1.7; }
+  .refs ol { margin-left: 1.2rem; padding: 0; }
+  .refs li { margin: .35rem 0; word-break: break-word; }
+  .refs .refkey { font-weight: 600; margin-right: .35em; }
+  .small { font-size: .88rem; color: var(--muted); }
+  a { color: var(--accent); }
+  sup.fn { font-size: .75em; }
+  @media print {
+    body { padding: 0; }
+    main { max-width: none; }
+    nav.toc { break-after: page; }
+  }
+</style>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    tags: 'ams'
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<main>
+
+<header class="paper">
+  <h1>簡潔な格子ベース多項式コミットメントと<br>straight-line 抽出可能性</h1>
+  <p class="authors">Varun Maram<sup>1</sup>, Ngoc Khanh Nguyen<sup>2</sup>, George O'Rourke<sup>2</sup></p>
+  <p class="affil"><sup>1</sup> University of Warwick, Coventry, UK</p>
+  <p class="affil"><sup>2</sup> King's College London, London, UK</p>
+  <p class="affil">
+    V. Maram の本研究の一部は SandboxAQ 在籍中に行われた。
+  </p>
+  <p class="citation">
+    N. Homma and M. Prabhakaran (Eds.): ASIACRYPT 2026, LNCS 17324,
+    pp. 414–444, 2027.<br>
+    DOI: <code>10.1007/978-3-032-45159-0_14</code><br>
+    © International Association for Cryptologic Research 2027
+  </p>
+</header>
+
+<div class="notice">
+  本ファイルは、MNO26 chapter（31 ページ、pp.414–444）の日本語訳です。
+  セクション番号・定義番号・定理番号・図表番号は原文に従っています。
+  数式は MathJax で表示するため、閲覧時にネットワーク接続が必要です。
+  参考文献は原表記のまま掲載しています。
+</div>
+
+<section class="abstract" id="abstract">
+  <h2>要旨（Abstract）</h2>
+  <p>
+    我々は、簡潔（succinct）かつ straight-line 抽出可能な、初の格子ベースの
+    hiding 多項式コミットメント方式を提示する。既存の構成は、簡潔
+    （すなわち次数に対して polylogarithmic）か straight-line のいずれかであり、
+    両方を備えてはいない。格子設定において両性質を同時に達成する障害を克服するため、
+    まず一般化 Fischlin 変換（Rotem and Tessaro, CRYPTO 2025）を、我々が新たに
+    導入する <span class="em">random-challenge special soundness</span> (RSS) を
+    満たす多ラウンドプロトコルへ拡張する。この概念は独立した興味を持ち得ると
+    考えている。次に主な応用として、Cini, Malavolta, Nguyen, and Wee
+    (CRYPTO 2024) の格子ベース多項式コミットメント方式の変種が RSS の性質を
+    満たすことを示す。その過程で、彼らの構成に対する最初の
+    （正直検証者に対する）zero-knowledge 多項式評価プロトコルも提示する。
+  </p>
+  <p class="keywords">
+    <b>キーワード:</b> 格子ベース NIZK ・ 多項式コミットメント ・
+    簡潔な引数（succinct arguments）・ straight-line 抽出
+    <span class="small">（Lattice-based NIZKs · Polynomial commitments ·
+    Succinct arguments · Straight-line extraction）</span>
+  </p>
+</section>
+
+<nav class="toc" aria-label="目次">
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#s1">1 導入（Introduction）</a>
+      <ol>
+        <li><a href="#s1-1">1.1 本論文の貢献</a></li>
+        <li><a href="#s1-2">1.2 技術概観</a></li>
+        <li><a href="#s1-3">1.3 未解決問題</a></li>
+      </ol>
+    </li>
+    <li><a href="#s2">2 準備（Preliminaries）</a>
+      <ol>
+        <li><a href="#s2-1">2.1 格子背景</a></li>
+      </ol>
+    </li>
+    <li><a href="#s3">3 多ラウンド Fischlin 変換</a>
+      <ol>
+        <li><a href="#s3-1">3.1 Random-Challenge Special Soundness</a></li>
+        <li><a href="#s3-2">3.2 Random-Challenge Unique Responses</a></li>
+        <li><a href="#s3-3">3.3 変換</a></li>
+      </ol>
+    </li>
+    <li><a href="#s4">4 格子ベース多項式コミットメントへの応用</a>
+      <ol>
+        <li><a href="#s4-1">4.1 CMNW Commitments</a></li>
+        <li><a href="#s4-2">4.2 多項式評価の証明</a></li>
+        <li><a href="#s4-3">4.3 Straight-line 抽出に向けて</a></li>
+        <li><a href="#s4-4">4.4 漸近解析</a></li>
+      </ol>
+    </li>
+    <li><a href="#refs">参考文献（References）</a></li>
+  </ol>
+</nav>
+
+<section id="s1">
+  <h2>1 導入（Introduction）</h2>
+
+  <p>
+    非対話ゼロ知識証明／引数（NIZK）は、prover が機密情報を明かすことなく、
+    statement の正当性を verifier に納得させることを可能にする。この暗号プリミティブは、
+    プライバシーが中心的な役割を果たす現代の応用においてますます重要になっている。
+    例えば、デジタル ID システムや年齢確認の仕組みでは、ユーザーは自分の適格性や
+    資格情報といった属性を、完全な identity や追加の個人データを開示せずに証明する
+    必要があるかもしれない。同時に、耐雑音性を持つ大規模量子コンピュータに向けた
+    研究の進展は、古典暗号の大部分を破壊する脅威となっている。そのため、
+    量子耐性のある仮定から NIZK や同様のプライバシー保護プリミティブを構成することへの
+    関心が高まっている。例えば、基本的な耐量子公開鍵暗号と署名の標準化に続き、
+    米国 NIST は最近、量子耐性を重要な目標とする NIZK を含む高度な暗号プリミティブの
+    新しい公募を開始した。
+  </p>
+
+  <p>
+    ゼロ知識で簡潔な非対話知識引数（zk-SNARK）は NIZK の特別な種類であり、
+    検証可能計算やスケーラブルなブロックチェーンシステムなどの応用の中心をなす。
+    そのような引数システムでは、proof 長と verifier の実行時間の双方が witness 長
+    \(L\) に対して簡潔であることが要求される。典型的には
+    \(\operatorname{poly}(\lambda, \log L)\)（\(\lambda\) はセキュリティパラメータ）
+    で抑えられる。zk-SNARK を構成する標準的なパラダイムは、多項式対話型オラクル証明
+    （PIOP）[CHM+20, Set20] のような情報理論的な証明システムと、
+    多項式コミットメント方式（PCS）[KZG10] を組み合わせるものである。
+    大まかに言えば、多項式コミットメント方式により、prover は有限体 \(\mathbb{F}\)
+    上の多項式 \(F \in \mathbb{F}^{&lt;L}[X]\) にコミットし、その後、公開された
+    \(x, u \in \mathbb{F}\) に対して
+  </p>
+
+  \[
+    F(x) = u
+  \]
+
+  <p>
+    を証明する簡潔な opening proof を提供できる。近年、効率的な格子ベース多項式
+    コミットメント方式に向けて大きな進展がある [AFLN24, CMNW24, NS24, KLNO24, KLNO25]。
+  </p>
+
+  <p>
+    本論文では、straight-line 抽出可能性を満たす格子ベース多項式コミットメントを
+    構成することに関心がある。この性質は、抽出器が prover の状態を巻き戻すことなく
+    witness を回収できることを保証する。これは、安全性の証明（例えば UC 概念 [Can01]
+    に基づくもの）や、並行設定における blind signatures、anonymous credentials、
+    threshold signatures などさまざまな暗号応用の tight parameters を達成するために
+    不可欠である。下層の PIOP の構造に応じて、straight-line 抽出可能な多項式
+    コミットメント方式を用いることで、zk-SNARK も straight-line 抽出可能になる。
+  </p>
+
+  <p>
+    既存の格子ベース多項式コミットメントは、簡潔性か straight-line 抽出可能性の
+    いずれかを達成するが、両方は達成していない。ほとんどの構成は、疑似ランダム
+    オラクルモデルにおけるよく知られた Fiat-Shamir 変換 [FS87] を用いる。
+    これは proof サイズの簡潔性を保つ [BS23, NS24] が、witness を抽出するには
+    prover を巻き戻す必要がある。代替の変換（例: [Kat21, CDG+25, RT25]）は
+    straight-line 抽出可能性を与えるものの、§1.2 で説明するように、いずれも
+    下層プロトコルの簡潔性を保たない<sup class="fn">1</sup>。これが本論文の
+    中心的な研究課題である。
+  </p>
+
+  <div class="thm" style="text-align:center;">
+    <p>
+      格子ベースの多項式コミットメントを、straight-line 抽出可能性を備えた形で
+      簡潔に得ることは可能か？
+    </p>
+  </div>
+
+  <h3 id="s1-1">1.1 本論文の貢献</h3>
+
+  <p>
+    本論文では、上の問いに肯定的に答える。具体的には、Short Integer Solution (SIS)
+    問題に基づいて、簡潔かつ straight-line 抽出可能な多項式コミットメント方式を
+    構成する。我々の方式は transparent setup を備え、
+    \(\operatorname{poly}(\log L, \lambda)\) の通信量と verifier 計算量を持つ。
+    また、zk-SNARK に向けた重要な性質である PCS の（統計的）hiding 化も示す。
+  </p>
+
+  <p>
+    大まかには、我々は一般化 Fischlin 変換 [Fis05, RT25] の変種を、
+    [CMNW24] に基づく格子ベース多項式コミットメント方式に適用する。§1.2 で述べる通り、
+    一般化 Fischlin 変換は straight-line 抽出可能性を提供しつつ簡潔性を保つ。
+    しかし、[RT25] の知識健全性解析はそのまま格子設定には持ち越せない。
+  </p>
+
+  <p>
+    この問題を解決するため、我々は二段階で進める。第一に、新しい特別健全性の概念
+    <span class="em">random-challenge special soundness</span> (RSS) を導入し、
+    [RT25] の解析を RSS プロトコルへ拡張する。これは独立した興味を持ち得る。
+    第二に、[CMNW24] の格子ベース PCS の変種を与え、それが我々の多ラウンド
+    Fischlin 変換に必要な他の性質に加えて RSS を満たすことを証明する。
+    その過程で、[CMNW24] の構成に対する最初の（正直検証者に対する）
+    zero-knowledge 多項式評価プロトコルも提示する。これらを組み合わせることで、
+    簡潔で straight-line 抽出可能な hiding 格子ベース多項式コミットメント方式の
+    構成が得られる。
+  </p>
+
+  <h3 id="s1-2">1.2 技術概観</h3>
+
+  <p>
+    <span class="lead">多ラウンド Fischlin 変換</span>
+    我々の出発点は、[RT25] における一般化 Fischlin 変換 [Fis05] である。
+    これは特別健全な多ラウンド対話型プロトコルを、古典的ランダムオラクルモデル
+    (ROM) において straight-line 抽出可能な非対話引数へとコンパイルする。
+    文献にある他の straight-line 変換――例えば "encryption-to-the-sky" パラダイム
+    [Gro06, AKSY22]、Katsumata 変換 [Kat21]、一般化 Pass 変換 [Pas03, RT25]――と
+    異なり、一般化 Fischlin 変換は下層の対話型プロトコルの簡潔性を保つ。
+    すなわち、witness サイズに対して sublinear な proof サイズを維持する。
+  </p>
+
+  <p>
+    Encryption-to-the-sky や Katsumata 変換は、witness を暗号化して proof に含め、
+    後の straight-line 抽出に用いるが<sup class="fn">2</sup>、結果として得られる
+    proof はもはや簡潔ではない。一方、一般化 Pass 変換は無視できる健全性誤差を
+    達成するために多数の並列反復を必要とし、各反復が base protocol の完全な
+    transcript を含むため、簡潔性を失う。一般化 Fischlin 変換は
+    "proof-of-work" の考え方を採用することでこれらの問題を回避する。
+  </p>
+
+  <p>
+    具体的には、この変換では prover が複数の有効な transcript
+    \((a_1, c_1, a_2, c_2, \ldots, c_s, a_{s+1})\) を生成し、それらは同じ最初の
+    prover メッセージ \(a_1\) を共有し、すべてゼロの出力 \(0^\ell\) を得るまで
+    proof-of-work 的にハッシュ化される。さらに、transcript は特定の方法で生成されるため、
+    成功する（潜在的に悪意ある）prover は完全な transcript の木を生成して
+    ハッシュ化することを要求される可能性が高い。prover の古典的なハッシュ／ランダム
+    オラクルクエリを観察する知識抽出器は、この transcript の木を得て、続いて
+    \((n_1, \ldots, n_s)\)-特別健全性を呼び出すことで、prover を巻き戻すことなく
+    witness を抽出できる。重要なのは、抽出時に transcript の木が大きくなり得ても、
+    最終的な proof／argument には木の中の 1 つの transcript だけが含まれることである。
+    加えて、一般化 Fischlin 変換の健全性上界は一般化 Pass 変換のものより tight であり、
+    そのため反復回数が少なく、全体として簡潔な proof を許す。
+  </p>
+
+  <p>
+    <span class="lead">Random-Challenge Special Soundness</span>
+    近年の格子ベース簡潔証明システムの大部分は、特別健全性より弱い健全性概念に
+    依拠しており、最も一般的な性質は coordinate-wise special soundness (CWSS)
+    [BBC+18, AFLN24, FMN24, CMNW24, NS24] と coordinate-wise predicate special
+    soundness (CWPSS) [BS23, BF23, AAB+24, KLNO24, BC25, KLNO25] である。
+    標準的な特別健全性では、transcript の集まりから witness を抽出できる。
+    それらの transcript は "tree of transcripts" と呼ばれる特定の木構造に
+    並べられる。この木では、ノードは prover のメッセージでラベル付けされ、
+    辺は verifier の challenge でラベル付けされ、同じノードに接続する辺の組は
+    互いに異ならなければならない。CW(P)SS の witness 抽出では、抽出器は同様の
+    transcript の木を要求するが、木の中の verifier の challenge により多くの
+    構造が課される。特に、各 challenge は（単一の値ではなく）ある集合上の
+    ベクトルであり、同じノードに接続する辺は coordinate-wise に異なる必要がある。
+    すなわち、challenge ベクトルはある座標で異なるが、残りの座標では一致しなければ
+    ならない。
+  </p>
+
+  <p>
+    残念ながら、一般化 Fischlin 変換をこのように高度に構造化された CW(P)SS
+    プロトコルに適用しても、簡潔な引数は得られないことが分かっている。大まかな
+    理由は、一般化 Fischlin 変換が "proof of work" のハッシュ対象 transcript 集合に
+    transcript の木を含むことを保証する際に、各深さ \(i \in \{1, \ldots, s\}\) の
+    challenge \(c_i\) を引き出す範囲を制限するからである。具体的には、\(c_i\) は
+    サイズ \(k_i &gt; n_i\) の集合から引き出され、各 \(k_i\) は比較的小さい。
+    例えば、出発点となる多ラウンドプロトコルが \((n_1, n_2, \ldots, n_s)\)-特別健全なら
+    \(k_i = c \cdot n_i\)（ある \(c\)）である。[RT25] は、潜在的に悪意ある prover の
+    proof-of-work 試行回数を制限する組合せ補題を導出する。この試行数は、上記の方法で
+    引き出された challenge を持つ対応する有効な transcript が、
+    \((k_1, \ldots, k_s)\)-有界な transcript の木の中に
+    \((n_1, \ldots, n_s)\)-特別健全な部分木を誘導しない範囲に限られる。
+    簡潔なパラメータのためには \(c = \Omega(\log \lambda)\)（\(\lambda\) はセキュリティ
+    パラメータ）が必要である。しかし CW(P)SS プロトコルではそのような \(c\) を
+    達成できない。なぜなら、witness 抽出を意図的に失敗させるため、悪意ある prover は
+    次のような木を作れるからである：各深さ \(i \in [s]\) と各座標
+    \(j \in [l_i] \setminus \{j^*\}\) について、\(j\) 番目の座標で異なり残りでは一致する
+    \(k_i\) 個の challenge ベクトルを選ぶ。そして \(j^*\) 番目の座標については、
+    coordinate-wise に異なる \((n_i - 1)\) 個の challenge ベクトルを選ぶ。
+    witness 抽出は失敗する。なぜなら、各座標 \(j \in [l_i]\) について
+    coordinate-wise に異なる少なくとも \(n_i\) 個のベクトルが必要だからである。
+    したがって [RT25] の組合せ補題の文脈では、上記の比 \(c\) は
+    \(c \approx \frac{k_i \cdot l_i}{k_i (l_i - 1) + n_i} = o(1)\) となる。
+  </p>
+
+  <p>
+    特別健全な簡潔証明に限定すると、現在利用可能なものは Bulletproofs の格子版
+    [BLNS20, AL21, ACK21, BCS21] のみである。しかしこれらは多項式サイズの
+    challenge 空間のために無視できない知識健全性誤差を負う。並列反復は対話設定で
+    健全性を増幅できる [AF22] が、その改善はランダムオラクルモデルにおける
+    Fiat-Shamir 変換の下では持ち越されず [AFK22]、安全性の大幅な低下を招く。
+  </p>
+
+  <p>
+    この限界に対処するため、我々は <span class="em">random-challenge special
+    soundness</span> (RSS) と呼ばれる新しい健全性概念を導入する。これは独立した
+    興味を持ち得る。標準的な特別健全性と異なり、RSS は challenge が一様ランダムに
+    サンプルされることを明示的に要求する。我々は、一般化 Fischlin 変換（の変種）が
+    RSS プロトコルを straight-line 抽出可能性を備えた簡潔な非対話引数へ
+    コンパイルすることを示す。主な応用として、Cini, Malavolta, Nguyen, and Wee
+    [CMNW24] の多項式コミットメント方式の変種が、我々の変換に必要な追加条件と
+    ともに RSS の性質を満たすことを示す。
+  </p>
+
+  <p>
+    <span class="lead">格子ベース straight-line 抽出可能多項式コミットメント</span>
+    straight-line 抽出可能な多項式コミットメントを構成する我々の手法は、[CMNW24] の
+    方式に基づく。この方式は、Short Integer Solution (SIS) 仮定の下で
+    polylogarithmic な proof サイズと verifier 実行時間を達成する。\(q\) を素数、
+    \(\mathbf{A} \in \mathbb{Z}_q^{n \times rn\log q}\) を commitment key、
+    \(\kappa\) を知識健全性パラメータとする。次数上界を
+    \(L := r^{l+1}\kappa n\) と書く。係数ベクトル
+    \(\mathbf{f} \in \mathbb{Z}_q^L\) を持つ多項式 \(F\) にコミットするため、
+    commitment はベクトル \(\mathbf{t} \in \mathbb{Z}_q^{\kappa n}\) で与えられ、
+    opening は \(l+1\) 個の短いベクトル \((\mathbf{s}_j)_{0 \le j \le l}\) で構成され、
+    次を満たす。
+  </p>
+
+  \[
+    \begin{aligned}
+      \mathbf{G}\mathbf{s}_l &amp;= \mathbf{f} \in \mathbb{Z}_q^{r^{l+1}\kappa n} \\
+      \mathbf{G}\mathbf{s}_{l-1} &amp;= (\mathbf{I}_{r^l\kappa} \otimes \mathbf{A}) \cdot \mathbf{s}_l \in \mathbb{Z}_q^{r^l\kappa n} \\
+      &amp;\vdots \\
+      \mathbf{G}\mathbf{s}_0 &amp;= (\mathbf{I}_{r\kappa} \otimes \mathbf{A}) \cdot \mathbf{s}_1 \in \mathbb{Z}_q^{r\kappa n} \\
+      \mathbf{t} &amp;= (\mathbf{I}_\kappa \otimes \mathbf{A})\mathbf{s}_0 \in \mathbb{Z}_q^{\kappa n}.
+    \end{aligned}
+    \tag{1}
+  \]
+
+  <p>
+    ここで \(\mathbf{G}\) は 2 の冪からなる gadget 行列を表す。有効な opening の
+    知識を証明するため、prover はまず \(\mathbf{s}_0 \in \mathbb{Z}_q^{\kappa rn \log q}\)
+    を verifier に送り、verifier はランダムな binary 行列
+    \(\mathbf{C} \leftarrow \{0,1\}^{r\kappa \times \kappa}\) をサンプルする。
+    [CMNW24] の重要な観察は、tensor product の mixed-product property により、
+    ベクトル \((\bar{\mathbf{s}}_j)_{0 \le j &lt; l-1}\) が commitment
+    \(\bar{\mathbf{t}} := (\mathbf{C}^\top \otimes \mathbf{I}_n)\mathbf{G}\mathbf{s}_0\)
+    の有効な opening を構成するというものである。ここで
+  </p>
+
+  \[
+    \bar{\mathbf{s}}_j := (\mathbf{C}_1^\top \otimes \mathbf{I}_{r^{j+1}n\log q})\mathbf{s}_j
+    \qquad \text{for } 0 \le j \le l-1.
+  \]
+
+  <p>
+    これにより prover は再帰することができ、各ステップで opening ベクトルの数を
+    1 つ減らせる。\(l\) 回の反復後、プロトコルは正しい opening の簡潔な proof を
+    与える。さらに、（多重線形）多項式評価の証明は、評価関係の tensor 構造の
+    おかげでごく小さなオーバーヘッドしか生じない。
+  </p>
+
+  <p>
+    <span class="lead">Random-Challenge Special Soundness</span>
+    [CMNW24] では、知識健全性はもともと CWSS によって確立されている。具体的には、
+    challenge \(\mathbf{C}_0, \ldots, \mathbf{C}_{r\kappa}\) に対応する
+    \(r\kappa + 1\) 個の transcript が与えられれば抽出が可能であり、各 \(\mathbf{C}_i\)
+    は \(\mathbf{C}_0\) とちょうど \(i\) 番目の行でのみ異なる。前述のように、
+    我々の straight-line 変換はこの CWSS 構造を効率的に利用できない。代わりに、
+    [CMNW24] の多項式評価プロトコルが RSS を満たすことを示す。抽出における鍵は、
+    十分ランダムな challenge \(\mathbf{C}_0, \ldots, \mathbf{C}_K\) に対して、
+    ブロック行列 \([\mathbf{C}_0 \mid \mathbf{C}_1 \mid \cdots \mid \mathbf{C}_K]\)
+    が \(\mathbb{Z}\) 上で右逆元を持つこと、すなわち
+  </p>
+
+  \[
+    [\mathbf{C}_0 \mid \mathbf{C}_1 \mid \cdots \mid \mathbf{C}_K]\mathbf{H} = \mathbf{I}_{r\kappa}
+    \quad \text{for some } \mathbf{H} \in \mathbb{Z}^{K\cdot\kappa \times r\cdot\kappa}
+  \]
+
+  <p>
+    を論証することである。これを確立するため、我々は元々未知位数の群に対して
+    開発された Block ら [BHR+21] の手法を採用する。これにより、効率性を犠牲にして
+    challenge の座標ごとの構造に依存することを避けられる。具体的には、結果として
+    得られる証明システムは法 \(q = L \operatorname{poly}(n)\) を必要とし、これは
+    [CMNW24] で達成された \(q = \operatorname{poly}(L, \lambda)\) より大幅に大きい。
+    [CMNW24] の binary-matrix challenge 空間が [BHR+21] の手法を適用する上で
+    決定的に重要であることを強調しておく。したがってこの手法は、円分環上で定義された
+    [AFLN24, NS24] のような他の CWSS ベースプロトコルに直接拡張されない。
+    環上のランダムな短い行列が右逆元を持つかどうかを決定することは、興味深い
+    未解決問題として残っている。
+  </p>
+
+  <p>
+    <span class="lead">Random-Challenge Unique Response</span>
+    Rotem–Tessaro [RT25] の研究と我々の straight-line 変換の双方において、
+    対話型証明システムが random-challenge unique response (RUR) の性質を
+    満たすことに依拠する。非公式には、この性質は、効率的な敵対者が、同じ最初の
+    prover メッセージを共有するが独立に一様サンプルされた challenge に対する
+    response が異なる 2 つの受理 transcript を作れないことを主張する。
+  </p>
+
+  <p>
+    我々は、[CMNW24] の多項式評価プロトコルが SIS 仮定の下で RUR を満たすことを
+    証明する。commitment opening に対応する transcript の部分の計算的一意性は
+    commitment 方式の binding 性から比較的直接従うが、もっぱら多項式評価関係から
+    生じる成分の一意性を確立するのはより微妙であり、より入り組んだ巻き戻しに
+    基づく解析を要する。
+  </p>
+
+  <p>
+    <span class="lead">Zero-Knowledge</span>
+    我々は、[CMNW24] の構成に対する最初の（正直検証者に対する）zero-knowledge
+    多項式評価プロトコルを提示する。我々の手法は、まず、コミットされた多項式の
+    知識を証明するための Fiat–Shamir-with-aborts [Lyu12] の Σプロトコルを
+    設計することから始まる。次に、これを [CMNW24] の圧縮された opening proof と
+    組み合わせる。そこでは、第 3 の prover メッセージを明示的に公開する代わりに、
+    prover が対応する検証式を満たす値の知識を証明する。主要なアイデアを説明するため
+    （詳細は論文の full version を参照）、commitment の opening の知識を証明する
+    場合に限定する。\(y \leftarrow G^{-1}_{\mathrm{rand}}(u)\) を、
+    \(Gy = u\) で条件付けられたパラメータ \(\sigma &gt; 0\) の離散 Gaussian 分布から
+    \(y\) をサンプリングすることを表すものとする（これは [MP12] により効率的に
+    実装できる）。手短に言うと、prover は一様ランダムな masking vector
+    \(h \leftarrow \mathbb{Z}_q^L\) をサンプルし、補助的な openings \((y_j)_j\) を
+    次のように計算する。
+  </p>
+
+  \[
+    \begin{aligned}
+      y_l &amp;\leftarrow G^{-1}_{\mathrm{rand}}(h) \\
+      y_{l-1} &amp;\leftarrow G^{-1}_{\mathrm{rand}}((\mathbf{I}_{r^l\kappa} \otimes \mathbf{A}) \cdot y_l) \\
+      &amp;\vdots \\
+      y_0 &amp;\leftarrow G^{-1}_{\mathrm{rand}}((\mathbf{I}_{r\kappa} \otimes \mathbf{A}) \cdot y_1) \\
+      w &amp;:= (\mathbf{I}_\kappa \otimes \mathbf{A})y_0.
+    \end{aligned}
+    \tag{2}
+  \]
+
+  <p>
+    prover は \(w\) を検証者に送る。短い challenge \(c\) を受け取ると、prover は
+    \(0 \le j \le l\) に対する masked openings \(z_j := y_j + c \cdot s_j\) を返す。
+    これは commitment \(w + c \cdot t\) に対応する。witness に関する情報が漏れない
+    ことを保証するため、Boschini ら [BTT22] の generalized rejection sampling 法を
+    用いる。最後に、\((z_j)_j\) を明示的に送信する代わりに、prover は [CMNW24] の
+    opening proof を実行し、これにより簡潔性を達成する。
+  </p>
+
+  <h3 id="s1-3">1.3 未解決問題</h3>
+
+  <p>
+    我々の研究は、いくつかの興味深い未解決問題を導く。まず、我々の straight-line
+    知識健全性解析はランダムオラクルモデルへの古典的アクセスのみを仮定している。
+    ごく最近の研究 [MS26] は、Σプロトコルに対する元の Fischlin 変換 [Fis05] を
+    量子ランダムオラクルモデル (QROM) で解析している。本論文のような格子ベースの
+    応用の可能性も含め、この解析を多ラウンドプロトコルへ拡張するのは興味深い。
+    さらに、我々は現在、§4 の解析の一部で [RT25] と同様に古典的な巻き戻しを行って
+    いる。これは我々の方式の straight-line 抽出可能性と矛盾しない。量子巻き戻しを
+    扱えるよう解析を拡張することは今後の課題である。上記の QROM 解析と合わせれば、
+    我々の簡潔で straight-line 抽出可能な格子ベース NIZK の完全な耐量子解析に
+    つながるだろう。
+  </p>
+
+  <p>
+    また、§1.2 で議論したように、[RT25] の多ラウンド straight-line 変換を
+    簡潔な引数のための CW(P)SS 格子ベースプロトコルへ拡張するのは非常に
+    自明でないように思われる。もう一つの興味深い未解決問題は、CW(P)SS
+    プロトコルに特化した代替の簡潔 straight-line 変換を与えることである。
+    これにより、例えば straight-line な LaBRADOR [BS23] が可能になり、
+    効率的な耐量子 anonymous credentials、verifiable OPRFs、password
+    authenticated key exchange などに応用できるだろう。
+  </p>
+
+  <p>
+    我々の研究は、simulation extractability のような他の強い健全性概念を
+    扱っていない。先行研究 [GOP+22, DG23] は、多ラウンドプロトコルが
+    simulation extractability を達成する条件を特徴付けた。より最近では、
+    Faonio and Tong [FT26] が LaBRADOR 証明システム [BS23] が
+    simulation extractability を満たすことを示した。したがって、この目的のために
+    最近開発された道具を用いて、我々の方式も simulation extractability を
+    満たすかどうかを探ることは興味深い研究方向である。
+  </p>
+</section>
+
+<section id="s2">
+  <h2>2 準備（Preliminaries）</h2>
+
+  <p>
+    <span class="lead">記法</span>
+    正の整数 \(n\) に対して \([n]\) を集合 \(\{1, 2, \ldots, n\}\) と記す。
+    ベクトルは太字（例: \(\mathbf{c}\)）で書く。\(\lambda \in \mathbb{N}\) を
+    セキュリティパラメータとする（文脈から明らかな場合は \(\lambda\) の表記を
+    省略する）。\(\operatorname{negl}(n)\) と \(\operatorname{poly}(n)\) はそれぞれ
+    \(\lambda\) の無視できる関数と多項式関数を表す。有限集合 \(S\) に対して、
+    \(x \leftarrow S\) は \(x\) を \(S\) から一様ランダムにサンプルすることを表す
+    （別段の断りがない限り）。確率的アルゴリズムに対しては、
+    \(y \leftarrow \mathcal{A}(x)\) で \(\mathcal{A}\) の入力 \(x\) に対する
+    （ランダム化された）出力を表す。
+  </p>
+
+  <p>
+    同じ有限集合 \(\mathcal{X}\) 上の 2 つの分布 \(\mathcal{D}_X, \mathcal{D}_Y\)
+    に従う確率変数 \(X, Y\) に対して、統計的距離を
+  </p>
+
+  \[
+    \operatorname{SD}(X,Y) := \frac{1}{2}\sum_{x \in \mathcal{X}}
+    \left|\Pr_{X \sim \mathcal{D}_X}[X=x] - \Pr_{Y \sim \mathcal{D}_Y}[Y=x]\right|
+  \]
+
+  <p>
+    と記す。また、\(\mathcal{D}_X\) の下での \(X\) の min-entropy は
+  </p>
+
+  \[
+    H_\infty(X) := -\log_2\left(\max_{x \in \mathcal{X}}\Pr_{X \sim \mathcal{D}_X}[X=x]\right)
+  \]
+
+  <p>と定義される。</p>
+
+  <p>
+    <span class="lead">証明・引数システム</span>
+    関係 \(\mathcal{R} \subseteq \mathcal{X} \times \mathcal{W}\) と
+    \((x,w) \in \mathcal{R}\) に対して、\(x\) を statement、\(w\) を \(x\) の
+    witness と呼ぶ。\(s \ge 1\) に対して、関係 \(\mathcal{R}\) に関する
+    \((2s+1)\)-ラウンドの公開コイン証明・引数システムを、次の標準的な構造を持つ
+    ものとして考える。奇数番目のメッセージでは prover \(P\) が verifier \(V\) に
+    メッセージを送る。偶数番目のメッセージでは、\(V\) が challenge 集合から
+    一様ランダムに challenge をサンプルして \(P\) に送る。プロトコルに従い、
+    \(V\) は statement \(x\) とメッセージ列の transcript \(\tau\) に対して決定的な
+    検証関数 \(V(x,\tau) \to 0/1\) を適用する。\(V(x,\tau)=1\) のとき、
+    \(\tau\) は受理される（accepting）といい、\(V\) は受理する（accepts）と
+    いう（そうでなければ拒否する）。以下では、特別健全性と
+    （no-abort、統計的）正直検証者ゼロ知識の概念を定義する。
+  </p>
+
+  <div class="def" id="def1">
+    <p>
+      <span class="def-title">定義 1（Transcript の木 [RT25, Definition 1]）</span>
+      \(s \ge 1\)、\((n_1, \ldots, n_s) \in \mathbb{N}^s\) とし、
+      \((P,V)\) を \((2s+1)\)-ラウンドの公開コイン対話型知識引数とする。
+      ここで、\(m\) ラウンド目の verifier の challenge ベクトルは集合
+      \(\mathcal{C}_m = S_m^{l_m}\) から引き出される。
+      \(\mathcal{T} = (t_{i_1,\ldots,i_s})_{\forall m \in [s],\, i_m \in [n_m]}\)
+      を \((P,V)\) に対する \(N\) 個の transcript のベクトルとする。
+      任意の相異なる \((i_1,\ldots,i_s) \neq (i'_1,\ldots,i'_s) \in [n_1]\times\cdots\times[n_s]\)
+      に対して次を満たすとき、\(\mathcal{T}\) を
+      \((n_1,\ldots,n_s)\)-transcript 木と呼ぶ。
+    </p>
+    <ol>
+      <li>
+        \((a_1, \mathbf{c}_1, \ldots, \mathbf{c}_m, a_{m+1}) =
+        (a'_1, \mathbf{c}'_1, \ldots, \mathbf{c}'_m, a'_{m+1})\)、
+      </li>
+      <li>
+        \(\mathbf{c}_{m+1} \neq \mathbf{c}'_{m+1}\)。
+      </li>
+    </ol>
+    <p>
+      ここで
+      \(t_{i_1,\ldots,i_s} = (a_1, \mathbf{c}_1, \ldots, a_s, \mathbf{c}_s, a_{s+1})\)、
+      \(t_{i'_1,\ldots,i'_s} = (a'_1, \mathbf{c}'_1, \ldots, a'_s, \mathbf{c}'_s, a'_{s+1})\)
+      であり、\(m \in \{0, \ldots, s-1\}\) は
+      \((i_1,\ldots,i_m) = (i'_1,\ldots,i'_m)\) となる最大の添字である。
+      \(\mathcal{T}\) のすべての transcript が受理されるとき、\(\mathcal{T}\) は
+      accepting であるという。
+    </p>
+  </div>
+
+  <div class="def" id="def2">
+    <p>
+      <span class="def-title">定義 2（特別健全性 [AFK22], [RT25, Definition 2]）</span>
+      \(s \ge 1\)、\(n_1, \ldots, n_s \in \mathbb{N}\) とし、
+      \((P,V)\) を関係 \(\mathcal{R}\) に対する \((2s+1)\)-ラウンドの公開コイン引数
+      とする。statement \(x\) と \((n_1,\ldots,n_s)\)-accepting transcript 木
+      \(\mathcal{T}\) を入力として、\((x,w) \in \mathcal{R}\) を満たす witness \(w\)
+      を出力する決定的多項式時間アルゴリズム \(E\) が存在するとき、
+      \((P,V)\) は \((n_1,\ldots,n_s)\)-特別健全性を満たすという。
+    </p>
+  </div>
+
+  <div class="def" id="def3">
+    <p>
+      <span class="def-title">定義 3（No-Abort 統計的正直検証者ゼロ知識 (naHVZK)、[DFPS23, Definition 3] を改変）</span>
+      \((P,V)\) を関係
+      \(\mathcal{R} \subseteq \mathcal{X} \times \mathcal{W}\) に対する
+      \((2s+1)\)-ラウンドの公開コイン引数とする。
+      \(x \in \mathcal{X}\) が与えられたとき proof transcript \(\tau\) を出力する
+      多項式時間アルゴリズム \(S\)（simulator と呼ばれる）が存在し、
+      \(P\) が中断しないことを条件に \(P\) と \(V\) の間で正直に生成された
+      transcript \(\tau\) との分布の統計的距離が高々無視できる量
+      \(\varepsilon_{(P,V)}^{\mathrm{na\text{-}hvzk}}\) であるとき、
+      (naHVZK) を満たすという。
+    </p>
+  </div>
+
+  <p>
+    また、[RT25] に従い、ランダムオラクルモデル (ROM) において straight-line
+    抽出可能性を持つ（簡潔な）非対話引数を定義する。ここで prover \(P\) と
+    verifier \(V\) はともにランダムオラクル \(\mathcal{O}\) にアクセスできる。
+    非対話ランダムオラクル引数は、完全性、（straight-line）知識健全性、
+    ゼロ知識の標準的な概念を満たすことを要求する。
+  </p>
+
+  <div class="def" id="def4">
+    <p>
+      <span class="def-title">定義 4（完全性 [RT25, Definition 3]）</span>
+      \((P,V)\) を関係 \(\mathcal{R}\) に対する（ROM における）非対話引数とする。
+      次のとき \((P,V)\) は完全（complete）であるという。
+    </p>
+    \[
+      \Pr[V^{\mathcal{O}}(x,\pi)=1 \mid \pi \leftarrow
+      P^{\mathcal{O}}(x,w)] \ge 1 - \operatorname{negl}(n),
+    \]
+    <p>
+      ここで確率は \(P\) のランダム性とオラクル \(\mathcal{O}\) のランダムな選択に
+      ついて取る。さらに、proof \(\pi\) のサイズが witness \(w\) のサイズに対して
+      sublinear であるとき、\((P,V)\) を簡潔な引数（succinct argument）と呼ぶ。
+    </p>
+  </div>
+
+  <div class="def" id="def5">
+    <p>
+      <span class="def-title">定義 5（(Straight-line) 知識健全性<sup class="fn">3</sup> [RT25, Definition 4]）</span>
+      \((P,V)\) を関係
+      \(\mathcal{R} \subseteq \mathcal{X} \times \mathcal{W}\) に対する
+      非対話ランダムオラクル引数とする。任意の \(x \in \mathcal{X}\) と任意の
+      （潜在的に悪意ある）prover \(P^*\) に対して、次を満たすアルゴリズム \(E\)
+      が存在するとき、\((P,V)\) は知識健全（knowledge sound）であるという。
+    </p>
+    \[
+      \Pr\left[(x, E^{P^*}(x)) \in \mathcal{R}\right]
+      \ge \varepsilon_{P^*}(x) - \operatorname{negl}(n),
+    \]
+    <p>
+      ここで \(\varepsilon_{P^*}(x) =
+      \Pr[V^{\mathcal{O}}(x,\pi)=1 \mid \pi \leftarrow (P^*)^{\mathcal{O}}(x)]\)
+      である。\(E\) は \(\lambda\)、\(x\) のサイズ、\(P^*\) によるランダムオラクル
+      クエリ数に対して多項式時間で動く。さらに、\(E\) が \(P^*\) を 1 回だけ
+      呼び出すとき、\(E\) を straight-line 抽出器と呼ぶ（表記 \(E^{P^*}(x)\) は、
+      \(E\) が \(P^*\) をブラックボックスとして呼び出し、\(P^*\) に対して
+      オラクル \(\mathcal{O}\) をシミュレートすることを意味する）。
+    </p>
+  </div>
+
+  <div class="def" id="def6">
+    <p>
+      <span class="def-title">定義 6（ゼロ知識 [BCS16]）</span>
+      \((P,V)\) を関係 \(\mathcal{R}\) に対する非対話ランダムオラクル引数とする。
+      任意の \((x,w) \in \mathcal{R}\) と識別器 \(D\) に対して、
+    </p>
+    \[
+      \left|\Pr[D^{\mathcal{O}}(\pi)=1 \mid \pi \leftarrow
+      P^{\mathcal{O}}(x,w)] -
+      \Pr[D^{\mathcal{O}(\mu)}(\pi)=1 \mid (\pi,\mu) \leftarrow
+      S^{\mathcal{O}}(x)]\right| \le \operatorname{negl}(n)
+    \]
+    <p>
+      を満たす確率的多項式時間 simulator \(S\) が存在するとき、
+      \((P,V)\) はゼロ知識であるという。ここで \(\mathcal{O}(\mu)\) は、
+      入力 \(p\) に対して \(\mu\) が \(p\) 上で定義されていれば \(\mu(p)\) を返し、
+      そうでなければ \(\mathcal{O}(p)\) を返す関数である。
+    </p>
+  </div>
+
+  <p>
+    <span class="lead">Transcript 木（再訪）</span>
+    [RT25] の transcript 木に関する組合せ補題を思い出す。これは後続の
+    我々の方式の straight-line 知識健全性解析（すなわち定理 1）で用いられる。
+  </p>
+
+  <div class="def" id="def7">
+    <p>
+      <span class="def-title">定義 7（[RT25, Definition 6]）</span>
+      \(s \in \mathbb{N}\)、\(n_1, \ldots, n_s \in \mathbb{N}\) を整数とする。
+      各 \(i \in \{0,\ldots,s-1\}\) について深さ \(i\) の各ノードが \(n_{i+1}\) 個の
+      子を持つとき、木 \(T\) は \((n_1,\ldots,n_s)\)-完全であるという。
+    </p>
+  </div>
+
+  <div class="def" id="def8">
+    <p>
+      <span class="def-title">定義 8（[RT25, Definition 7]）</span>
+      \(s \in \mathbb{N}\)、\(k_1, \ldots, k_s \in \mathbb{N}\) を整数とする。
+      各 \(i \in \{0,\ldots,s-1\}\) について深さ \(i\) の各ノードが高々
+      \(k_{i+1}\) 個の子を持つとき、木 \(T\) は
+      \((k_1,\ldots,k_s)\)-有界であるという。
+    </p>
+  </div>
+
+  <div class="lem" id="lemma1">
+    <p>
+      <span class="lem-title">補題 1（[RT25, Lemma 2]）</span>
+      \(s \in \mathbb{N}\)、\(n_1,\ldots,n_s \ge 2\)、並びに各 \(i \in [s]\) に
+      対して \(k_i \ge n_i\) を満たす整数 \(k_1,\ldots,k_s\) とする。
+      \((k_1,\ldots,k_s)\)-有界な木 \(T\) が
+      \((n_1,\ldots,n_s)\)-完全な部分木を含まないなら、\(T\) の葉の数は高々
+      \(\phi(n_1,\ldots,n_s,k_1,\ldots,k_s)\) である。ここで
+    </p>
+    \[
+      \phi(n_1,\ldots,n_s,k_1,\ldots,k_s)
+      = \sum_{i=1}^{s}(n_i-1) \cdot
+        \prod_{j=i+1}^{s} k_j \cdot
+        \prod_{h=1}^{i-1}(k_h - n_h + 1).
+    \]
+    <p>
+      特に、あるパラメータ \(c\) に対して各 \(k_i = c \cdot n_i\) のとき、
+      \(\phi(n_1,\ldots,n_s,k_1,\ldots,k_s) = \dfrac{K \cdot s}{c}\) である。
+      ここで \(K = \prod_{i=1}^{s} k_i\) である。
+    </p>
+  </div>
+
+  <h3 id="s2-1">2.1 格子背景</h3>
+
+  <p>
+    \(q\) を素数とし、\(\mathbb{Z}_q\) を法 \(q\) の整数環とする。
+    \(\mathbb{Z}_q\) 上のベクトル（それぞれ行列）は太字小文字（それぞれ大文字）で
+    書く。例: \(\mathbf{f}\)（それぞれ \(\mathbf{A}\)）。無限大ノルム
+    \(\|\cdot\|_\infty\) はベクトルまたは行列の絶対値最大の係数に等しい。
+    ベクトル \(\mathbf{x} = (x_1,\ldots,x_n)\) の \(\ell_2\)-ノルムは
+    \(\|\mathbf{x}\|_2 := \sqrt{\sum_{i=1}^{n} x_i^2}\) と定義される。
+    曖昧さがない場合、\(\|\cdot\|_\infty\) の代わりに \(\|\cdot\|\) と書く。
+    正の整数 \(\tau \ge 1\) に対して、集合
+    \(U_\tau := \{-\tau, -\tau+1, \ldots, -1, 0, 1, \ldots, \tau\}\)
+    を定義する。
+  </p>
+
+  <p>
+    <span class="lead">分解（Decomposition）</span>
+    \(m \ge 1\) に対して、\(\alpha := \lceil \log q \rceil\) とし、gadget 行列
+  </p>
+
+  \[
+    \mathbf{G}_m := \mathbf{I}_m \otimes
+    \begin{bmatrix} 1 &amp; 2 &amp; 4 &amp; \cdots &amp; 2^{\alpha-1} \end{bmatrix}
+  \]
+
+  <p>
+    を定義する。ここで \(\mathbf{I}_m \in \mathbb{Z}_q^{m \times m}\) は単位行列である。
+    文脈から明らかな場合、添字 \(m\) を省略する。また、入力ベクトルの各成分を
+    binary 分解する標準的な分解関数
+    \(\mathbf{G}^{-1}: \mathbb{Z}_q^m \to \mathbb{Z}_q^{\alpha \cdot m}\)
+    を定義する。このとき任意のベクトル
+    \(\mathbf{x} \in \mathbb{Z}_q^m\) に対して
+    \(\|\mathbf{G}^{-1}(\mathbf{x})\|_\infty \le 1\) かつ
+    \(\mathbf{G}(\mathbf{G}^{-1}(\mathbf{x})) = \mathbf{x}\) である。
+  </p>
+
+  <p>
+    <span class="lead">格子仮定（Lattice Assumptions）</span>
+    無限大ノルムに関する標準的な格子仮定 Short Integer Solution (SIS) [Ajt96]
+    を思い出す。
+  </p>
+
+  <div class="def" id="def9">
+    <p>
+      <span class="def-title">定義 9（\(\mathrm{SIS}_{q,n,m,\beta}\)）</span>
+      \(q, n, m, \beta \in \mathbb{N}\) とする。アルゴリズム \(\mathcal{A}\) が
+      \(\mathrm{SIS}_{q,n,m,\beta}\) を解く優位性 \(\epsilon\) を持つとは、
+    </p>
+    \[
+      \Pr\left[\mathbf{A}\mathbf{z} = \mathbf{0}
+      \;\land\; 0 &lt; \|\mathbf{z}\|_\infty \le \beta
+      \;\middle|\; \mathbf{A} \leftarrow \mathbb{Z}_q^{n \times m},
+      \mathbf{z} \leftarrow \mathcal{A}(\mathbf{A})\right] \ge \epsilon
+    \]
+    <p>
+      を満たすことである。すべての PPT アルゴリズム \(\mathcal{A}\) に対して
+      \(\mathrm{SIS}_{q,n,m,\beta}\) を解く優位性が無視できるとき、
+      \(\mathrm{SIS}_{q,n,m,\beta}\) 仮定が成り立つという。
+    </p>
+  </div>
+</section>
+
+<section id="s3">
+  <h2>3 多ラウンド Fischlin 変換</h2>
+
+  <p>
+    本節では、Fischlin 変換 [Fis05] の変種を説明する。これは多ラウンド対話型
+    プロトコルを、ランダムオラクルモデルにおいて straight-line 抽出可能性を持つ
+    非対話の簡潔な引数へコンパイルする。これは [RT25] の一般化 Fischlin 変換の
+    わずかな変種と見なせる。まず、§4 の格子ベース応用に関係する、
+    <span class="em">random-challenge special soundness</span> (RSS) と呼ばれる
+    我々の新しい特別健全性の変種を説明する。次に、変換が完全性、straight-line
+    知識健全性、ゼロ知識を達成することに関する一般的な解析を与える。
+  </p>
+
+  <h3 id="s3-1">3.1 Random-Challenge Special Soundness</h3>
+
+  <p>
+    標準的な多ラウンド特別健全性の概念（定義 2 参照）は、時に「強すぎる」ことがある。
+    特に格子ベースの簡潔引数の文脈ではそうである。例えば [AAB+24] が示すように、
+    （対話型の）LaBRADOR プロトコル [BS23] は特別健全性を満たさず、代わりに
+    coordinate-wise predicate special soundness (CWPSS) と呼ばれる別の概念を
+    満たす。
+  </p>
+
+  <p>
+    CW(P)SS プロトコルを straight-line 抽出可能にする challenge に関する
+    §1.2 の我々の観察に従い、本論文ではそのような特別健全性概念の
+    coordinate-wise な変種は考えない。代わりに、(i) 我々の straight-line 変換と
+    両立し（すぐ後に示す）、(ii) §4 で考える [CMNW24] の格子ベース多項式
+    コミットメントによって達成される新しい概念を導入する。以下でその概念を
+    定義する。
+  </p>
+
+  <div class="def" id="def10">
+    <p>
+      <span class="def-title">定義 10（Random-Challenge Special Soundness (RSS)）</span>
+      \(s \ge 1\)、\(n_1,\ldots,n_s \in \mathbb{N}\) とし、\((P,V)\) を関係
+      \(\mathcal{R} \subseteq \mathcal{X} \times \mathcal{W}\) に対する
+      \((2s+1)\)-ラウンドの公開コイン引数システムとする。
+      ここで、\(m\) ラウンド目の verifier の challenge ベクトルは集合
+      \(\mathcal{C}_m = S_m^{l_m}\) から引き出される。
+      決定的多項式時間アルゴリズム \(E\) が存在し、以下の確率
+      \(\varepsilon_{E,(P,V)}^{\mathrm{rss}}\) が無視できるとき、
+      \((P,V)\) は \((n_1,\ldots,n_s)\)-random-challenge special soundness を
+      満たす。
+    </p>
+    \[
+      \varepsilon_{E,(P,V)}^{\mathrm{rss}} :=
+      \Pr_{\substack{\forall (i_1,\ldots,i_s) \in [n_1]\times\cdots\times[n_s] \\
+      \mathbf{c}_1^{(i_1)} \leftarrow \$ \mathcal{C}_1,\ldots,
+      \mathbf{c}_s^{(i_1,\ldots,i_s)} \leftarrow \$ \mathcal{C}_s}}
+      \left[
+      \begin{gathered}
+        \exists x \in \mathcal{X},\;
+        (n_1,\ldots,n_s)\text{-accepting tree of transcripts} \\
+        \mathcal{T} = (t_{i_1,\ldots,i_s})_{\forall m \in [s],\, i_m \in [n_m]}
+        \text{ with each} \\
+        t_{i_1,\ldots,i_s} = (a_1, \mathbf{c}_1^{(i_1)}, \ldots,
+        \mathbf{c}_s^{(i_1,\ldots,i_s)}, a_{s+1}) \text{ such that} \\
+        w \leftarrow E(x,\mathcal{T}) \;\land\; (x,w) \notin \mathcal{R}
+      \end{gathered}
+      \right].
+    \]
+  </div>
+
+  <h3 id="s3-2">3.2 Random-Challenge Unique Responses</h3>
+
+  <p>
+    変換を説明する前に、[RT25] におけるランダム challenge に関する関連概念、
+    すなわち <span class="em">random-challenge unique responses</span> (RUR) を
+    思い出す。[RT25] で観察されているように、より強い一意応答の概念
+    （例えば [Fis05] の quasi-unique responses）は多くの多ラウンドプロトコルで
+    満たされない。幸いにも、上記の RSS 概念と同様、緩和された RUR 概念は
+    多ラウンド Fischlin 変換と §4 の格子ベース方式の双方と両立する。
+  </p>
+
+  <div class="def" id="def11">
+    <p>
+      <span class="def-title">定義 11（[RT25, Definition 5]）</span>
+      \((P,V)\) を \((2s+1)\)-ラウンドの対話型引数システムとし、
+      \(m\) ラウンド目の verifier の challenge ベクトルは集合
+      \(\mathcal{C}_m = S_m^{l_m}\) から引き出されるものとする。
+      すべての確率的多項式時間アルゴリズム \(\mathcal{A}\) に対して
+    </p>
+    \[
+      \operatorname{Adv}_{\mathcal{A},(P,V)}^{\mathrm{rur}} :=
+      \Pr[\mathbf{RUR}_{(P,V)}^{\mathcal{A}} = 1] \le \operatorname{negl}
+    \]
+    <p>
+      が成り立つとき、\((P,V)\) は random-challenge unique responses を
+      満たす。ここで \(\mathcal{A}\) と \((P,V)\) の間の RUR セキュリティゲームは
+      図 1 で定義され、上の確率は \(\mathcal{A}\) のランダム性とゲーム内の
+      ランダムな選択について取る。
+    </p>
+  </div>
+
+  <div class="protocol" id="fig1">
+    <div class="protocol-title">ゲーム \(\mathbf{RUR}_{(P,V)}^{\mathcal{A}}\)</div>
+    <div class="protocol-body">
+      <ol>
+        <li>\(\mathcal{T}_{\mathrm{partial}}, \mathcal{T}_{\mathrm{complete}}, \mathcal{L} := \emptyset\)</li>
+        <li>\((x, \mathrm{state}) \leftarrow \mathcal{A}(1^\lambda)\)</li>
+        <li>\((\tau^{(0)}, \tau^{(1)}) \leftarrow \mathcal{A}^{\mathrm{Ver}(\cdot)}(\mathrm{state})\)</li>
+        <li>もし \(\{\tau^{(0)}, \tau^{(1)}\} \not\subseteq \mathcal{T}_{\mathrm{complete}}\) なら 0 を返す。</li>
+        <li>\(\tau^{(b)}\) を \((a_1^{(b)}, \mathbf{c}_1^{(b)}, \ldots, a_s^{(b)}, \mathbf{c}_s^{(b)}, a_{s+1}^{(b)})\) とパースする（\(b \in \{0,1\}\)）。</li>
+        <li>\((a_1^{(0)}, \ldots, \mathbf{c}_m^{(0)}) = (a_1^{(1)}, \ldots, \mathbf{c}_m^{(1)})\) となる最大の添字 \(m \ge 1\) を求める。
+          <ul><li>そのような添字が存在しなければ 0 を返す。</li></ul>
+        </li>
+        <li>もし \(a_{m+1}^{(0)} \neq a_{m+1}^{(1)}\) なら 1 を返す。そうでなければ 0 を返す。</li>
+      </ol>
+      <div class="protocol" style="margin:.8rem 0 0;">
+        <div class="protocol-title">オラクル \(\mathrm{Ver}(\tau, a_{m+1})\)</div>
+        <div class="protocol-body">
+          <ol>
+            <li>もし \(\tau \neq \varepsilon\) かつ \(\tau \notin \mathcal{T}_{\mathrm{partial}}\) なら \(\perp\) を返す。</li>
+            <li>\(\tau\) を \((a_1, \mathbf{c}_1, \ldots, a_m, \mathbf{c}_m)\) とパースする。</li>
+            <li>もし \(m=s\) かつ
+              \(V(x, a_1, \mathbf{c}_1, \ldots, a_s, \mathbf{c}_s, a_{s+1})=1\) なら:
+              <ol>
+                <li>\(\mathcal{T}_{\mathrm{complete}} := \mathcal{T}_{\mathrm{complete}} \cup \{(\tau, a_{s+1})\}\)</li>
+                <li>\(\perp\) を返す。</li>
+              </ol>
+            </li>
+            <li>そうでなければ:
+              <ol>
+                <li>\(\mathbf{c}_{m+1} \leftarrow \$ \mathcal{C}_{m+1}\)</li>
+                <li>\(\mathcal{T}_{\mathrm{partial}} := \mathcal{T}_{\mathrm{partial}} \cup \{(\tau, a_{m+1}, \mathbf{c}_{m+1})\}\)</li>
+                <li>\(\mathbf{c}_{m+1}\) を返す。</li>
+              </ol>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="figcaption">
+    <b>図 1</b>
+    \((2s+1)\)-ラウンド対話型引数 \((P,V)\) と敵対者 \(\mathcal{A}\) に対する
+    random-challenge unique response (RUR) セキュリティゲーム。
+  </p>
+
+  <h3 id="s3-3">3.3 変換（The Transform）</h3>
+
+  <p>
+    \((P,V)\) を関係
+    \(\mathcal{R} \subseteq \mathcal{X} \times \mathcal{W}\) に対する
+    \((2s+1)\)-ラウンドの公開コイン対話型引数システムとし、
+    \(m\) ラウンド目の verifier の challenge ベクトルは集合
+    \(\mathcal{C}_m = S_m^{l_m}\) から引き出されるものとする。
+    \((P,V)\) が \(\mathbf{n} = (n_1,\ldots,n_s) \in \mathbb{N}^s\) に対する
+    n-random-challenge special soundness（定義 2 参照）を満たすとする。
+  </p>
+
+  <p>
+    \(\mathcal{T}\) を \((P,V)\) の transcript の空間、\(\mathcal{A}_1\) を
+    プロトコルにおける \(P\) の最初のメッセージの空間とする。また、
+    \(\mathcal{T}_m\) を \((P,V)\) の \(m\) 番目の prover メッセージまでの
+    transcript の集合とする。我々の変換は整数
+    \(c \in \mathbb{N}\)、\(\ell \in \mathbb{N}\)、\(t \in \mathbb{N}\) で
+    パラメータ化され、すべての \(m \in [s]\) に対して整数
+    \(k_m := c \cdot n_m\) を定義する（この定義の動機は後ほどの知識健全性解析で
+    明らかになる）。変換はまた、次の入力・出力空間を持つハッシュ関数
+    \(H, F_1, \ldots, F_s\) を用いる。
+  </p>
+
+  \[
+    H : \mathcal{A}_1^t \times [t] \times \mathcal{X} \times \mathcal{T}
+        \times [k_1] \times \cdots \times [k_s] \to \{0,1\}^\ell,
+  \]
+  \[
+    F_m : \mathcal{X} \times \mathcal{T}_m \times [k_1] \times \cdots \times [k_m]
+          \to \mathcal{C}_m.
+  \]
+
+  <p>
+    変換を定義するため、次の補助関数を用いる。まず、ベクトル
+    \(\mathbf{k} = (k_1,\ldots,k_s) \in \mathbb{N}^s\) に対して、
+    [RT25] と同一に関数 \(\mathrm{increment}_{\mathbf{k}}\) を定義する。
+    すなわち、\(\mathrm{increment}_{\mathbf{k}}\) は入力
+    \(\mathbf{j} \in \mathbb{N}^s\) を受け取り、各 \(m \in [s]\) に対して出力の
+    \(m\) 番目の成分が \(k_m\) を超えない条件下で、辞書順で次のベクトルへ
+    インクリメントする。形式的には、入力
+    \(\mathbf{j} = (j_1,\ldots,j_s) \in [k_1]\times\cdots\times[k_s]\) に対して、
+    \(\mathrm{increment}_{\mathbf{k}}\) は次を行う。
+  </p>
+  <ol>
+    <li>\(j_m &lt; k_m\) となる最後の位置 \(m \in [s]\) を見つける。
+      そのような位置が存在しなければ \(\perp\) を返す。</li>
+    <li>\(\mathbf{j}' = (j_1,\ldots,j_{m-1}, j_m+1, 1,\ldots,1)\) を返す。</li>
+  </ol>
+
+  <p>
+    さらに [RT25] と同様に、次の省略記法を使う。
+    「\(P\) を入力 \((x,w)\)、challenge 添字 \((j_1,\ldots,j_s)\)、乱数 \(r\)
+    で呼び出して proof \(\pi\) を得る」とは、以下の手順で \(\pi\) が得られることを
+    意味する（ここで、\(m\) ラウンド目の challenge ベクトルはハッシュ関数
+    \(F_m\) を用いて "Fiat-Shamir" 的に決定的に生成される）。
+  </p>
+  <ol>
+    <li>\(P\) を乱数 \(r\)、入力 \((x,w)\) で実行し、最初のメッセージ \(a_1\) を得る。
+      \(\tau := a_1\) と置く。</li>
+    <li>\(m = 1, \ldots, s\) に対して:
+      <ol>
+        <li>\(\tilde{\mathbf{c}}_m \leftarrow F_m(x, \tau, j_1, \ldots, j_m)\) と置く。</li>
+        <li>\(P\) を乱数 \(r\)、入力 \((x,w)\)、部分 transcript \(\tau\) で実行し、
+          次の prover メッセージ \(a_{m+1}\) を得る。</li>
+        <li>\(\tau := (\tau, \tilde{\mathbf{c}}_m, a_{m+1})\) と置く。</li>
+      </ol>
+    </li>
+    <li>\(\tau\) を出力する。</li>
+  </ol>
+
+  <p>
+    （簡潔な）\((P,V)\) に適用されたときの（簡潔な）非対話引数
+    \((P_{\mathrm{ni}}, V_{\mathrm{ni}})\) を生成する最終的な変換を図 2 に示す。
+  </p>
+
+  <div class="protocol" id="fig2">
+    <div class="protocol-title">非対話 prover \(P_{\mathrm{ni}}\)</div>
+    <div class="protocol-body">
+      <ol>
+        <li>
+          \(P\) の \(t\) 回の実行分のランダムコイン
+          \(r_1, \ldots, r_t \leftarrow \$ \{0,1\}^{\rho}\) をサンプルする。
+        </li>
+        <li>
+          \(i = 1, \ldots, t\) に対して、\(P\) を入力 \((x,w)\) とランダム性 \(r_i\)
+          で呼び出して最初のメッセージ \(a_{1,i}\) を得る。ここで
+          \(\mathbf{a}_1 := (a_{1,1}, \ldots, a_{1,t})\) と置く。
+        </li>
+        <li>
+          \(i = 1, \ldots, t\) に対して:
+          <ol>
+            <li>\(\mathbf{j}_i := (1,\ldots,1) \in \mathbb{N}^s\) と
+              \(\mathrm{flag}_i := \mathrm{false}\) を初期化する。</li>
+            <li>\(\mathrm{flag}_i = \mathrm{false}\) の間、次を繰り返す:
+              <ol>
+                <li>\(P\) を \((x,w)\)、challenge 添字 \(\mathbf{j}_i\)、ランダム性
+                  \(r_i\) で呼び出し、proof \(\pi_i\) を得る。</li>
+                <li>もし \(H(\mathbf{a}_1, i, x, \pi_i, \boxed{\mathbf{j}_i}) = 0^{\ell}\)
+                  なら \(\mathrm{flag}_i := \mathrm{true}\) と置く。そうでなければ
+                  \(\mathbf{j}_i := \mathrm{increment}_{\mathbf{k}}(\mathbf{j}_i)\) と
+                  する。</li>
+                <li>もし \(\mathbf{j}_i = \perp\) なら \(\perp\) を出力して中断する。</li>
+              </ol>
+            </li>
+          </ol>
+        </li>
+        <li>
+          \(\pi := (\pi_1, \ldots, \pi_t, \mathbf{j}_1, \ldots, \mathbf{j}_t)\)
+          を出力する。
+        </li>
+      </ol>
+    </div>
+    <div class="protocol-title">非対話 verifier \(V_{\mathrm{ni}}\)</div>
+    <div class="protocol-body">
+      <ol>
+        <li>
+          \(\pi\) を \((\pi_1,\ldots,\pi_t,\mathbf{j}_1,\ldots,\mathbf{j}_t)\) とパースし、
+          \(\pi_i\) を
+          \((a_{1,i},\mathbf{c}_{1,i},\ldots,a_{s,i},\mathbf{c}_{s,i},a_{s+1,i})\)
+          とパースし、\(\mathbf{j}_i\) を
+          \((j_{1,i},\ldots,j_{s,i})\) とパースする。
+          \(\mathbf{a}_1 := (a_{1,1},\ldots,a_{1,t})\) と置く。
+        </li>
+        <li>
+          \(i = 1, \ldots, t\) に対して:
+          <ol>
+            <li>\(m = 1, \ldots, s\) に対して:
+              <ol>
+                <li>もし \(j_{m,i} &gt; k_m\) なら 0 を出力して終了する。</li>
+                <li>
+                  \(\hat{\mathbf{c}} := F_m(x, (a_{1,i},\mathbf{c}_{1,i},\ldots,a_{m,i}),
+                  \boxed{j_{1,i},\ldots,j_{m,i}})\) と置く。
+                </li>
+                <li>もし \(\hat{\mathbf{c}} \neq \mathbf{c}_{m,i}\) なら 0 を出力して
+                  終了する。</li>
+              </ol>
+            </li>
+            <li>もし \(V(x,\pi_i) = 0\) なら 0 を出力して終了する。</li>
+            <li>もし \(H(\mathbf{a}_1, i, x, \pi_i, \boxed{\mathbf{j}_i})
+              \neq 0^{\ell}\) なら 0 を出力して終了する。</li>
+          </ol>
+        </li>
+        <li>1 を出力する。</li>
+      </ol>
+    </div>
+  </div>
+  <p class="figcaption">
+    <b>図 2</b>
+    \(\mathbf{n}\)-special sound（かつ \(\mathbf{n}\)-random-challenge special sound）
+    な \((2s+1)\)-ラウンドプロトコル \((P,V)\) に我々の変換を適用して得られる
+    非対話引数 \((P_{\mathrm{ni}},V_{\mathrm{ni}})\)。\(\rho\) は \(P\) が用いる
+    ランダムコイン数を表す。また枠付きコードは、我々の変換と [RT25] の変換の違いを
+    表す。
+  </p>
+
+  <div class="remark" id="remark1">
+    <p>
+      <span class="remark-title">注記 1</span>
+      我々の変換は [RT25] の一般化 Fischlin 変換のわずかな変種であり、その違いは
+      図 2 で強調されている。これらの変更、すなわち challenge 添字 \(j_i\) に
+      関連する追加のハッシュ入力を導入する主な理由は、結果として得られる簡潔な
+      proof サイズに一切影響を与えずに、解析を単純化するためである。例えば、
+      我々の知識健全性解析（定理 1）で見るように、straight-line 抽出器は
+      （有界な）transcript 木を構成する際の「取っ手」として
+      \(j_i\) ハッシュ入力を用いる。さらに、これらは RSS 性質へのより単純な
+      還元（補題 5）を可能にし、ランダムオラクル \(H\) のプログラミングに関する
+      ゼロ知識シミュレーション議論も単純化する。
+    </p>
+  </div>
+
+  <p>
+    ここで、我々の変換を多ラウンド random-challenge special sound プロトコル
+    \((P,V)\) に適用して得られる非対話ランダムオラクル引数
+    \((P_{\mathrm{ni}}, V_{\mathrm{ni}})\) が、ROM において straight-line
+    （すなわち巻き戻しなしの）抽出器について知識健全であることを証明する
+    （full version では \((P_{\mathrm{ni}}, V_{\mathrm{ni}})\) の完全性と
+    ゼロ知識も正式に証明する）。
+  </p>
+
+  <div class="thm" id="thm1">
+    <p>
+      <span class="thm-title">定理 1</span>
+      \((P,V)\) を関係
+      \(\mathcal{R} \subseteq \mathcal{X} \times \mathcal{W}\) に対する
+      \((2s+1)\)-ラウンド引数システムとする。\((P,V)\) が抽出器 \(E'\) に対して
+      \(\mathbf{n} = (n_1,\ldots,n_s) \in \mathbb{N}^s\) で
+      n-random-challenge special sound であると仮定する。
+      \((P_{\mathrm{ni}}, V_{\mathrm{ni}})\) を、§3.3 の変換を \((P,V)\) に
+      適用して得られる非対話ランダムオラクル引数とし、ハッシュ関数
+      \(H, F_1, \ldots, F_s\) は（古典的）ランダムオラクルとしてモデル化される
+      ものとする。このとき、多項式時間の straight-line 抽出器 \(E\) が存在し、
+      任意の \(x \in \mathcal{X}\) と任意の多項式時間アルゴリズム \(P^*\) に
+      対して、多項式時間アルゴリズム \(A, B\) が存在して次が成り立つ。
+    </p>
+    \[
+      \begin{gathered}
+        \Pr[(x, E^{P^*}(x)) \in \mathcal{R}]
+        \ge \varepsilon_{P^*}(x)
+        - \operatorname{Adv}_{\mathcal{A},(P,V)}^{\mathrm{rur}}
+        - \varepsilon_{E',(P,V)}^{\mathrm{rss}} \\
+        - Q \cdot (2^{-\ell} \cdot L)^t
+        - Q \cdot t \cdot
+          \sum_{m=1}^{s} \frac{\binom{k_m}{2}}{|S_m|^{l_m}}
+          \cdot \prod_{\tilde{m}=1}^{m-1} k_{\tilde{m}}.
+      \end{gathered}
+    \]
+    <p>
+      ここで
+      \(\varepsilon_{P^*}(x) = \Pr[V_{\mathrm{ni}}^{\mathcal{O}}(x,\pi^*)=1 :
+      \pi^* \leftarrow (P^*)^{\mathcal{O}}(x)]\)
+      であり、\(\mathcal{O}\) はランダムオラクル \(H\) と
+      \(F_1,\ldots,F_s\) の集合である。\(Q\) は \(P^*\) が \(\mathcal{O}\) の
+      ランダムオラクルに行うクエリの最大数であり、
+      \(L = \sum_{i=1}^{s}(n_i-1)\cdot
+      \prod_{j=i+1}^{s} k_j \cdot
+      \prod_{h=1}^{i-1}(k_h - n_h + 1)\) である。
+    </p>
+  </div>
+
+  <div class="proof" id="proof-thm1">
+    <p>
+      <span class="proof-title">証明.</span>
+      [RT25] で取られた straight-line 知識健全性の証明方針に従う。ただし本証明は、
+      抽出戦略を明示すること、および抽出された木の中での challenge の衝突のような
+      境界ケースを扱う点で、より厳密である。より重要な点として、標準的な特別健全性の
+      代わりに、抽出には random-challenge special soundness の性質を用いる。
+    </p>
+    <p>
+      \(\pi^* := (\pi_1^*, \ldots, \pi_t^*, \mathbf{j}_1^*, \ldots, \mathbf{j}_t^*)\)
+      を、成功した prover \(P^*\) が、ある固定された \(x \in \mathcal{X}\) に対して
+      出力した有効な proof とし、\(P^*\) は \(\mathcal{O}\) 内の古典的ランダムオラクル
+      への合計クエリ数が高々 \(Q\) であるとする。一般性を失わずに、我々は次の 3 つの
+      仮定を置く<sup class="fn">4</sup>。
+    </p>
+    <ol>
+      <li>
+        \(P^*\) は、すべての \(i \in [t]\) に対して
+        \((\mathbf{a}_1^*, i, x, \pi_i^*, \mathbf{j}_i^*)\) を \(H\) にクエリした。
+        ここで
+        \(\mathbf{a}_1^* := (a_{1,1}^*, \ldots, a_{1,t}^*)\) であり、
+        \(a_{1,j}^*\) はすべての \(j \in [t]\) に対する \(\pi_j^*\) の最初の prover
+        メッセージである。
+      </li>
+      <li>
+        \((\mathbf{a}_1, i, x, \pi_i, \mathbf{j}_i)\) の形の \(H\) へのすべてのクエリ
+        について（必ずしも上記のある \(i \in [t]\) に対する
+        \((\mathbf{a}_1^*, i, x, \pi_i^*, \mathbf{j}_i^*)\) と等しくなくてよい）、
+        \(\pi_i = (a_{1,i},\mathbf{c}_{1,i},\ldots,a_{s,i},\mathbf{c}_{s,i},a_{s+1,i})\)、
+        \(\mathbf{j}_i = (j_{1,i},\ldots,j_{s,i})\) とすると、
+        \(V(x,\pi_i)=1\) であり、すべての \(m \in [s]\) に対して
+        \(j_{m,i} \in [k_m]\) かつ
+        \(\mathbf{c}_{m,i} = F_m(x,(a_{1,i},\mathbf{c}_{1,i},\ldots,a_{m,i}),
+        j_{1,i},\ldots,j_{m,i})\) が成り立ち、\(P^*\) は対応する \(F_m\) へのクエリを
+        行っている。
+      </li>
+      <li>
+        \(F_m\) へのすべてのクエリ
+        \((x,(a_{1,i},\mathbf{c}_{1,i},\ldots,a_{m,i}),j_{1,i},\ldots,j_{m,i})\)
+        について、すべての \(m' \in [m]\) に対して
+        \(j_{m',i}\in [k_{m'}]\) かつ
+        \(\mathbf{c}_{m',i}=F_{m'}(x,(a_{1,i},\mathbf{c}_{1,i},\ldots,a_{m',i}),
+        j_{1,i},\ldots,j_{m',i})\) が成り立ち、\(P^*\) は対応するオラクル
+        \(F_1,F_2,\ldots,F_{m'}\) へのクエリを同じ順序で行っている。
+      </li>
+    </ol>
+    <p>
+      ここで、上記の仮定で述べた \(P^*\) の \(H\) へのクエリの一部である最初の prover
+      メッセージのベクトル
+      \(\mathbf{a}_1 := (a_{1,1},\ldots,a_{1,t})\) を固定する。
+      各 \(i \in [t]\) に対して、\(a_{1,i}\) を根とし、\(P^*\) の \(\mathcal{O}\) 内の
+      オラクルへのクエリによって「誘導される」木 \(T_{\mathbf{a}_1,i}\) を次のように
+      定義する。まず、第 1 レベルに根 \(a_{1,i}\) を持つ「骨格」木を構成する。この根から
+      \(k_1\) 本の「空」すなわち未ラベルの辺が出ており、空の辺は、後に第 2 の prover
+      メッセージでラベル付けされる空の節点に隣接している。第 2 レベルの各空節点を
+      始点として同じ処理を繰り返す。ただし今回は \(k_2\) 本の空辺を出し、以下同様に
+      続けて、\((k_1,\ldots,k_s)\)-完全で部分的にラベル付けされた木を得る
+      （定義 7 参照）。
+    </p>
+    <p>
+      骨格木 \(T_{\mathbf{a}_1,i}\) を構成した後、\(P^*\) のクエリに沿って帰納的に
+      空の辺と節点をラベル付けする。すなわち、上記の第 2 仮定で述べた形の
+      \(H\)-クエリ \((\mathbf{a}_1,i,x,\pi_i,\mathbf{j}_i)\) を \(P^*\) が発行する
+      たびに、challenge 添字のベクトル
+      \(\mathbf{j}_i=(j_{1,i},\ldots,j_{s,i})\) は、根 \(a_{1,i}\) から始まり
+      第 \((s+1)\) レベルの（空の可能性のある）節点で終わる
+      \(T_{\mathbf{a}_1,i}\) 内の一意な経路に対応することに注意する。そこで、
+      \(\mathbf{j}_i\) が指定する経路上の空の辺と節点を、transcript
+      \(\pi_i=(a_{1,i},\mathbf{c}_{1,i},\ldots,a_{s,i},\mathbf{c}_{s,i},a_{s+1,i})\)
+      の値で次のようにラベル付けする。
+    </p>
+    <ol>
+      <li>
+        根節点 \(a_{1,i}\) から始めて、そこから出る \(j_{1,i}\) 番目の辺（空の場合）を
+        ベクトル \(\mathbf{c}_{1,i}\) でラベル付けする<sup class="fn">5</sup>。
+      </li>
+      <li>
+        続いて、前述の \(j_{1,i}\) 番目の辺に隣接する第 2 レベルの節点を、第 2 の
+        prover メッセージ \(a_{2,i}\) でラベル付けする。ただし節点が空の場合に限る。
+        そうでなく、節点がすでに \(a_{2,i}\) と異なる値でラベル付けされているなら、
+        木のラベル付け処理を中断する。
+      </li>
+      <li>
+        \(\mathbf{j}_i\) の後続の添字と \(\pi_i\) の後続の値についても同様に処理を
+        続ける。すでにラベル付けされた節点に、手順 2 と同様にして異なる prover
+        メッセージを割り当てようとした場合は中断する。経路の終端にある
+        第 \((s+1)\) レベルの節点を \(a_{s+1,i}\) でラベル付けするまで続ける。ただし
+        すでに同じ値でラベル付けされている場合は中断する。
+      </li>
+    </ol>
+
+    <div class="remark" id="remark2">
+      <p>
+        <span class="remark-title">注記 2</span>
+        ここで、木の構成処理において \(H\) の入力である \(\mathbf{j}_i\) に依存している
+        ことに注意する。これは [RT25] の変換と対照的である。これにより、最終的な
+        \(T_{\mathbf{a}_1,i}\) が
+        \((k_1^{(\ell)},k_1^{(n)},\ldots,k_s^{(\ell)},k_s^{(n)})\)-有界であることが
+        保証される（定義 8 参照）。
+      </p>
+    </div>
+
+    <p>
+      最後に、上記の木のラベル付けに \(P^*\) の \(H\) へのクエリがすべて使われたなら、
+      残っている空の辺と節点をすべて削除する。次に straight-line 抽出器 \(E\) を
+      記述する。入力 \(x\in\mathcal{X}\) と、\(P^*\) への 1 回限りのオラクルアクセスを
+      与えられた \(E\) は、次のように動作する。
+    </p>
+    <ol>
+      <li>
+        \(P^*\) を入力 \(x\) で実行し、\(\mathcal{O}\) 内のオラクルへの古典的クエリを
+        記録する。
+      </li>
+      <li>
+        \(P^*\) が終了して proof \(\pi^*\) を出力したとき、\(E\) は
+        \(V_{\mathrm{ni}}(x,\pi^*)=0\) かどうかを検査し、そうなら \(\perp\) を返して
+        中断する。
+      </li>
+      <li>
+        \(P^*\) が \(H\)-クエリの入力として含めた最初の prover メッセージの各
+        ベクトル \(\mathbf{a}_1\) に対して、\(E\) は上記の説明に基づいて \(P^*\) の
+        クエリから \(t\) 個の木 \(T_{\mathbf{a}_1,1},\ldots,T_{\mathbf{a}_1,t}\) を
+        構成する。木のラベル付け処理の手順 2 および 3 で説明したように、これらの木の
+        構成のいずれかが中断したなら、\(E\) は \(\perp\) を返して終了する。
+      </li>
+      <li>
+        \(E\) は、固定された辞書順に従って、定義 1 に従う transcript の
+        \((n_1,\ldots,n_s)\)-完全部分木 \(T^*\) を含む最初に構成された木を選択する
+        <sup class="fn">6</sup><sup class="fn">7</sup>。そのような木が存在しなければ、
+        \(E\) は \(\perp\) を返して終了する。そうでなければ、\(E\) は
+        \((x,T^*)\) に対して RSS 抽出器 \(E'\) を呼び出して witness \(w\) を得て
+        （定義 10 参照）、最終的にそれを返す。
+      </li>
+    </ol>
+    <p>
+      \(E\) の成功確率を解析する。\(acc\) を \(P^*\) が有効な proof \(\pi^*\) を
+      出力する事象（すなわち \(V_{\mathrm{ni}}(x,\pi^*)=1\)）とし、\(abort\) を
+      \(E\) が手順 3 で木の構成中に中断する事象とし、\(tree\) を、\(P^*\) のランダム
+      オラクルクエリが transcript の
+      \((n_1,\ldots,n_s)\)-完全部分木 \(T^*\) を誘導し、かつ基礎となる抽出器
+      \(E'(x,T^*)\) が有効な witness \(w\) を返す（すなわち
+      \((x,w)\in\mathcal{R}\)）ような事象とする。このとき、\(E\) が instance
+      \(x\in\mathcal{X}\) に対して有効な witness \(w\) を返す確率は
+      \(\Pr[acc \land \neg abort \land tree]\) である。ここで
+    </p>
+    \[
+      \begin{gathered}
+        \Pr[acc \land \neg abort \land tree] \\
+        = \Pr[acc] - \Pr[acc \land \neg(\neg abort \land tree)] \\
+        \ge \varepsilon_{P^*}(x) - \Pr[abort] - \Pr[acc \land \neg tree].
+      \end{gathered}
+    \]
+    <p>
+      さらに、事象 \(\neg tree\) が起こるには、次の 3 つの場合の少なくとも 1 つが
+      起こらなければならない。
+    </p>
+    <ol>
+      <li>
+        手順 4 で \(E\) が考慮する構成済みのどの木も、
+        \((n_1,\ldots,n_s)\)-完全部分木を含まない。
+      </li>
+      <li>
+        \(E\) が構成した木の中に \((n_1,\ldots,n_s)\)-完全部分木は存在するが、
+        そのいずれもが定義 1 に従う transcript の有効な木に対応しない。すなわち、
+        そのような完全部分木のそれぞれについて、第 \(m\) レベル
+        （\(m\in [s]\)）に「prover メッセージ節点」が存在し、その節点から出る辺を
+        ラベル付けする \(\mathcal{C}_m\) 内の challenge ベクトルが pairwise distinct
+        でない。
+      </li>
+      <li>
+        transcript の有効な \((n_1,\ldots,n_s)\)-完全部分木は \(E\) の構成に存在するが、
+        基礎となる抽出器 \(E'\) が、手順 4 で述べた辞書順で最初のそのような木
+        \(T^*\) を入力として与えられたときに有効な witness を出力できない。すなわち、
+        \((x,E'(x,T^*))\notin\mathcal{R}\) である。この第 3 の場合を \(fail\) と
+        記す。
+      </li>
+    </ol>
+    <p>
+      第 1 の場合を \(small\)、第 2 の場合を \(collision\) と記す。すると、
+    </p>
+    \[
+      \Pr[acc \land \neg tree] \le
+      \Pr[acc \land small] + \Pr[collision] + \Pr[fail \land \neg collision].
+    \]
+
+    <p>
+      知識健全性証明を完了するため、後続の補題で上記の「悪い事象」の確率を
+      上から評価する。
+    </p>
+
+    <div class="lem" id="lemma2">
+      <p>
+        <span class="lem-title">補題 2</span>
+        次を満たす確率的多項式時間アルゴリズム \(A\) が存在する。
+      </p>
+      \[
+        \Pr[abort] \le \operatorname{Adv}_{A,(P,V)}^{\mathrm{rur}}.
+      \]
+    </div>
+    <div class="proof">
+      <p>
+        <span class="proof-title">証明.</span>
+        \(abort\) の確率は、\((P,V)\) の RUR 性質への直接的な帰着で上から評価できる。
+        \((P,V)\) に対する RUR 敵対者 \(A\) は、まず本証明の冒頭で固定された
+        \(x\in\mathcal{X}\) を生成し（図 1 参照）、上記の手順 1–3 に従って、
+        何らかの（多項式時間の）prover \(P^*\) に対して抽出器 \(E\) を入力 \(x\) で
+        実行する。
+      </p>
+      <p>
+        具体的には、\(A\) はその \(\mathrm{Ver}(\cdot)\) オラクルを用いて、
+        \(P^*\) の \((F_m)_{i\in[s]}\) へのランダムオラクルクエリに応答する。
+        また、上記の仮定 3 から、\((F_m)_{i\in[s]}\) オラクルが「順序通り」に
+        クエリされる、すなわち最初に \(F_1\)、次に \(F_2\)、以下同様としてよい。
+        いま \(P^*\) が \(F_m\) にクエリ \((x,\tau,j_1,\ldots,j_m)\) を行うとする。
+        ただし \(\tau\in\mathcal{T}_m\)、\(j_1\in[k_1],\ldots,j_m\in[k_m]\) である。
+        このとき \(A\) は \(\tau\) を
+        \((a_1,\mathbf{c}_1,\ldots,a_{m-1},\mathbf{c}_{m-1},a_m):=(\tau',a_m)\)
+        とパースし、\((\tau',a_m)\) を \(\mathrm{Ver}\) にクエリする。
+        \(\mathrm{Ver}\) の応答が \(\mathbf{c}_m\) なら、\(A\) は同じベクトル
+        \(\mathbf{c}_m\) を \(P^*\) の \(F_m\)-クエリへの応答として返す。
+        それ以外の、\(\mathrm{Ver}\) から \(\perp\) 応答を引き起こすクエリや、
+        instance \(x'\neq x\) に関するクエリに対しては、\(A\) は適切な定義域から
+        lazy sampling を用いて一様ランダムに出力を返す。最後に、
+        \(P^*\) による \((\mathbf{a}_1,i,x,\pi_i,\mathbf{j}_i)\) の形のすべての
+        \(H\)-クエリについて、\(A\) は
+        \(\pi_i\) を
+        \((a_1,\mathbf{c}_1,\ldots,a_s,\mathbf{c}_s,a_{s+1}):=(\tau',a_{s+1})\)
+        とパースし、RUR ゲームの一部として有効な proof \(\pi_i\) を
+        \(\mathcal{T}_{\mathrm{complete}}\) に追加するために
+        \((\tau',a_{s+1})\) を \(\mathrm{Ver}\) にクエリする（仮定 2 および図 1 参照）。
+      </p>
+      <p>
+        \(P^*\) のランダムオラクルクエリに応答した後（および上記の手順 2 のように
+        \(P^*\) の最終出力 \(\pi^*\) が有効な proof か検証した後）、\(A\) は
+        \(E\) が手順 3 のいずれかの木の構成中に中断するか検査する。もし
+        \(E\) がある \(T_{\mathbf{a}_1,i}\) の構成中に中断したなら、上記の木の
+        ラベル付け処理から、\(P^*\) は
+        \((\mathbf{a}_1,i,x,\pi_i,\mathbf{j}_i)\) と
+        \((\mathbf{a}_1,i,x,\pi_i',\mathbf{j}_i')\) の形の 2 つの \(H\)-クエリを
+        行っている。ここで
+      </p>
+      \[
+        \pi_i = (a_1,\mathbf{c}_1,\ldots,\mathbf{c}_k,a_{k+1},\ldots,\mathbf{c}_s,a_{s+1})
+      \]
+      \[
+        \pi_i' = (a_1,\mathbf{c}_1,\ldots,\mathbf{c}_k',a_{k+1}',\ldots,
+        \mathbf{c}_s',a_{s+1}')
+      \]
+      <p>
+        であり、ある添字 \(k\ge 1\) に対して
+        \(a_{k+1}\neq a_{k+1}'\) である<sup class="fn">8</sup>。したがって
+        \(A\) はそれらの transcript \(\pi_i,\pi_i'\) を challenger に渡して
+        \((P,V)\) に対する RUR セキュリティゲームに勝利する。なぜなら、仮定 2 から
+        図 1 で指定されるように
+        \(\{\pi_i,\pi_i'\}\subseteq\mathcal{T}_{\mathrm{complete}}\) だからである。
+        よって
+        \(\Pr[abort]\le\operatorname{Adv}_{A,(P,V)}^{\mathrm{rur}}\) が従う。
+      </p>
+    </div>
+
+    <div class="lem" id="lemma3">
+      <p>
+        <span class="lem-title">補題 3</span>
+        \(\Pr[acc\land small]\le Q\cdot(2^{-\ell}\cdot L)^t\)。
+      </p>
+    </div>
+    <div class="proof">
+      <p>
+        <span class="proof-title">証明.</span>
+        ここでは [RT25] と同様に補題 1 を用いる。すなわち、\(small\) が起こるには、
+        \(P^*\) の \(H\) へのクエリの一部である最初の prover メッセージの各ベクトル
+        \(\mathbf{a}_1\)（すなわち \((\mathbf{a}_1,j,x,\pi_j,\mathbf{j}_j)\) の形）
+        と各 \(i\in[t]\) に対して、上記で \(E\) が構成した木
+        \(T_{\mathbf{a}_1,i}\) が
+        \((n_1,\ldots,n_s)\)-完全部分木を含まないことを要する。注記 2 により
+        各 \(T_{\mathbf{a}_1,i}\) は \((k_1,\ldots,k_s)\)-有界でもあるので、
+        補題 1 からそのような \(T_{\mathbf{a}_1,i}\) の葉の数は高々
+        \(L=\phi(n_1,\ldots,n_s,k_1,\ldots,k_s)\) である。ここで \(\phi\) は
+        補題 1 で定義されたとおりである。
+      </p>
+      <p>
+        さらに \(acc\) が起こるには、上記の \(\mathbf{a}_1\) の中にベクトル
+        \(\mathbf{a}_1^*:=(a_{1,1}^*,\ldots,a_{1,t}^*)\) が存在し、すべての
+        \(i\in[t]\) について、木 \(T_{\mathbf{a}_1^*,i}\) 内に根 \(a_{1,i}^*\) から
+        受理される transcript
+        \(\pi_i^*=(a_{1,i}^*,\mathbf{c}_{1,i}^*,\ldots,a_{s,i}^*,
+        \mathbf{c}_{s,i}^*,a_{s+1,i}^*)\)
+        でラベル付けされた葉 \(a_{s+1,i}^*\) への経路があり、その経路が challenge
+        添字 \(\mathbf{j}_i^*\) によって指定されていて
+      </p>
+      \[
+        H(\mathbf{a}_1^*,i,x,\pi_i^*,\mathbf{j}_i^*)=0^{\ell}
+      \]
+      <p>
+        を満たす（図 2 の \(V_{\mathrm{ni}}\) の詳細、および上記の \(P^*\) の \(H\)
+        へのクエリに関する仮定を参照）。これは、すべての \(i\in[t]\) に対して、
+        \(P^*\) が木 \(T_{\mathbf{a}_1^*,i}\) 内の何らかの transcript \(\pi_i\) と
+        challenge 添字 \(\mathbf{j}_i\) について
+        \((\mathbf{a}_1^*,i,x,\pi_i,\mathbf{j}_i)\) の形の高々 \(L\) 個のクエリを
+        \(H\) に行い、そのうち 1 つのクエリが応答 \(0^{\ell}\) を得たことを意味する
+        （すなわち上記で \(\pi_i=\pi_i^*\)、\(\mathbf{j}_i=\mathbf{j}_i^*\)）。
+        木 \(T_{\mathbf{a}_1^*,i}\) の \(L\) 個の葉にわたる union bound により、
+        これが起こる確率は高々 \(2^{-\ell}\cdot L\) である。さらに各 \(i\in[t]\) に
+        ついて独立に起こる（\(i\) が \(H\) の入力に含まれるため、定義域分離が
+        保証される）ので、特定の \(\mathbf{a}_1^*\) に対して \(P^*\) が受理 proof
+        \(\pi^*\) を見つける確率は、各 \(T_{\mathbf{a}_1^*,i}\) 内でランダムオラクル
+        クエリが \((n_1,\ldots,n_s)\)-完全部分木を誘導しない場合に高々
+        \((2^{-\ell}\cdot L)^t\) である。最後に、\(\mathbf{a}_1^*\) は \(P^*\) の
+        \(H\) へのクエリの中に現れる高々 \(Q\) 個の異なる \(\mathbf{a}_1\) ベクトルの
+        いずれかと一致しうるので、union bound から
+      </p>
+      \[
+        \Pr[acc\land small]\le Q\cdot(2^{-\ell}\cdot L)^t.
+      \]
+    </div>
+
+    <div class="lem" id="lemma4">
+      <p>
+        <span class="lem-title">補題 4</span>
+      </p>
+      \[
+        \Pr[collision]\le Q\cdot t\cdot
+        \sum_{m=1}^{s}\frac{\binom{k_m}{2}}{|S_m|^{l_m}}\cdot
+        \prod_{\tilde{m}=1}^{m-1} k_{\tilde{m}}.
+      \]
+    </div>
+    <div class="proof">
+      <p>
+        <span class="proof-title">証明.</span>
+        \(collision\) が起こるには、上記で \(E\) が構成したある木
+        \(T_{\mathbf{a}_1,i}\) において、ある \(m\in[s]\) に対して第 \(m\) レベルに
+        「prover メッセージ節点」が存在し、その節点から出る \(j_m\) 番目と
+        \(\tilde{j}_m\) 番目の辺をそれぞれラベル付けする 2 つの challenge ベクトル
+        \(\tilde{\mathbf{c}}_{j_m},\tilde{\mathbf{c}}_{\tilde{j}_m}\in\mathcal{C}_m\)
+        が存在し、相異なる \(j_m,\tilde{j}_m\in[k_m]\) に対して
+        \(\tilde{\mathbf{c}}_{j_m}=\tilde{\mathbf{c}}_{\tilde{j}_m}\) である必要が
+        ある。木 \(T_{\mathbf{a}_1,i}\) の根から上記の第 \(m\) レベルの prover
+        メッセージ節点までの経路をラベル付けする部分 transcript を \(\tau\) とし、
+        対応する challenge 添字を \((j_1,j_2,\ldots,j_{m-1})\) とすると、
+        図 2 の変換および \(P^*\) のオラクル \(F_m\) へのクエリに関する仮定 2 から
+      </p>
+      \[
+        F_m(x,\tau,j_1,\ldots,j_{m-1},j_m)=\tilde{\mathbf{c}}_{j_m}
+        =\tilde{\mathbf{c}}_{\tilde{j}_m}
+        =F_m(x,\tau,j_1,\ldots,j_{m-1},\tilde{j}_m).
+      \]
+      <p>
+        しかし \(F_m\) はランダムオラクルとしてモデル化されるので、この衝突が
+        起こる確率は \(1/|\mathcal{C}_m|=1/|S_m|^{l_m}\) である。さらに、固定された木
+        \(T_{\mathbf{a}_1,i}\) について、第 \(m\) レベルには高々
+        \(\prod_{\tilde{m}=1}^{m-1}k_{\tilde{m}}\) 個の prover メッセージ節点が
+        あり、各節点からは高々 \(k_m\) 本の辺が出ている（注記 2 から
+        \(T_{\mathbf{a}_1,i}\) は \((k_1,\ldots,k_s)\)-有界である）。よって、
+        すべての prover メッセージ節点、およびそれらから出るすべての辺にわたる
+        union bound を \(T_{\mathbf{a}_1,i}\) の全 \(s\) レベルに適用すると、上記の
+        衝突確率は
+      </p>
+      \[
+        \sum_{m=1}^{s}\frac{\binom{k_m}{2}}{|S_m|^{l_m}}\cdot
+        \prod_{\tilde{m}=1}^{m-1}k_{\tilde{m}}
+      \]
+      <p>
+        で上から評価される。\(P^*\) の \(H\) へのクエリから得られる \(\mathbf{a}_1\)
+        ベクトルは高々 \(Q\) 個異なるので、各 \(\mathbf{a}_1\) と各 \(i\in[t]\) に
+        対する木 \(T_{\mathbf{a}_1,i}\) にわたる union bound を取ることで、最終的に
+      </p>
+      \[
+        \Pr[collision]\le Q\cdot t\cdot
+        \sum_{m=1}^{s}\frac{\binom{k_m}{2}}{|S_m|^{l_m}}\cdot
+        \prod_{\tilde{m}=1}^{m-1}k_{\tilde{m}}
+      \]
+      <p>を得る。</p>
+    </div>
+
+    <div class="lem" id="lemma5">
+      <p>
+        <span class="lem-title">補題 5</span>
+        \(\Pr[fail\land\neg collision]\le
+        \varepsilon_{E',(P,V)}^{\mathrm{rss}}\)。
+      </p>
+    </div>
+    <div class="proof">
+      <p>
+        <span class="proof-title">証明.</span>
+        \(fail\land\neg collision\) の事象は、定義 1 に従う transcript の
+        \((n_1,\ldots,n_s)\)-完全部分木 \(T^*\) が存在し、それに対して
+        \((P,V)\) の RSS 抽出器 \(E'\) が \(x\) の有効な witness の抽出に失敗した
+        ことを意味する。すなわち \((x,E'(x,T^*))\notin\mathcal{R}\) である。
+        我々の §3.3 の変換により、そのような個々の木 \(T^*\) の各レベルで生成される
+        challenge ベクトルはすべて独立かつ一様ランダムにサンプルされる。なぜなら
+        \(F_m\) は一意な（接頭辞）経路 \((j_{1,i},\ldots,j_{m,i})\) を入力として
+        取るからである（図 2 参照）。ただし、\(E\) が以前にそれらの入力について
+        \(F_m\) をクエリしている可能性があるため、\(F_m\) が生成する challenge は
+        必ずしも新鮮な値であるとは限らない。しかし、\(T^*\) が \(P^*\) のランダム
+        オラクルクエリによって呼び出される（辞書順で）最初の部分木であるため、
+        一般性を失わずに、\(T^*\) 内の challenge は \(F_m\) によって初めて新鮮に
+        生成されたと言える。したがって定義 10 から、この事象は高々
+        \(\varepsilon_{E',(P,V)}^{\mathrm{rss}}\) の確率で起こる。
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="s4">
+  <h2>4 格子ベース多項式コミットメントへの応用</h2>
+
+  <p>
+    本節では、[CMNW24] による開示証明付きの多項式コミットメント方式
+    （以下 CMNW と呼ぶ）を用いて、我々の straight-line 変換をインスタンス化する。
+    本節全体を通して、ベクトルと行列の無限大ノルムを考え、それを
+    \(\|\cdot\|\) と呼ぶ。
+  </p>
+
+  <h3 id="s4-1">4.1 CMNW コミットメント方式</h3>
+
+  <p>
+    CMNW によるコミットメント方式
+    \((\mathsf{Setup},\mathsf{Com},\mathsf{Open})\) の正式な構成に進む。
+    \(\alpha=\lceil\log q\rceil\) である gadget 行列
+    \(\mathbf{G}\in\mathbb{Z}_q^{n\times n\alpha}\) と分解関数
+    \(\mathbf{G}^{-1}\) は §2.1 で定義した。
+  </p>
+
+  <ul>
+    <li>
+      \(\mathsf{Setup}(1^n,L=r^{\ell+1}\kappa n)\):
+      \(\mathsf{params}=(L,q,n,r,\kappa,\beta)\) とし、
+      \(\mathbf{A}\leftarrow\mathbb{Z}_q^{n\times r n\alpha}\) をサンプルする。
+      \(\mathrm{pp}=\{\mathsf{params},\mathbf{A}\}\) を返す。
+    </li>
+    <li>
+      \(\mathsf{Com}(\mathrm{pp},\mathbf{f}\in\mathbb{Z}_q^L)\):
+      \(\mathbf{s}_\ell:=\mathbf{G}^{-1}(\mathbf{f})\) と置く。
+      \(i=0,\ldots,\ell-1\) に対して
+      \[
+        \mathbf{s}_{\ell-i-1}:=
+        \mathbf{G}^{-1}_{r^{\ell-i}\kappa n}
+        \left((\mathbf{I}_{r^{\ell-i}\kappa}\otimes\mathbf{A})\cdot
+        \mathbf{s}_{\ell-i}\right)
+        \in\mathbb{Z}_q^{r^{\ell-i}\kappa n\alpha}
+      \]
+      を計算する。\(\mathbf{t}:=(\mathbf{I}_\kappa\otimes\mathbf{A})\cdot
+      \mathbf{s}_0\in\mathbb{Z}_q^{\kappa n}\) と置く。
+      \((\mathbf{t},\mathrm{st}=(\mathbf{f},(\mathbf{s}_j)_{j\in[0,\ell]}))\)
+      を返す。
+    </li>
+    <li>
+      \(\mathsf{Open}(\mathrm{pp},\mathbf{t},
+      (\mathbf{f},(\mathbf{s}_j)_{j\in[0,\ell]}))\):
+      次の条件がすべて成り立つとき、かつそのときに限り 1 を返す。
+      \[
+        \begin{gathered}
+          (\mathbf{I}_\kappa\otimes\mathbf{A})\cdot\mathbf{s}_0=\mathbf{t},\\
+          \mathbf{G}_{r^{j+1}\kappa n}\cdot\mathbf{s}_j
+          =(\mathbf{I}_{r^{j+1}\kappa}\otimes\mathbf{A})\cdot\mathbf{s}_{j+1}
+          \quad \forall j\in[0,\ell-1],\\
+          \|\mathbf{s}_j\|\le\beta \quad \forall j\in[0,\ell],\\
+          \mathbf{G}_L\mathbf{s}_\ell=\mathbf{f}.
+        \end{gathered}
+      \]
+    </li>
+  </ul>
+
+  <p>
+    CMNW コミットメントは完全性（[CMNW24, Theorem 3] 参照）および SIS 仮定の下での
+    binding（[CMNW24, Theorem 4] 参照）を満たすことを思い出す。
+  </p>
+
+  <h3 id="s4-2">4.2 多項式評価証明</h3>
+
+  <p>
+    CMNW コミットメント方式は、係数ベクトル \(\mathbf{f}\) を持つ次数 \(L\) 未満の
+    多項式 \(F\in\mathbb{Z}_q^{&lt;L}[X]\) に対して
+    \(F(\gamma)=u\)（\(\gamma,u\in\mathbb{Z}_q\) は公開）を満たすコミットメント
+    \(\mathbf{t}\) への開示
+    \((\mathbf{f},(\mathbf{s}_j)_{j\in[0,\ell]})\) の知識を証明する、次の再帰的に
+    扱いやすい証明体系を備える。このため、\(i=0\ldots\ell\) に対して関係の族を
+    次のように考える。
+  </p>
+
+  \[
+    \mathsf{R}_{\ell-i,\beta_{\ell-i}} :=
+    \left\{(x_i,w_i)\;\middle|\;
+    \begin{array}{l}
+      (\mathbf{I}_\kappa\otimes\mathbf{A})\cdot\mathbf{s}_0^{(i)}
+      =\mathbf{t}^{(i)},\\[2pt]
+      \forall j\in[0,\ell-i-1],\;
+      \mathbf{G}_{r^{j+1}\kappa n}\cdot\mathbf{s}_j^{(i)}
+      =(\mathbf{I}_{r^{j+1}\kappa}\otimes\mathbf{A})\cdot
+      \mathbf{s}_{j+1}^{(i)},\\[2pt]
+      \mathbf{G}_{r^{\ell-i+1}\kappa n}\cdot\mathbf{s}_{\ell-i}^{(i)}
+      =\mathbf{f}^{(i)},\\[2pt]
+      \forall j\in[0,\ell-i],\; \|\mathbf{s}_j^{(i)}\|\le\beta_{\ell-i},\\[2pt]
+      \displaystyle\prod_{j=0}^{\ell-i}
+      (\mathbf{I}_{r^j\kappa n}\otimes\mathbf{X}_{\ell-i-j})\cdot
+      \mathbf{f}^{(i)}=\mathbf{u}^{(i)}
+    \end{array}
+    \right\}.
+  \]
+
+  <p>
+    ここで
+    \(x_i=(\mathbf{A},\mathbf{t}^{(i)},\mathbf{u}^{(i)},(\mathbf{X}_j)_j)\) および
+    \(w_i=((\mathbf{s}_j^{(i)})_j,\mathbf{f}^{(i)})\) は、各ラウンドにおける
+    instance と witness である。最後の式が多項式評価を表すことに注意する。
+    例えば行列 \(\mathbf{X}_{\ell-i-j}\) を \(\gamma\) のべき乗として
+    インスタンス化できる。同様に、[KLNO25] などで示されているように、この言語は
+    多変数多項式評価も表現できる。
+  </p>
+
+  <p>
+    各ラウンドについて、prover メッセージ、verifier ビット、次の statement、
+    次の witness アルゴリズムを図 3 のように定義する。多項式評価証明全体を
+    図 4 に示す。プロトコルは CMNW から変更していないので、完全性は
+    [CMNW24, Lemma 2] から想起する。
+  </p>
+
+  <div class="protocol" id="fig3">
+    <div class="protocol-title">図 3：多項式評価証明のための prover / verifier / next アルゴリズム（[CMNW24]）</div>
+    <div class="protocol-body">
+      <div class="two-col">
+        <div>
+          <p><b>\(P_i(\mathrm{pp},x_i,w_i)\to z_i\)</b></p>
+          \[
+            \begin{gathered}
+              \mathbf{y}_i := \mathbf{s}_0^{(i)},\\
+              \mathbf{v}_i := \prod_{j=1}^{\ell-i}
+              (\mathbf{I}_{r^j\kappa n}\otimes\mathbf{X}_{\ell-i-j})
+              \cdot\mathbf{f}^{(i)},\\
+              z_i := (\mathbf{y}_i,\mathbf{v}_i).
+            \end{gathered}
+          \]
+        </div>
+        <div>
+          <p><b>\(V_i(\mathrm{pp},x_i,z_i)\to b_i\)</b></p>
+          \[
+            \begin{gathered}
+              b_{i,0} := (\mathbf{I}_\kappa\otimes\mathbf{A})\cdot\mathbf{y}_i
+              \stackrel{?}{=}\mathbf{t}^{(i)},\\
+              b_{i,1} := (\mathbf{I}_{\kappa n}\otimes\mathbf{X}_{\ell-i})
+              \cdot\mathbf{v}_i \stackrel{?}{=}\mathbf{u}^{(i)},\\
+              b_{i,2} := \|\mathbf{y}_i\|\stackrel{?}{\le}\beta_{\ell-i},\\
+              b_i := b_{i,0}\land b_{i,1}\land b_{i,2}.
+            \end{gathered}
+          \]
+        </div>
+      </div>
+      <div class="two-col" style="margin-top:1rem;">
+        <div>
+          <p><b>\(\mathrm{NextW}_i(\mathrm{pp},x_i,w_i,\mathbf{C}_{i+1})
+            \to w_{i+1}\)</b></p>
+          <p>すべての \(j\in[0,\ell-i-1]\) に対して:</p>
+          \[
+            \begin{gathered}
+              \mathbf{s}_j^{(i+1)} :=
+              (\mathbf{C}_{i+1}^{\top}\otimes\mathbf{I}_{r^{j+1}n\alpha})
+              \cdot\mathbf{s}_{j+1}^{(i)},\\
+              \mathbf{f}^{(i+1)} :=
+              (\mathbf{C}_{i+1}^{\top}\otimes\mathbf{I}_{r^{\ell-i}n})
+              \cdot\mathbf{f}^{(i)},\\
+              w_{i+1}:=
+              ((\mathbf{s}_j^{(i+1)})_{j\in[0,\ell-i-1]},\mathbf{f}^{(i+1)}).
+            \end{gathered}
+          \]
+        </div>
+        <div>
+          <p><b>\(\mathrm{NextX}_i(\mathrm{pp},x_i,z_i,\mathbf{C}_{i+1})
+            \to x_{i+1}\)</b></p>
+          \[
+            \begin{gathered}
+              \mathbf{t}^{(i+1)} :=
+              (\mathbf{C}_{i+1}^{\top}\otimes\mathbf{I}_n)\cdot
+              \mathbf{G}_{r\kappa n}\cdot\mathbf{y}_i,\\
+              \mathbf{u}^{(i+1)} :=
+              (\mathbf{C}_{i+1}^{\top}\otimes\mathbf{I}_{\kappa n})
+              \cdot\mathbf{v}_i,\\
+              x_{i+1} :=
+              (\mathbf{A},\mathbf{t}^{(i+1)},\mathbf{u}^{(i+1)},
+              (\mathbf{X}_j)_{j\in[0,\ell-i-1]}).
+            \end{gathered}
+          \]
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="figcaption">
+    <b>図 3</b>
+    [CMNW24] の多項式評価証明に対する prover / verifier アルゴリズムの記述。
+  </p>
+
+  <div class="protocol" id="fig4">
+    <div class="protocol-title">図 4：コミット済み witness \(w_0\) の知識証明（\((x_0,w_0)\in
+      \mathsf{R}_{\ell,\beta_\ell}\)）</div>
+    <div class="protocol-body">
+      <p>
+        prover を \(P(\mathrm{pp},x_0,w_0)\)、verifier を
+        \(V(\mathrm{pp},x_0)\) とし、図 3 の構成要素を用いる。
+      </p>
+      <ol>
+        <li>
+          \(P\): \(z_0\leftarrow P_0(\mathrm{pp},x_0,w_0)\) を計算し、\(z_0\) を
+          \(V\) に送る。<br>
+          \(V\): \(b_0 := V_0(\mathrm{pp},x_0,z_0)\) を計算する。
+        </li>
+        <li>
+          \(V\): \(\mathbf{C}_1\leftarrow\{0,1\}^{r\kappa\times\kappa}\) を
+          サンプルして \(P\) に送る。<br>
+          \(P\): \(x_1\leftarrow \mathrm{NextX}_0(\mathrm{pp},x_0,z_0,\mathbf{C}_1)\)、
+          \(w_1\leftarrow \mathrm{NextW}_0(\mathrm{pp},x_0,w_0,\mathbf{C}_1)\)。<br>
+          \(V\): \(x_1\leftarrow \mathrm{NextX}_0(\mathrm{pp},x_0,z_0,\mathbf{C}_1)\)。<br>
+          その結果 \((\mathrm{pp},x_1,w_1)\in\mathsf{R}_{\ell-1,\beta_{\ell-1}}\)
+          である。
+        </li>
+        <li>
+          一般のラウンド \(i\) では:
+          <ul>
+            <li>\(P\): \(z_i\leftarrow P_i(\mathrm{pp},x_i,w_i)\) を \(V\) に送る。</li>
+            <li>\(V\): \(b_i := V_i(\mathrm{pp},x_i,z_i)\) を計算する。</li>
+            <li>\(V\): \(\mathbf{C}_{i+1}\leftarrow\{0,1\}^{r\kappa\times\kappa}\)
+              を \(P\) に送る。</li>
+            <li>\(P\): \(x_{i+1}\leftarrow
+              \mathrm{NextX}_i(\mathrm{pp},x_i,z_i,\mathbf{C}_{i+1})\)、
+              \(w_{i+1}\leftarrow
+              \mathrm{NextW}_i(\mathrm{pp},x_i,w_i,\mathbf{C}_{i+1})\)。</li>
+            <li>\(V\): \(x_{i+1}\leftarrow
+              \mathrm{NextX}_i(\mathrm{pp},x_i,z_i,\mathbf{C}_{i+1})\)。</li>
+            <li>その結果 \((x_{i+1},w_{i+1})\in
+              \mathsf{R}_{\ell-(i+1),\beta_{\ell-(i+1)}}\) である。</li>
+          </ul>
+        </li>
+        <li>
+          最終的に、\((\mathrm{pp},x_\ell,w_\ell)\in\mathsf{R}_{0,\beta_0}\) に対し、
+          \(P\) は \(z_\ell=w_\ell\) を送る。
+        </li>
+        <li>
+          verifier は次を満たす場合に受理する:
+          \[
+            \forall i\in[0,\ell-1],\; b_i=1
+            \quad\land\quad
+            (x_\ell,w_\ell)\in\mathsf{R}_{0,\beta_0}.
+          \]
+        </li>
+      </ol>
+    </div>
+  </div>
+  <p class="figcaption">
+    <b>図 4</b>
+    \((x_0,w_0)\in\mathsf{R}_{\ell,\beta_\ell}\) を満たすコミット済み witness
+    \(w_0\) の知識証明。prover と verifier の構成要素は図 3 で定義されている。
+  </p>
+
+  <div class="lem" id="lemma6">
+    <p>
+      <span class="lem-title">補題 6（完全性）</span>
+      \((x_0,w_0)\in\mathsf{R}_{\ell,\beta_\ell}\) とし、すべての
+      \(i\in[0,\ell]\) に対して
+      \(\beta_{\ell-i}=(r\kappa)^i\beta\) とする。図 4 の多ラウンド対話型証明
+      \((P,V)\) を考える。このとき、verifier
+      \(V(\mathrm{pp},x_0)\) は正直 prover
+      \(P(\mathrm{pp},x_0,w_0)\) と対話すると確率 1 で受理する。
+    </p>
+  </div>
+
+  <h3 id="s4-3">4.3 Straight-line 抽出に向けて</h3>
+
+  <p>
+    §3 の多ラウンド Fischlin 変換を適用して ROM において straight-line 抽出可能性を
+    達成するには、定理 1 で指定された CMNW 開示証明の追加性質を証明する必要がある。
+    まず、CMNW が random-challenge unique responses（図 1 参照）を満たすことを、
+    次の戦略で証明する。
+  </p>
+  <p>
+    第一に、RUR 敵対者 \(\mathcal{A}\) をブラックボックスとして用いて対話型 prover
+    \(\mathsf{P}^{\mathcal{A}}\) を一般的に構成し、RUR ゲームのための 2 つの
+    transcript \((\tau_0,\tau_1)\) を追加的に出力させる（補題 7）。
+    次に、[FMN24] の抽出器を用いてこの prover を繰り返し巻き戻すことで、
+    coordinate-wise special sound な transcript の木を抽出し、\(\tau_0\) または
+    \(\tau_1\) のいずれかがこの木に含まれることを示す（補題 8）。
+  </p>
+  <p>
+    紙面の制約により、補題 7 から 11 の証明は本論文の full version に与える。
+  </p>
+
+  <div class="lem" id="lemma7">
+    <p>
+      <span class="lem-title">補題 7</span>
+      \(\Pi\) を関係 \(\mathcal{R}\subset\mathcal{X}\times\mathcal{W}\)
+      に対する \((2s+1)\)-ラウンドの公開コイン証明・引数システムとする。
+      \(\mathrm{Ver}\) オラクルへのクエリを高々 \(Q\) 回行い、random-challenge
+      unique-responses ゲーム \(\mathrm{RUR}_\Pi\) に確率 \(\varepsilon\) で
+      勝利する PPT 敵対者 \(\mathcal{A}\) が存在すると仮定する。
+      このとき、次の動作を順に実行する対話型 PPT オラクルアルゴリズム
+      \(\mathsf{P}^{\mathcal{A}}\) が存在する。
+    </p>
+    <ol>
+      <li>\(\mathsf{P}^{\mathcal{A}}\) は statement \(x\in\mathcal{X}\) を宣言する。</li>
+      <li>\(\mathsf{P}^{\mathcal{A}}\) は証明体系 \(\Pi\) の（中断する可能性のある）対話型 prover \(P^*\) として振る舞う。</li>
+      <li>\(\mathsf{P}^{\mathcal{A}}\) は 3 つの transcript のタプル \((\tau,\tau_0,\tau_1)\) を出力する。ここで \(\tau\) は対話型 prover \(P^*\) が生成した（中断した可能性のある）transcript であり、\((\tau_0,\tau_1)\) は \(\mathcal{A}\) が出力した transcript の組である。</li>
+    </ol>
+    <p>
+      さらに、次の両方が成り立つ確率は、\(\mathcal{A}\) と \(\mathsf{P}^{\mathcal{A}}\)
+      のランダムコインについて取って、少なくとも
+      \(\varepsilon\cdot Q^{-(s+1)}\) である。
+    </p>
+    <ul>
+      <li>\((\tau_0,\tau_1)\) が \(\mathrm{RUR}_\Pi\) ゲームの有効な transcript の組である。</li>
+      <li>\(\tau\) が中断せず、\(\tau_0\) または \(\tau_1\) のいずれかに等しい有効な transcript である。</li>
+    </ul>
+  </div>
+
+  <div class="lem" id="lemma8">
+    <p>
+      <span class="lem-title">補題 8</span>
+      \(\Pi\) を関係 \(\mathcal{R}\subset\mathcal{X}\times\mathcal{W}\) に対する
+      \((2s+1)\)-ラウンドの公開コイン証明・引数システムとし、各ラウンド
+      \(m\in[s]\) の verifier の challenge は challenge 集合
+      \(\mathcal{C}_m=S_m^{l_m}\) からサンプルされ、
+      \(n_1,\ldots,n_s\ge 2\) とする。\(\mathrm{Ver}\) オラクルへのクエリを
+      高々 \(Q\) 回行い、random-challenge unique-responses ゲーム
+      \(\mathrm{RUR}_\Pi\) に確率 \(\varepsilon\) で勝利する PPT 敵対者
+      \(\mathcal{A}\) が存在すると仮定する。このとき、少なくとも
+    </p>
+    \[
+      \varepsilon\cdot Q^{-(s+1)}
+      - \sum_{m=1}^{s}\frac{l_m(n_m-1)}{|S_m|}
+    \]
+    <p>
+      の確率で、\(\mathrm{RUR}_\Pi\) ゲームに勝利する transcript の組
+      \((\tau_0,\tau_1)\) を、\(\Pi\) に対する
+      \((l_1,\ldots,l_s)\)-coordinate-wise、
+      \((n_1,\ldots,n_s)\)-special sound な受理 transcript 木 \(\mathcal{T}\)
+      とともに出力する期待 PPT オラクルアルゴリズム \(\mathsf{Ext}^{\mathcal{A}}\)
+      が存在する。さらに、transcript 木 \(\mathcal{T}\) は \(\tau_0\) または
+      \(\tau_1\) のいずれかを含む。
+    </p>
+  </div>
+
+  <p>
+    上記の補題は、ある方式に対する RUR 敵対者から (CW)SS 木を抽出する一般的な
+    方法を与える。ここからは、CMNW 方式に固有の結果に焦点を当てる。まず、
+    CWSS transcript 木から抽出された witness に対してプロトコルを正直に実行して
+    得られる prover メッセージを、木に含まれるある transcript 内の対応する
+    prover メッセージと比較する。
+  </p>
+
+  <div class="lem" id="lemma9">
+    <p>
+      <span class="lem-title">補題 9</span>
+      \(\mathcal{T}\) を、[CMNW24] で定義された、CMNW プロトコルにおける CWSS
+      witness 抽出に必要な、完全で受理される transcript の CWSS 木とする。さらに
+      \[
+        \tau_j := (z_0,\mathbf{C}_1,\ldots,\mathbf{C}_i,z_{j,i},
+        \mathbf{C}_{j,i+1},\ldots,\mathbf{C}_{j,l},z_{j,l})
+        \quad \text{for } j=0,1
+      \]
+      を、\(\mathrm{RUR}_{\mathrm{CMNW}}\) ゲームに勝利し、かつ
+      \((i+1)\) 番目の prover メッセージ \(z_{0,i}\neq z_{1,i}\) で最初に異なる
+      transcript の組とする。\(\tau_0\in\mathcal{T}\) と仮定する。このとき、
+      \(\mathcal{T}\) と \(\tau_0\) が与えられれば、
+      \((\mathrm{pp},x_i,\tilde{w}_i)\in
+      \mathsf{R}_{\ell-i,2^{\ell-i}\beta_0}\)
+      を満たす witness \(\tilde{w}_i\) を抽出できる。さらに、
+      \(\tilde{z}_i\leftarrow P_i(\mathrm{pp},x_i,\tilde{w}_i)\) に対して
+      \(\tilde{z}_i=z_{0,i}\) である。
+    </p>
+  </div>
+
+  <p>
+    次に、抽出された witness \(w_i^*\) と第 2 の transcript \(\tau_1\) の
+    challenge を用いて、\(i\) 番目の prover メッセージ以降を正直に実行して生成した
+    transcript を考える。これら 2 つの transcript の最終 prover メッセージを
+    比較する。
+  </p>
+
+  <div class="lem" id="lemma10">
+    <p>
+      <span class="lem-title">補題 10</span>
+      \(\tau_1\) と \(\tilde{w}_i\) を補題 9 で定義されたものとし、
+    </p>
+    \[
+      (x_0,x_1,\ldots,x_i,x_{1,i+1},\ldots,x_{1,l})
+    \]
+    <p>
+      を transcript \(\tau_1\) に対応する statement の列とする。
+      \(\tilde{x}_i:=x_i\) と置き、
+    </p>
+    \[
+      \tilde{\tau}:=(z_0,\mathbf{C}_1,\ldots,\mathbf{C}_i,\tilde{z}_i,
+      \mathbf{C}_{1,i+1},\ldots,\mathbf{C}_{1,l},\tilde{z}_l)
+    \]
+    <p>
+      を定義する。ここで \(d=i,i+1,\ldots,l-1\) に対して
+    </p>
+    \[
+      \begin{gathered}
+        \tilde{z}_d := P_d(\mathrm{pp},\tilde{x}_d,\tilde{w}_d),\\
+        \tilde{x}_{d+1}:=\mathrm{NextX}_d(\mathrm{pp},\tilde{x}_d,\tilde{z}_d,
+        \mathbf{C}_{1,d+1}),\\
+        \tilde{w}_{d+1}:=\mathrm{NextW}_d(\mathrm{pp},\tilde{x}_d,\tilde{w}_d,
+        \mathbf{C}_{1,d+1}),
+      \end{gathered}
+    \]
+    <p>とし、最後に \(\tilde{z}_l:=\tilde{w}_l\) とする。このとき、</p>
+    \[
+      z_{1,l}=\tilde{z}_l \;\land\; x_{1,l}=\tilde{x}_l
+    \]
+    <p>
+      が成り立つか、さもなくば行列 \(\mathbf{A}\) に対する SIS を得る。
+    </p>
+  </div>
+
+  <p>
+    補題 10 の証明は暗黙に、SIS が困難であると仮定すれば、\(\tau_1\) と
+    \(\tilde{\tau}\) において prover メッセージの「\(\mathbf{y}\)」部分がすべて
+    等しい、すなわち \(d=i\ldots l-1\) に対して
+    \(\mathbf{y}_d=\tilde{\mathbf{y}}_d\) でなければならないことを述べている。
+    しかし prover メッセージの「\(\mathbf{v}\)」部分はどうだろうか。次の補題が
+    この問題を扱う。
+  </p>
+
+  <div class="lem" id="lemma11">
+    <p>
+      <span class="lem-title">補題 11</span>
+      補題 10 の記法を引き継ぐ。任意の \(d\in[i,l-1]\) に対して、
+      \(\mathbf{v}_d\neq\tilde{\mathbf{v}}_d\) ならば、確率 \(2^{-\kappa}\) を除いて
+      \(\mathbf{C}_{1,d+1}\leftarrow\{0,1\}^{r\kappa\times\kappa}\) の選択について
+      \(x_{1,d+1}=\tilde{x}_{d+1}\) である。
+    </p>
+  </div>
+
+  <p>
+    以上の補題を組み合わせて、CMNW24 が random-challenge unique responses を
+    満たすことを証明する。
+  </p>
+
+  <div class="thm" id="thm2">
+    <p>
+      <span class="thm-title">定理 2（RUR）</span>
+      \(\kappa=O(\lambda)\) とする。\(\mathrm{Ver}\) オラクルへのクエリを高々
+      \(Q\) 回行い、CMNW に対する random challenge unique responses ゲームに
+      確率 \(\varepsilon\) で勝利する PPT 敵対者 \(\mathcal{A}\) が存在すると
+      仮定する。このとき、\(\mathrm{SIS}_{n,r n\alpha,2^{l+1}\beta_0}\) を
+      少なくとも \(\varepsilon\cdot Q^{-l}-\operatorname{negl}(n)\) の確率で
+      解く期待 PPT 敵対者 \(\mathcal{B}\) が存在する。
+    </p>
+  </div>
+
+  <div class="proof">
+    <p>
+      <span class="proof-title">証明.</span>
+      \(\mathcal{B}\) はまず、補題 8 の \(\mathsf{Ext}\) と同じ手順に従い、
+      完全で受理される transcript の CWSS 木 \(\mathcal{T}\) と、
+      \(\mathrm{RUR}_{\mathrm{CMNW}}\) ゲームに勝利する 2 つの transcript
+      \((\tau_0,\tau_1)\) を得る。そのうち 1 つ、例えば \(\tau_0\) は
+      \(\mathcal{T}\) に含まれる。補題 8 により、この手順の成功確率は
+      \(\varepsilon\cdot Q^{-l}-\frac{l r\kappa}{2^{\kappa}}\) である。
+    </p>
+    <p>
+      \(\tau_0\) と \(\tau_1\) が \((i+1)\) 番目の prover メッセージで最初に異なると
+      仮定する。このとき \(\mathcal{B}\) は、補題 9 とまったく同様に、CWSS
+      transcript 木から witness \(\tilde{w}_i\) を抽出する。さらに補題 10 と
+      同様に、抽出した witness \(\tilde{w}_i\) と \(\tau_1\) の challenge を用いて
+      transcript を正直に生成する。
+    </p>
+    <p>
+      いま、ある \(d\in[i,l]\) に対して
+      \(\mathbf{y}_{1,d}\neq\tilde{\mathbf{y}}_d\) なら、SIS 解
+      \(\mathbf{y}_{1,d}-\tilde{\mathbf{y}}_d\) を出力すれば完了である。
+      そうでなく \(\mathbf{v}_i\neq\tilde{\mathbf{v}}_i\) と仮定すると、
+      補題 11 から、圧倒的な確率で
+      \(x_{1,i+1}\neq\tilde{x}_{i+1}\) でなければならず、これは
+      \(\mathbf{v}_{i+1}\neq\tilde{\mathbf{v}}_{i+1}\) を意味する。
+      これを再帰的に続けると \(\mathbf{v}_{l-1}\neq\tilde{\mathbf{v}}_{l-1}\)
+      の部分に到達する。すると再び圧倒的な確率で補題 11 から
+      \(x_l\neq\tilde{x}_l\) が従う。しかし補題 10 と矛盾する。したがって
+      \(\mathbf{v}_i=\tilde{\mathbf{v}}_i\) でなければならない。この場合、
+      補題 9 から \(z_{1,i}=\tilde{z}_i=z_{0,i}\) となり、
+      \(\tau_0\) と \(\tau_1\) が \((i+1)\) 番目の prover メッセージで異なることに
+      矛盾する。よって、唯一の可能性はある \(d\in[i,l]\) について
+      \(\mathbf{y}_{1,d}\neq\tilde{\mathbf{y}}_d\) となることであり、その場合は
+      SIS を解くことができる。\(\square\)
+    </p>
+  </div>
+
+  <div class="remark" id="remark3">
+    <p>
+      <span class="remark-title">注記 3</span>
+      \(Q=\mathrm{poly}(n)\) かつ表 1 のように
+      \(l=O(\log L/\log\lambda)\) のとき、還元損失 \(Q^l\) は
+      \(\mathrm{poly}(L)\) のオーダーである。
+    </p>
+  </div>
+
+  <p>
+    次に、random-challenge special soundness（定義 10 参照）を証明する。
+    このため、いくつかの有用な補題を思い出す。最初のものは [BHR+21,
+    Lemma A.1] に由来し、ランダムな二元行列が右逆行列を持つ確率を述べる。
+  </p>
+
+  <div class="lem" id="lemma12">
+    <p>
+      <span class="lem-title">補題 12（[BHR+21]）</span>
+      \(n,m\in\mathbb{N}\) かつ \(m\ge 5n\) とし、
+      \(\mathbf{A}\leftarrow\{0,1\}^{n\times m}\) を一様ランダムにサンプルされた
+      二元行列とする。\(\mathbf{A}\) が整数右逆行列
+      \(\mathbf{B}\in\mathbb{Z}^{m\times n}\)（すなわち
+      \(\mathbf{A}\mathbf{B}=\mathbf{I}_n\)）を持つ確率は少なくとも
+      \(1-2^{-\Omega(n)}\) である。
+    </p>
+  </div>
+
+  <p>
+    2 つ目の補題は暗黙に右逆行列 \(\mathbf{B}\) のノルムを述べている。
+  </p>
+
+  <div class="lem" id="lemma13">
+    <p>
+      <span class="lem-title">補題 13（[KB79]）</span>
+      \(\mathbf{A}\in\{0,1\}^{n\times m}\) を整数右逆行列を持つ二元行列とする。
+      このとき、\(\mathbf{A}\) の右逆行列
+      \(\mathbf{B}\in\mathbb{Z}^{m\times n}\) を計算する多項式時間アルゴリズムで、
+      その係数のビット長が \(O(m^4\log m)\) であるものが存在する。
+    </p>
+  </div>
+  <div class="proof">
+    <p>
+      <span class="proof-title">証明.</span>
+      結果は [KB79] の多項式時間 Hermite 標準形アルゴリズムから直接従う。
+      \(\mathbf{A}\) が整数右逆行列を持つので、\(\mathbf{A}\) の Hermite 標準形は
+      \(\mathbf{A}\mathbf{K}=[\mathbf{I}_n\,|\,\mathbf{H}']\) である。ただし
+      \(\mathbf{K}\) は乗数行列である。さらにこの \(\mathbf{K}\) は多項式時間で
+      計算でき、その係数は
+      \(\|\mathbf{K}\|_\infty\le(2m)^{O(m^4)}
+      =2^{O(m^4\log m)}\) で抑えられる。逆行列 \(\mathbf{B}\) は
+      \(\mathbf{K}\) の最初の \(n\) 列として抽出できる。
+    </p>
+  </div>
+
+  <p>
+    random-challenge special soundness を証明する準備ができた。
+    「ラウンドごと」に証明するため、まず次の結果を示す。
+  </p>
+
+  <div class="lem" id="lemma14">
+    <p>
+      <span class="lem-title">補題 14（ラウンドごとの RSS）</span>
+      \((\mathsf{R}_{\ell-i,\beta^*_{\ell-i}})_{i\in[0,\ell]}\) を \(\Pi\) に対する
+      関係のタプルとし、
+      \(\beta^*_{\ell-i}:=2^{O((\ell-i)(r\kappa)^4\log(r\kappa))}\beta_0^*\)
+      とする。各 \(i\in[0,\ell-1]\) に対して、statement
+    </p>
+    \[
+      x_i=(\mathbf{A},\mathbf{t}^{(i)},\mathbf{u}^{(i)},(\mathbf{X}_j)_j)
+    \]
+    <p>および \(5r\) 個の transcript</p>
+    \[
+      \begin{gathered}
+        (z_i,\mathbf{C}_{i+1,k},w_{i+1}^{(k)})\\
+        =\Big(\mathbf{s}_0^{(i)},\mathbf{C}_{i+1,k},
+        \big((\mathbf{s}_j^{(i+1)})_{j\in[0,\ell-i-1]},
+        \mathbf{f}_k^{(i+1)}\big)\Big)
+      \end{gathered}
+    \]
+    <p>が次を満たすとき、効率的アルゴリズム \(\mathsf{Ext}_i\) が存在する。</p>
+    <ol>
+      <li>\(V_i(\mathrm{pp},x_i,z_i)=1\)。</li>
+      <li>すべての \(k\in[5r]\) に対して
+        \(\mathbf{C}_{i+1,k}\leftarrow\{0,1\}^{r\kappa\times\kappa}\)。</li>
+      <li>すべての \(k\in[5r]\) に対して
+        \((x_{i+1}^{(k)},w_{i+1}^{(k)})\in
+        \mathsf{R}_{\ell-i-1,\beta^*_{\ell-i-1}}\)。ここで
+        \(x_{i+1}^{(k)}=\mathrm{NextX}_i(\mathrm{pp},x_i,z_i,
+        \mathbf{C}_{i+1}^{(k)})\)。</li>
+    </ol>
+    <p>
+      そのとき \(\mathsf{Ext}_i\) は、確率 \(2^{-\Omega(r\kappa)}\) を除いて、
+      \((x_i,w_i)\in\mathsf{R}_{\ell-i,\beta^*_{\ell-i}}\) を満たす
+      witness \(w_i\) を出力する。
+    </p>
+  </div>
+  <div class="proof">
+    <p>
+      <span class="proof-title">証明.</span>
+      [CMNW24, Lemma 3] と同じ方針に従う。ただし、coordinate-wise 構造を持つ
+      challenge ではなく、ランダムな二元 challenge の右逆行列を導出する点が
+      異なる。したがって証明で変更されるのは、抽出された witness のノルム上界の
+      部分だけである。すべての challenge 行列の連結
+      \([\mathbf{C}_{i+1,0}\,|\,\mathbf{C}_{i+1,1}\,|\,\cdots\,|\,
+      \mathbf{C}_{i+1,5r-1}]\in\{0,1\}^{r\kappa\times 5r\kappa}\)
+      を考える。補題 12 により、確率 \(2^{-\Omega(r\kappa)}\) を除いて、
+      \([\mathbf{C}_{i+1,0}\,|\,\cdots\,|\,\mathbf{C}_{i+1,5r-1}]
+      \cdot\mathbf{H}_{i+1}=\mathbf{I}_{r\kappa}\)
+      を満たす整数右逆行列
+      \(\mathbf{H}_{i+1}\in\mathbb{Z}_q^{5r\kappa\times r\kappa}\)
+      が存在する。
+    </p>
+    <p>
+      さらに補題 13 により、\(\mathsf{Ext}_i\) はそのような逆行列を
+      \(\|\mathbf{H}_{i+1}\|_\infty\le
+      2^{O((5r\kappa)^4\log(5r\kappa))}
+      =2^{O((r\kappa)^4\log(r\kappa))}\)
+      の下で効率的に計算でき、そのような逆行列が存在しない場合は \(\perp\) を
+      出力できる。最後に \(\mathsf{Ext}_i\) は
+      \(w_i:=((\mathbf{s}_j^{(i)})_{j\in[0,\ell-i]},\mathbf{f}^{(i)})\)
+      を出力する。ここで
+    </p>
+    \[
+      \mathbf{s}_0^{(i)}:=z_i,\qquad
+      \mathbf{s}_j^{(i)}:=(\mathbf{H}_{i+1}^{\top}\otimes
+      \mathbf{I}_{r^j n\alpha})\cdot
+      \begin{bmatrix}
+        \mathbf{s}_{j-1,1}^{(i+1)}\\
+        \vdots\\
+        \mathbf{s}_{j-1,5r}^{(i+1)}
+      \end{bmatrix}
+      \quad \text{for } j\in[\ell-i].
+    \]
+    <p>
+      \(V_i(\mathrm{pp},x_i,z_i)=1\) より
+      \(\|\mathbf{s}_0^{(i)}\|\le\beta^*_{\ell-i}\) である。さらに、すべての
+      \(k\in[5r]\) について
+      \((x_{i+1}^{(k)},w_{i+1}^{(k)})\in
+      \mathsf{R}_{\ell-i-1,\beta^*_{\ell-i-1}}\) なので、
+      すべての \(j\in[\ell-i]\) に対して
+    </p>
+    \[
+      \begin{gathered}
+        \|\mathbf{s}_j^{(i)}\|
+        \le 5r\kappa\cdot\|\mathbf{H}_{i+1}\|_\infty
+        \cdot\beta^*_{\ell-i-1}\\
+        \le r\kappa\cdot2^{O((r\kappa)^4\log(r\kappa))}
+        \cdot2^{O((\ell-i-1)(r\kappa)^4\log(r\kappa))}\beta_0^*\\
+        =2^{O((\ell-i)(r\kappa)^4\log(r\kappa))}\beta_0^*.
+      \end{gathered}
+    \]
+    <p>多項式評価の statement についても同様に証明する。\(\square\)</p>
+  </div>
+
+  <p>
+    最後に、上記で定義した抽出器を用いて random-challenge special soundness を
+    証明する。
+  </p>
+
+  <div class="thm" id="thm3">
+    <p>
+      <span class="thm-title">定理 3（RSS）</span>
+      効率的抽出器 \(\mathsf{Ext}\) が存在し、\((5r,\ldots,5r)\)
+      random-challenge special sound な transcript 木 \(\mathcal{T}\) と
+      任意の statement \(x\) を入力として、少なくとも
+      \[
+        1-2^{-\Omega(r\kappa)}\cdot\frac{1-(5r)^l}{1-5r}
+      \]
+      の確率で \(\bar{w}\in\mathcal{W}\cup\{\perp\}\) を出力し、
+      \(\bar{w}\neq\perp\) かつ
+      \((x,\bar{w})\in\mathsf{R}_{\ell,\beta^*_\ell}\) を満たす。ここで
+      \[
+        \beta^*_\ell\in
+        2^{O(\ell\cdot(r\kappa)^4\log(r\kappa))}\beta_0^*.
+      \]
+    </p>
+  </div>
+  <div class="proof">
+    <p>
+      <span class="proof-title">証明.</span>
+      ラウンドごとの抽出器 \(\mathsf{Ext}_i\) を再帰的に呼び出す。
+      transcript 木から、深さ \(l-1\) にあるすべての \((5r)^l-1\) 個の
+      prover メッセージを考える。その各々は \(5r\) 個の子を持つ。
+      木内の各 transcript は有効なので、次が成り立つ。
+    </p>
+    <ol>
+      <li>\(V_{l-1}(\mathrm{pp},x_{l-1}^{(j)},z_{l-1}^{(j)})=1\)。</li>
+      <li>すべての \(k\in[5r]\) に対して
+        \(\mathbf{C}_l^{(j,k)}\leftarrow\{0,1\}^{r\kappa\times\kappa}\)。</li>
+      <li>すべての \(k\in[5r]\) に対して
+        \((x_l^{(j,k)},w_l^{(j,k)})\in\mathsf{R}_{0,\beta_0^*}\)。
+        ここで \(x_l^{(j,k)}=
+        \mathrm{NextX}_{l-1}(\mathrm{pp},x_{l-1}^{(j)},z_{l-1}^{(j)},
+        c_l^{(j,k)})\)。</li>
+    </ol>
+    <p>
+      ここで \(j\in[(5r)^{l-1}]\) は木の深さ \(l-1\) にある各 prover
+      メッセージの添字である。したがって \(\mathsf{Ext}\) は各
+      \(j\in[(5r)^{l-1}]\) に対してラウンドごとの抽出器
+      \(\mathsf{Ext}_{l-1}\) を呼び出し、
+      \((x_{l-1}^{(j)},w_{l-1}^{(j)})\in\mathsf{R}_{1,\beta_1^*}\)
+      を満たす witness \(w_{l-1}^{(j)}\) を得る。いずれかの呼び出しが
+      \(\perp\) を返したなら、\(\mathsf{Ext}\) は中断して \(\perp\) を出力する。
+    </p>
+    <p>
+      \(\mathsf{Ext}\) が中断しないと仮定すると、木の最終レベル
+      \((z_{l-1}^{(j)},\mathbf{C}_l^{(j,k)},w_l^{(j,k)})\)
+      を抽出された witness \(w_{l-1}^{(j)}\) で置き換え、関係のタプル
+      \((\mathsf{R}_{\ell,\beta_\ell^*},\ldots,\mathsf{R}_{1,\beta_1^*})\)
+      に対する深さ \(l-1\) の transcript 木を構成する。同じ手順を
+      ラウンドごとの各抽出器について順番に計 \(l\) 回繰り返すと、
+      \((x_0,w_0)\in\mathsf{R}_{\ell,\beta_\ell^*}\) を満たす単一の
+      witness \(\bar{w}:=w_0\) が抽出される。最後に \(\mathsf{Ext}\) は
+      \(\bar{w}\) を出力する。
+    </p>
+    <p>
+      次に、ラウンドごとの抽出器のいずれかが失敗する確率を考える。各呼び出しは
+      確率 \(2^{-\Omega(r\kappa)}\) で失敗しうる。各深さ
+      \(i\in[0,l-1]\) について、\(\mathsf{Ext}\) は \(\mathsf{Ext}_i\) を
+      合計 \((5r)^i\) 回呼び出さねばならない。したがって総誤差は
+    </p>
+    \[
+      \begin{gathered}
+        \Pr[\perp\leftarrow\mathsf{Ext}(T)]
+        \le \sum_{i=0}^{l-1}(5r)^i\cdot2^{-\Omega(r\kappa)}\\
+        =2^{-\Omega(r\kappa)}\cdot
+        \frac{(5r)^l-1}{5r-1}.
+      \end{gathered}
+    \]
+    <p>となる。\(\square\)</p>
+  </div>
+
+  <h3 id="s4-4">4.4 漸近解析</h3>
+
+  <p>
+    表 1 に漸近的なパラメータ選択を与える。特に、折り畳み因子
+    \(r\in O(n)\)、分解係数のサイズ \(\beta=1\)（したがって
+    \(\alpha=\log q\)）と設定する。このとき、抽出された witness の係数の
+    ビット長は
+    \(\log\beta^*_\ell\in
+    O(l\cdot\mathrm{poly}(n)\cdot\log n)
+    =O(\log L\cdot\mathrm{poly}(n))\) である。漸近的には、
+    \(\mathrm{SIS}_{n,r n\alpha,2\beta^*_\ell}\) が困難となるように、
+    法 \(q=\mathrm{poly}(\beta^*_\ell)\) と設定でき、したがって
+    \(\log q\in O(\log L\cdot\mathrm{poly}(n))\) である。そのとき、
+    コミットメントと proof のサイズ（ビット単位）は
+  </p>
+
+  \[
+    \begin{gathered}
+      \text{コミットメントサイズ}
+      = \kappa n \log q \in O\big(\mathrm{poly}(n)\cdot\log L\big),\\
+      \text{proof サイズ}
+      = \sum_{i=0}^{\ell}\Big(
+        r\kappa n\alpha\log\big((r\kappa)^i\big)
+      \Big)\\
+      \in O\left(
+        \mathrm{poly}(n)\cdot\log L\cdot
+        \frac{l(l+1)}{2}\log\mathrm{poly}(n)
+      \right)\\
+      \in O\big(\mathrm{poly}(n)\cdot\mathrm{poly}(\log L)\big),
+    \end{gathered}
+  \]
+  <p>
+    となり、いずれも witness サイズ \(L\) に対して漸近的に簡潔である。
+    健全性誤差は
+  </p>
+  \[
+    \begin{gathered}
+      \text{健全性誤差}
+      \in 2^{-\Omega(\mathrm{poly}(n))}\cdot
+      O\left(n^{\frac{\log L}{\log n}}\right)\\
+      =2^{-\Omega(\mathrm{poly}(n))}\cdot O(n^{\log_n L})\\
+      =2^{-\Omega(\mathrm{poly}(n))}\cdot O(L).
+    \end{gathered}
+  \]
+
+  <table class="param">
+    <caption>表 1：CMNW コミットメント方式に対する漸近的パラメータ選択。</caption>
+    <thead>
+      <tr><th>パラメータ</th><th>値</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>\(\log q\)</td><td>\(O(\log L\cdot\mathrm{poly}(n))\)</td></tr>
+      <tr><td>\(n\)</td><td>\(O(n)\)</td></tr>
+      <tr><td>\(r\)</td><td>\(O(n)\)</td></tr>
+      <tr><td>\(\alpha\)</td><td>\(O(\log L\cdot\mathrm{poly}(n))\)</td></tr>
+      <tr><td>\(\kappa\)</td><td>\(O(n)\)</td></tr>
+      <tr><td>\(l\)</td><td>\(O\left(\dfrac{\log L}{\log r}\right)\)</td></tr>
+      <tr><td>\(\beta\)</td><td>\(O(1)\)</td></tr>
+      <tr><td>\(\beta^*_l\)</td><td>\(O(\log L\cdot\mathrm{poly}(n))\)</td></tr>
+      <tr><td>コミットメントサイズ</td><td>\(O(\log L\cdot\mathrm{poly}(n))\)</td></tr>
+      <tr><td>proof サイズ</td><td>\(O(\mathrm{poly}(\log L))\cdot\mathrm{poly}(n)\)</td></tr>
+    </tbody>
+  </table>
+
+  <p>
+    <span class="lead">簡潔で straight-line 抽出可能な格子 PCS</span>
+    最後に、上記で適応させた CMNW 評価証明に、我々の多ラウンド Fischlin 変換を
+    適用して得られる straight-line 抽出可能な非対話引数の漸近的な proof サイズを
+    考える。[RT25] と同様のパラメータ選択に従い、各 \(i\in[s]\) に対して
+    \(k_i=c n_i\) を選ぶと、知識健全性誤差
+  </p>
+
+  \[
+    \left(\frac{K\cdot s}{c}\cdot 2^{-\ell}\right)^t
+    +\operatorname{negl}(n)
+  \]
+
+  <p>
+    が得られる。ここで \(K=\prod_{i=1}^{s}k_i\) である。
+    \(\left(\frac{K\cdot s}{c}\cdot2^{-\ell}\right)\le 1/2\)
+    となるように \(c\) と \(\ell\) を選べば、高々 \(2^{-t}\) の知識健全性誤差を
+    達成できる。さらに、\(K\cdot2^{-\ell}\ge\ln(2t)\) を満たすように
+    \(c,\ell,t\) を選べば、完全性誤差を高々 \(1/2\) にできる。
+    上記の制約を満たすようにパラメータ \(c,\ell,t\) を選ぶ。まず、知識健全性誤差を
+    高々 \(2^{-n}\) にするために、繰り返し数 \(t\in O(n)\) と設定する。次に、
+    \(c\ge 2\cdot s\cdot K\cdot2^{-\ell}\ge 2\cdot s\cdot\ln(2t)\)
+    が必要なので、\(l\) を次のように設定する。
+  </p>
+
+  \[
+    c\in O(s\cdot\log t)
+    =O\left(\frac{\log L}{\log n}\cdot\log n\right)
+    =O(\log L).
+  \]
+
+  <p>
+    最後に、2 つの制約を満たすために [RT25] と同様に
+  </p>
+
+  \[
+    2^\ell\in O\left(
+      \frac{\log^s n\cdot\prod_{i=1}^{s}n_i}{\log n}
+    \right)
+    =O\left(n^{\frac{\log L}{\log n}}\right)
+  \]
+
+  <p>と設定する。</p>
+
+  <p>
+    非対話 prover \(P_{\mathrm{ni}}\) が非効率的にならないことを保証するため、
+    \(P_{\mathrm{ni}}\) に必要な計算量を確認する。最悪の場合、
+    \(P_{\mathrm{ni}}\) は \(k_i=c\cdot n_i\) に対する
+    \((k_1,\ldots,k_s)\)-完全木を構成しなければならない。したがってその実行時間は、
+    基礎となる CMNW prover を合計
+    \((c\cdot n_i)^s\in
+    O\left((\log L\cdot n)^{\frac{\log L}{\log n}}\right)\)
+    回呼び出すことで抑えられる。
+  </p>
+  <p>
+    straight-line 抽出可能な非対話引数の最終的な proof サイズは、基礎プロトコルの
+    \(t\) 個の transcript のサイズによって支配される。以上から、非対話引数は
+    漸近的に
+  </p>
+  \[
+    O(n)\cdot O(\mathrm{poly}(\log L))\cdot\mathrm{poly}(n)
+    =O\big(\mathrm{poly}(\log L)\cdot\mathrm{poly}(n)\big)
+  \]
+  <p>の proof サイズを持つと結論できる。</p>
+
+  <div class="thm" id="thm4">
+    <p>
+      <span class="thm-title">定理 4（簡潔で straight-line 抽出可能な格子 PCS）</span>
+      \((P_{\mathrm{ni}},V_{\mathrm{ni}})\) を、上記のパラメータ領域の下で、
+      我々の多ラウンド Fischlin 変換（§3）を用いて CMNW 方式（§4）を変換して
+      得られる非対話多項式評価引数とする。このとき
+      \((P_{\mathrm{ni}},V_{\mathrm{ni}})\) は、proof サイズ
+      \[
+        O\big(\mathrm{poly}(\log L)\cdot\mathrm{poly}(n)\big)
+      \]
+      を持つ、簡潔で非対話な straight-line 知識引数である。ここで \(L\) は
+      witness 多項式のサイズである。
+    </p>
+  </div>
+
+  <h2 id="ack">謝辞</h2>
+  <p>
+    本論文の初期段階における有益な議論に対して、Nina Bindel、Andreas Hülsing、
+    Christian Majenz、Anand Kumar Narayanan に感謝する。また、ASIACRYPT 2026 の
+    査読者による有益なコメントに感謝する。
+  </p>
+</section>
+
+<section id="footnotes" class="footnotes">
+  <h2>脚注</h2>
+  <ol>
+    <li>
+      [GKO+23] は、任意の簡潔な simulation-extractable NIZK を、いわゆる global
+      random oracle モデル [CJS14] において簡潔な UC-secure なものへ変換する
+      compiler を与えている。これは我々の仕事と同様に（Fischlin 変換 [Fis05] の
+      変種）を用いている。しかし、その論文は pre-quantum setting に焦点を当てており、
+      我々と異なり transparent setup も提供していない。
+    </li>
+    <li>
+      技術的には、[Kat21] は初期 witness をコミットして proof に含めるために
+      linear homomorphic commitments を用いている。しかしこれらのコミットメントは、
+      標準的なコミットメントのように圧縮的ではない。
+    </li>
+    <li>
+      厳密には、簡単のため非適応的な知識健全性を定義している。しかし [RT25] と
+      同様に、本論文の straight-line 抽出器は、悪意ある prover \(P^*\) が
+      challenge statement \(x\) を選択する適応的設定へも straightforward に拡張できる。
+    </li>
+    <li>
+      そうでなければ、これらの仮定のいずれかに違反する任意の prover \(P^*\) に対して、
+      オラクル \(\mathcal{O}\) へのクエリ数が高々
+      \(\tilde{Q}\le(Q+t)\cdot(s+1)\) で、これらの仮定を満たし、かつ同時に
+      成功確率が \(P^*\) の成功確率以上である別の prover \(\tilde{P}^*\) が存在する。
+    </li>
+    <li>
+      もし \(j_{1,i}\) 番目の辺が空でないなら、仮定 2 により同じベクトル
+      \(\tilde{\mathbf{c}}_{1,i}\) でラベル付けされるべきである。
+    </li>
+    <li>
+      これは \(E\) が多項式時間で動くことを保証するためである。
+    </li>
+    <li>
+      より具体的には、そのような \((n_1,\ldots,n_s)\)-完全部分木では、レベル
+      \(m\in[s]\) の各「prover メッセージ節点」はちょうど \(n_m\) 本の出辺を持ち、
+      それらの辺をラベル付けする \(\mathcal{C}_m\) 内の challenge ベクトルは
+      pairwise distinct である。
+    </li>
+    <li>
+      また、
+      \(\mathbf{j}_i=(j_1,\ldots,j_k,j_{k+1},\ldots,j_s)\) および
+      \(\mathbf{j}_i'=(j_1,\ldots,j_k,j_{k+1}',\ldots,j_s')\) である。
+    </li>
+  </ol>
+</section>
+
+<section id="refs" class="refs">
+  <h2>参考文献</h2>
+  <ol>
+    <li><span class="refkey">[AAB+24]</span> Marius, A., Aardal, D.F., Aranha, K., Boudgoust, S., Kolby, A., Takahashi: aggregating falcon signatures with LaBRADOR. In: Reyzin, L., Stebila, D. (eds.) CRYPTO 2024. Part I, volume 14920 of LNCS, pp. 71–106. Springer, Cham (2024). https://doi.org/10.1007/978-3-031-68376-3_3</li>
+    <li><span class="refkey">[ACK21]</span> Attema, T., Cramer, R., Kohl, L.: A compressed Σ-protocol theory for lattices. In: Malkin and Peikert [MP21], pp. 549–579</li>
+    <li><span class="refkey">[AF22]</span> Attema, T., Fehr, S.: Parallel repetition of \((k_1,\ldots,k_\mu)\)-special-sound multi-round interactive proofs. In: Dodis, Y., Shrimpton, T. (eds.) CRYPTO 2022. Part I, volume 13507 of LNCS, pp. 415–443. Springer, Cham (2022). https://doi.org/10.1007/978-3-031-15802-5_15</li>
+    <li><span class="refkey">[AFK22]</span> Attema, T., Fehr, S., Klooß, M.: Fiat-Shamir transformation of multi-round interactive proofs. In: Kiltz, E., Vaikuntanathan, V. (eds.) TCC 2022. Part I, volume 13747 of LNCS, pp. 113–142. Springer, Cham (2022). https://doi.org/10.1007/978-3-031-22318-1_5</li>
+    <li><span class="refkey">[AFLN24]</span> Albrecht, M.R., Fenzi, G., Lapiha, O., Nguyen, N.K.: SLAP: Succinct lattice-based polynomial commitments from standard assumptions. In: Joye, M., Leander, G. (eds.) EUROCRYPT 2024. Part VII, volume 14657 of LNCS, pp. 90–119. Springer, Cham (2024). https://doi.org/10.1007/978-3-031-58754-2_4</li>
+    <li><span class="refkey">[Ajt96]</span> Ajtai, M.: Generating hard instances of lattice problems (extended abstract). In 28th ACM STOC, pp. 99–108. ACM Press (1996)</li>
+    <li><span class="refkey">[AKSY22]</span> Agrawal, S., Kirshanova, E., Stehlé, D., Yadav, A.: Practical, round-optimal lattice-based blind signatures. In: Yin, H., Stavrou, A., Cremers, C., Shi, E. (eds.) ACM CCS 2022, pp. 39–53. ACM Press (2022)</li>
+    <li><span class="refkey">[AL21]</span> Albrecht, M.R., Lai, R.W.F.: Subtractive sets over cyclotomic rings. In: Malkin, T., Peikert, C. (eds.) CRYPTO 2021. LNCS, vol. 12826, pp. 519–548. Springer, Cham (2021). https://doi.org/10.1007/978-3-030-84245-1_18</li>
+    <li><span class="refkey">[BBC+18]</span> Baum, C., Bootle, J., Cerulli, A., del Pino, R., Groth, J., Lyubashevsky, V.: Sublinear lattice-based zero-knowledge arguments for arithmetic circuits. In: Shacham, H., Boldyreva, A. (eds.) CRYPTO 2018. LNCS, vol. 10992, pp. 669–699. Springer, Cham (2018). https://doi.org/10.1007/978-3-319-96881-0_23</li>
+    <li><span class="refkey">[BC25]</span> Boneh, D., Chen, B.: LatticeFold: a lattice-based folding scheme and its applications to succinct proof systems. In: Hanaoka, G., Yang, B.Y. (eds.) Advances in Cryptology – ASIACRYPT 2025. ASIACRYPT 2025. Lecture Notes in Computer Science, vol. 16247, pp. 330–362. Springer, Singapore (2026). https://doi.org/10.1007/978-981-95-5099-9_11</li>
+    <li><span class="refkey">[BCS16]</span> Ben-Sasson, E., Chiesa, A., Spooner, N.: Interactive oracle proofs. In: Hirt, M., Smith, A. (eds.) TCC 2016. LNCS, vol. 9986, pp. 31–60. Springer, Heidelberg (2016). https://doi.org/10.1007/978-3-662-53644-52</li>
+    <li><span class="refkey">[BCS21]</span> Bootle, J., Chiesa, A., Sotiraki, K.: Sumcheck arguments and their applications. In: Malkin, T., Peikert, C. (eds.) CRYPTO 2021. LNCS, vol. 12825, pp. 742–773. Springer, Cham (2021). https://doi.org/10.1007/978-3-030-84242-026</li>
+    <li><span class="refkey">[BF23]</span> Bünz, B., Fisch, B.: Multilinear schwartz-zippel mod N and lattice-based succinct arguments. In: Rothblum, G.N., Wee, H. (eds.) TCC 2023, Part III, volume 14371 of LNCS, pp. 394–423. Springer, Cham (2023). https://doi.org/10.1007/978-3-031-48621-0_14</li>
+    <li><span class="refkey">[BHR+21]</span> Block, A.R., Holmgren, J., Rosen, A., Rothblum, R.D., Soni, P.: Time- and space-efficient arguments from groups of unknown order. In: Malkin, T., Peikert, C. (eds.) CRYPTO 2021. LNCS, vol. 12828, pp. 123–152. Springer, Cham (2021). https://doi.org/10.1007/978-3-030-84259-85</li>
+    <li><span class="refkey">[BLNS20]</span> Bootle, J., Lyubashevsky, V., Nguyen, N.K., Seiler, G.: A non-PCP approach to succinct quantum-safe zero-knowledge. In: Micciancio, D., Ristenpart, T. (eds.) CRYPTO 2020. LNCS, vol. 12171, pp. 441–469. Springer, Cham (2020). https://doi.org/10.1007/978-3-030-56880-1_16</li>
+    <li><span class="refkey">[BS23]</span> Beullens, W., Seiler, G.: LaBRADOR: compact proofs for R1CS from module-SIS. In: Handschuh, H., Lysyanskaya, A. (eds.) Advances in Cryptology – CRYPTO 2023. CRYPTO 2023. Lecture Notes in Computer Science, vol. 14085, pp. 518–548. Springer, Cham (2023). https://doi.org/10.1007/978-3-031-38554-4_17</li>
+    <li><span class="refkey">[BTT22]</span> Boschini, C., Takahashi, A., Tibouchi, M.: MuSig-L: lattice-based multi-signature with single-round online phase. In: Dodis, Y., Shrimpton, T. (eds.) CRYPTO 2022. Part II, volume 13508 of LNCS, pp. 276–305. Springer, Cham (2022). https://doi.org/10.1007/978-3-031-15979-4_10</li>
+    <li><span class="refkey">[Can01]</span> Canetti, R.: Universally composable security: a new paradigm for cryptographic protocols. In 42nd FOCS, pp. 136–145. IEEE Computer Society Press (2001)</li>
+    <li><span class="refkey">[CDG+25]</span> Chen, M., Dey, P., Ganesh, C., Mukherjee, P., Sarkar, P., Sasmal, S.: Universally composable non-interactive zero-knowledge from sigma protocols via a new straight-line compiler. In: Jager, T., Pan, J. (eds.) PKC 2025. Part I, volume 15674 of LNCS, pp. 381–417. Springer, Cham (2025). https://doi.org/10.1007/978-3-031-91820-9_13</li>
+    <li><span class="refkey">[CHM+20]</span> Chiesa, A., Hu, Y., Maller, M., Mishra, P., Vesely, N., Ward, N.: Marlin: preprocessing zkSNARKs with universal and updatable SRS. In: Canteaut, A., Ishai, Y. (eds.) EUROCRYPT 2020. LNCS, vol. 12105, pp. 738–768. Springer, Cham (2020). https://doi.org/10.1007/978-3-030-45721-1_26</li>
+    <li><span class="refkey">[CJS14]</span> Canetti, R., Jain, A., Scafuro, A.: Practical UC security with a global random oracle. In: Ahn, G.-J., Yung, M., Li, N. (eds.) ACM CCS 2014, pp. 597–608. ACM Press (2014)</li>
+    <li><span class="refkey">[CMNW24]</span> Cini, V., Malavolta, G., Nguyen, N.K., Wee, H.: Polynomial commitments from lattices: post-quantum security, fast verification and transparent setup. Reyzin, L., Stebila, D. (eds.) Advances in Cryptology – CRYPTO 2024. CRYPTO 2024. Lecture Notes in Computer Science, vol. 14929, pp. 207–242. Springer, Cham (2024). https://doi.org/10.1007/978-3-031-68403-6_7</li>
+    <li><span class="refkey">[DFPS23]</span> Devevey, J., Fallahpour, P., Passelègue, A., Stehlé, D.: A detailed analysis of Fiat-Shamir with aborts. In: Handschuh, H., Lysyanskaya, A. (eds.) Advances in Cryptology – CRYPTO 2023. CRYPTO 2023. Lecture Notes in Computer Science, vol. 14085, pp. 327–357. Springer, Cham (2023). https://doi.org/10.1007/978-3-031-38554-4_11</li>
+    <li><span class="refkey">[DG23]</span> Dao, Q., Grubbs, P.: Spartan and bulletproofs are simulation-extractable (for free!). In: Hazay, C., Stam, M. (eds.) Advances in Cryptology – EUROCRYPT 2023. EUROCRYPT 2023. Lecture Notes in Computer Science, vol. 14005, pp. 531–562. Springer, Cham (2023). https://doi.org/10.1007/978-3-031-30617-4_18</li>
+    <li><span class="refkey">[Fis05]</span> Fischlin, M.: Communication-efficient non-interactive proofs of knowledge with online extractors. In: Shoup, V. (ed.) CRYPTO 2005. LNCS, vol. 3621, pp. 152–168. Springer, Heidelberg (2005). https://doi.org/10.1007/11535218_10</li>
+    <li><span class="refkey">[FMN24]</span> Fenzi, G., Moghaddas, H., Nguyen, N.K.: Lattice-based polynomial commitments: towards asymptotic and concrete efficiency. J. Cryptol. 37(3), 31 (2024)</li>
+    <li><span class="refkey">[FS87]</span> Fiat, A., Shamir, A.: How to prove yourself: practical solutions to identification and signature problems. In: Odlyzko, A.M. (ed.) CRYPTO 1986. LNCS, vol. 263, pp. 186–194. Springer, Heidelberg (1987). https://doi.org/10.1007/3-540-47721-7_12</li>
+    <li><span class="refkey">[FT26]</span> Faonio, A., Tong, L.: Non-malleable reductions of knowledge. Cryptology ePrint Archive, Paper 2026/1822 (2026)</li>
+    <li><span class="refkey">[GKO+23]</span> Ganesh, C., Kondi, Y., Orlandi, C., Pancholi, M., Takahashi, A., Tschudi, D.: Witness-succinct universally-composable SNARKs. In: Hazay, C., Stam, M. (eds.) Advances in Cryptology – EUROCRYPT 2023. EUROCRYPT 2023. Lecture Notes in Computer Science, vol. 14005, pp. 315–346. Springer, Cham (2023). https://doi.org/10.1007/978-3-031-30617-4_11</li>
+    <li><span class="refkey">[GOP+22]</span> Ganesh, C., Orlandi, C., Pancholi, M., Takahashi, A., Tschudi, D.: Fiat-Shamir bulletproofs are non-malleable (in the algebraic group model). In: Dunkelman, O., Dziembowski, S. (eds.), EUROCRYPT 2022, Part II, volume 13276 of LNCS, pp. 397–426. Springer, Cham, 2022). https://doi.org/10.1007/978-3-031-07085-3_14</li>
+    <li><span class="refkey">[Gro06]</span> Groth, J.: Simulation-sound NIZK proofs for a practical language and constant size group signatures. In: Lai, X., Chen, K. (eds.) ASIACRYPT 2006. LNCS, vol. 4284, pp. 444–459. Springer, Heidelberg (2006). https://doi.org/10.1007/11935230_29</li>
+    <li><span class="refkey">[HL23]</span> Handschuh, H.: CRYPTO 2023, Part V. LNCS. Springer Cham (2023). https://doi.org/10.1007/978-3-031-38548-3</li>
+    <li><span class="refkey">[HS23]</span> Hazay, C., Stam, M. (eds.): EUROCRYPT 2023, Part II. LNCS, vol. 14005, Springer, Cham (2023). https://doi.org/10.1007/978-3-031-30617-4</li>
+    <li><span class="refkey">[HY25]</span> Hanaoka, G., Yang, B.-Y. (eds.): ASIACRYPT 2025, Part III. LNCS, vol. 16247. Springer, Singapore (2025)</li>
+    <li><span class="refkey">[Kat21]</span> Katsumata, S.: A new simple technique to bootstrap various lattice zero-knowledge proofs to QROM secure NIZKs. In: Malkin, T., Peikert, C. (eds.) CRYPTO 2021. LNCS, vol. 12826, pp. 580–610. Springer, Cham (2021). https://doi.org/10.1007/978-3-030-84245-1_20</li>
+    <li><span class="refkey">[KB79]</span> Kannan, R., Bachem, A.: Polynomial algorithms for computing the Smith and Hermite normal forms of an integer matrix. SIAM J. Comput. 8(4), 499–507 (1979)</li>
+    <li><span class="refkey">[KLNO24]</span> Klooß, M., Lai, R.W.F., Nguyen, N.K., Osadnik, M.: RoK, paper, SISsors toolkit for lattice-based succinct arguments - (extended abstract). In: Chung, K.-M., Sasaki, Yu. (eds.) ASIACRYPT 2024. Part V, volume 15488 of LNCS, pp. 203–235. Springer, Singapore (2024). https://doi.org/10.1007/978-981-96-0935-2_7</li>
+    <li><span class="refkey">[KLNO25]</span> Klooß, M., Lai, R.W.F., Nguyen, N.K., Osadnik, M.: RoK and roll - verifier-efficient random projection for Õ(λ)-size lattice arguments - (extended abstract). In: Hanaoka, G., Yang, BY. (eds.) Advances in Cryptology – ASIACRYPT 2025. ASIACRYPT 2025. Lecture Notes in Computer Science, vol. 16247, pp. 297–329. Springer, Singapore (2025). https://doi.org/10.1007/978-981-95-5099-9_10</li>
+    <li><span class="refkey">[KZG10]</span> Kate, A., Zaverucha, G.M., Goldberg, I.: Constant-size commitments to polynomials and their applications. In: Abe, M. (ed.) ASIACRYPT 2010. LNCS, vol. 6477, pp. 177–194. Springer, Heidelberg (2010). https://doi.org/10.1007/978-3-642-17373-8_11</li>
+    <li><span class="refkey">[Lyu12]</span> Lyubashevsky, V.: Lattice signatures without trapdoors. In: Pointcheval, D., Johansson, T. (eds.) EUROCRYPT 2012. LNCS, vol. 7237, pp. 738–755. Springer, Heidelberg (2012). https://doi.org/10.1007/978-3-642-29011-4_43</li>
+    <li><span class="refkey">[MP12]</span> Micciancio, D., Peikert, C.: Trapdoors for lattices: simpler, tighter, faster, smaller. In: Pointcheval, D., Johansson, T. (eds.) EUROCRYPT 2012. LNCS, vol. 7237, pp. 700–718. Springer, Heidelberg (2012). https://doi.org/10.1007/978-3-642-29011-4_41</li>
+    <li><span class="refkey">[MP21]</span> Malkin, T., Peikert, C. (eds.) CRYPTO 2021, Part II, volume 12826 of LNCS, Virtual Event. Springer, Cham (2021)</li>
+    <li><span class="refkey">[MS26]</span> Majenz, C., Sharma, J.: Security of the Fischlin transform in quantum random oracle model. Cryptology ePrint Archive. Paper 2026/311 (2026)</li>
+    <li><span class="refkey">[NS24]</span> Nguyen, N.K., Seiler, G.: Greyhound: fast polynomial commitments from lattices. In: Reyzin, L., Stebila, D. (eds.) Advances in Cryptology – CRYPTO 2024. CRYPTO 2024 Lecture Notes in Computer Science, vol. 14929, pp. 243–275. Springer, Cham (2024). https://doi.org/10.1007/978-3-031-68403-6_8</li>
+    <li><span class="refkey">[Pas03]</span> Pass, R.: On deniability in the common reference string and random oracle model. In: Boneh, D. (ed.) CRYPTO 2003. LNCS, vol. 2729, pp. 316–337. Springer, Heidelberg (2003). https://doi.org/10.1007/978-3-540-45146-4_19</li>
+    <li><span class="refkey">[PJ12]</span> Pointcheval, D., Johansson, T. (eds.): EUROCRYPT 2012. LNCS, vol. 7237. Springer, Berlin, Heidelberg (2012)</li>
+    <li><span class="refkey">[RS24]</span> Reyzin, L., Stebila, D. (eds.) CRYPTO 2024, Part X, volume 14929 of LNCS. Springer, Cham (2024)</li>
+    <li><span class="refkey">[RT25]</span> Rotem, L., Tessaro, S.: Straight-line knowledge extraction for multi-round protocols. In: Tauman Kalai, Y., Kamara, S.F. (eds.) CRYPTO 2025, Part VII, volume 16006 of LNCS, pp. 95–127. Springer, Cham (2025). https://doi.org/10.1007/978-3-032-01907-3_4</li>
+    <li><span class="refkey">[Set20]</span> Setty, S.: Spartan: efficient and general-purpose zkSNARKs without trusted setup. In: Micciancio, D., Ristenpart, T. (eds.) CRYPTO 2020. LNCS, vol. 12172, pp. 704–737. Springer, Cham (2020). https://doi.org/10.1007/978-3-030-56877-1_25</li>
+  </ol>
+</section>
+
+</main>
+</body>
+</html>
