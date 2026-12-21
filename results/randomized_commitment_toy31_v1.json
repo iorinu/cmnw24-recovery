@@ -1,0 +1,908 @@
+{
+ "status": "toy_randomized_commitment_audit",
+ "params": {
+  "q": 31,
+  "n": 1,
+  "r": 2,
+  "kappa": 1,
+  "tau": 1,
+  "ell": 2,
+  "delta": 4,
+  "beta": 1,
+  "alpha": 3,
+  "L": 8,
+  "beta0": 1
+ },
+ "setup": {
+  "kind": "random_setup",
+  "seed": 0,
+  "A": [
+   [
+    27,
+    12,
+    24,
+    28,
+    13,
+    1
+   ]
+  ]
+ },
+ "messages": {
+  "f0": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "f1": [
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "f_recovery": [
+   27,
+   12,
+   24,
+   28,
+   13,
+   1,
+   8,
+   30
+  ]
+ },
+ "results": [
+  {
+   "sigma": 2.0,
+   "mode": "all",
+   "hiding_tv": 0.7092270800851436,
+   "hiding_info": {
+    "mode": "all",
+    "sigma": 2.0,
+    "output_len": 1,
+    "marginal_tvs": [
+     0.7092270800851436
+    ],
+    "tv": 0.7092270800851436
+   },
+   "recovery_audit": {
+    "sigma": 2.0,
+    "mode": "all",
+    "sessions": 32,
+    "seed": 0,
+    "session_seed": 1,
+    "beta_original": 1,
+    "beta_used": 3,
+    "witness_norms": [
+     2,
+     3,
+     2
+    ],
+    "algebra_holds": true,
+    "accepted": 32,
+    "rejected": 0,
+    "rejected_reasons": {},
+    "accepted_under_original_beta": 0,
+    "recovery": {
+     "status": "recovered",
+     "layers": [
+      {
+       "j": 0,
+       "rank": 1,
+       "full_rank": 1,
+       "determined": true,
+       "first_full_at": 1,
+       "nullity_dim": 0,
+       "transcripts_used": 32
+      },
+      {
+       "j": 1,
+       "rank": 2,
+       "full_rank": 2,
+       "determined": true,
+       "first_full_at": 5,
+       "nullity_dim": 0,
+       "transcripts_used": 5
+      },
+      {
+       "j": 2,
+       "rank": 4,
+       "full_rank": 4,
+       "determined": true,
+       "first_full_at": 7,
+       "nullity_dim": 0,
+       "transcripts_used": 7
+      }
+     ],
+     "rejected": [],
+     "checks": {
+      "relation_holds": true,
+      "transcripts_reproduced": true
+     },
+     "seconds": {
+      "verify": 0.0009833159999743657,
+      "solve": 8.469899989904661e-05,
+      "check": 0.0006289170000854938
+     }
+    },
+    "truth": {
+     "f_equal": true,
+     "s_equal": [
+      true,
+      true,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "sigma": 2.0,
+   "mode": "top_only",
+   "hiding_tv": 0.8865260134166943,
+   "hiding_info": {
+    "mode": "top_only",
+    "sigma": 2.0,
+    "output_len": 1,
+    "marginal_tvs": [
+     0.8865260134166943
+    ],
+    "tv": 0.8865260134166943
+   },
+   "recovery_audit": {
+    "sigma": 2.0,
+    "mode": "top_only",
+    "sessions": 32,
+    "seed": 0,
+    "session_seed": 1,
+    "beta_original": 1,
+    "beta_used": 3,
+    "witness_norms": [
+     3,
+     3,
+     2
+    ],
+    "algebra_holds": true,
+    "accepted": 32,
+    "rejected": 0,
+    "rejected_reasons": {},
+    "accepted_under_original_beta": 0,
+    "recovery": {
+     "status": "recovered",
+     "layers": [
+      {
+       "j": 0,
+       "rank": 1,
+       "full_rank": 1,
+       "determined": true,
+       "first_full_at": 1,
+       "nullity_dim": 0,
+       "transcripts_used": 32
+      },
+      {
+       "j": 1,
+       "rank": 2,
+       "full_rank": 2,
+       "determined": true,
+       "first_full_at": 5,
+       "nullity_dim": 0,
+       "transcripts_used": 5
+      },
+      {
+       "j": 2,
+       "rank": 4,
+       "full_rank": 4,
+       "determined": true,
+       "first_full_at": 7,
+       "nullity_dim": 0,
+       "transcripts_used": 7
+      }
+     ],
+     "rejected": [],
+     "checks": {
+      "relation_holds": true,
+      "transcripts_reproduced": true
+     },
+     "seconds": {
+      "verify": 0.0009072429998013831,
+      "solve": 6.833700012975896e-05,
+      "check": 0.0006220980001216958
+     }
+    },
+    "truth": {
+     "f_equal": true,
+     "s_equal": [
+      true,
+      true,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "sigma": 4.0,
+   "mode": "all",
+   "hiding_tv": 8.136693112108587e-05,
+   "hiding_info": {
+    "mode": "all",
+    "sigma": 4.0,
+    "output_len": 1,
+    "marginal_tvs": [
+     8.136693112108587e-05
+    ],
+    "tv": 8.136693112108587e-05
+   },
+   "recovery_audit": {
+    "sigma": 4.0,
+    "mode": "all",
+    "sessions": 32,
+    "seed": 0,
+    "session_seed": 1,
+    "beta_original": 1,
+    "beta_used": 4,
+    "witness_norms": [
+     2,
+     2,
+     4
+    ],
+    "algebra_holds": true,
+    "accepted": 32,
+    "rejected": 0,
+    "rejected_reasons": {},
+    "accepted_under_original_beta": 0,
+    "recovery": {
+     "status": "recovered",
+     "layers": [
+      {
+       "j": 0,
+       "rank": 1,
+       "full_rank": 1,
+       "determined": true,
+       "first_full_at": 1,
+       "nullity_dim": 0,
+       "transcripts_used": 32
+      },
+      {
+       "j": 1,
+       "rank": 2,
+       "full_rank": 2,
+       "determined": true,
+       "first_full_at": 5,
+       "nullity_dim": 0,
+       "transcripts_used": 5
+      },
+      {
+       "j": 2,
+       "rank": 4,
+       "full_rank": 4,
+       "determined": true,
+       "first_full_at": 7,
+       "nullity_dim": 0,
+       "transcripts_used": 7
+      }
+     ],
+     "rejected": [],
+     "checks": {
+      "relation_holds": true,
+      "transcripts_reproduced": true
+     },
+     "seconds": {
+      "verify": 0.0009418000001915061,
+      "solve": 8.481899999424058e-05,
+      "check": 0.0005966519997855357
+     }
+    },
+    "truth": {
+     "f_equal": true,
+     "s_equal": [
+      true,
+      true,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "sigma": 4.0,
+   "mode": "top_only",
+   "hiding_tv": 0.013213101830718013,
+   "hiding_info": {
+    "mode": "top_only",
+    "sigma": 4.0,
+    "output_len": 1,
+    "marginal_tvs": [
+     0.013213101830718013
+    ],
+    "tv": 0.013213101830718013
+   },
+   "recovery_audit": {
+    "sigma": 4.0,
+    "mode": "top_only",
+    "sessions": 32,
+    "seed": 0,
+    "session_seed": 1,
+    "beta_original": 1,
+    "beta_used": 4,
+    "witness_norms": [
+     3,
+     3,
+     4
+    ],
+    "algebra_holds": true,
+    "accepted": 32,
+    "rejected": 0,
+    "rejected_reasons": {},
+    "accepted_under_original_beta": 0,
+    "recovery": {
+     "status": "recovered",
+     "layers": [
+      {
+       "j": 0,
+       "rank": 1,
+       "full_rank": 1,
+       "determined": true,
+       "first_full_at": 1,
+       "nullity_dim": 0,
+       "transcripts_used": 32
+      },
+      {
+       "j": 1,
+       "rank": 2,
+       "full_rank": 2,
+       "determined": true,
+       "first_full_at": 5,
+       "nullity_dim": 0,
+       "transcripts_used": 5
+      },
+      {
+       "j": 2,
+       "rank": 4,
+       "full_rank": 4,
+       "determined": true,
+       "first_full_at": 7,
+       "nullity_dim": 0,
+       "transcripts_used": 7
+      }
+     ],
+     "rejected": [],
+     "checks": {
+      "relation_holds": true,
+      "transcripts_reproduced": true
+     },
+     "seconds": {
+      "verify": 0.0008780369998930837,
+      "solve": 6.473500002357468e-05,
+      "check": 0.0005926369999542658
+     }
+    },
+    "truth": {
+     "f_equal": true,
+     "s_equal": [
+      true,
+      true,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "sigma": 5.0,
+   "mode": "all",
+   "hiding_tv": 2.5853767987582543e-08,
+   "hiding_info": {
+    "mode": "all",
+    "sigma": 5.0,
+    "output_len": 1,
+    "marginal_tvs": [
+     2.5853767987582543e-08
+    ],
+    "tv": 2.5853767987582543e-08
+   },
+   "recovery_audit": {
+    "sigma": 5.0,
+    "mode": "all",
+    "sessions": 32,
+    "seed": 0,
+    "session_seed": 1,
+    "beta_original": 1,
+    "beta_used": 8,
+    "witness_norms": [
+     4,
+     5,
+     8
+    ],
+    "algebra_holds": true,
+    "accepted": 32,
+    "rejected": 0,
+    "rejected_reasons": {},
+    "accepted_under_original_beta": 0,
+    "recovery": {
+     "status": "recovered",
+     "layers": [
+      {
+       "j": 0,
+       "rank": 1,
+       "full_rank": 1,
+       "determined": true,
+       "first_full_at": 1,
+       "nullity_dim": 0,
+       "transcripts_used": 32
+      },
+      {
+       "j": 1,
+       "rank": 2,
+       "full_rank": 2,
+       "determined": true,
+       "first_full_at": 5,
+       "nullity_dim": 0,
+       "transcripts_used": 5
+      },
+      {
+       "j": 2,
+       "rank": 4,
+       "full_rank": 4,
+       "determined": true,
+       "first_full_at": 7,
+       "nullity_dim": 0,
+       "transcripts_used": 7
+      }
+     ],
+     "rejected": [],
+     "checks": {
+      "relation_holds": true,
+      "transcripts_reproduced": true
+     },
+     "seconds": {
+      "verify": 0.0008601629999702709,
+      "solve": 9.629500004848524e-05,
+      "check": 0.0006142610000097193
+     }
+    },
+    "truth": {
+     "f_equal": true,
+     "s_equal": [
+      true,
+      true,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "sigma": 5.0,
+   "mode": "top_only",
+   "hiding_tv": 0.002079667249624939,
+   "hiding_info": {
+    "mode": "top_only",
+    "sigma": 5.0,
+    "output_len": 1,
+    "marginal_tvs": [
+     0.002079667249624939
+    ],
+    "tv": 0.002079667249624939
+   },
+   "recovery_audit": {
+    "sigma": 5.0,
+    "mode": "top_only",
+    "sessions": 32,
+    "seed": 0,
+    "session_seed": 1,
+    "beta_original": 1,
+    "beta_used": 8,
+    "witness_norms": [
+     3,
+     3,
+     8
+    ],
+    "algebra_holds": true,
+    "accepted": 32,
+    "rejected": 0,
+    "rejected_reasons": {},
+    "accepted_under_original_beta": 0,
+    "recovery": {
+     "status": "recovered",
+     "layers": [
+      {
+       "j": 0,
+       "rank": 1,
+       "full_rank": 1,
+       "determined": true,
+       "first_full_at": 1,
+       "nullity_dim": 0,
+       "transcripts_used": 32
+      },
+      {
+       "j": 1,
+       "rank": 2,
+       "full_rank": 2,
+       "determined": true,
+       "first_full_at": 5,
+       "nullity_dim": 0,
+       "transcripts_used": 5
+      },
+      {
+       "j": 2,
+       "rank": 4,
+       "full_rank": 4,
+       "determined": true,
+       "first_full_at": 7,
+       "nullity_dim": 0,
+       "transcripts_used": 7
+      }
+     ],
+     "rejected": [],
+     "checks": {
+      "relation_holds": true,
+      "transcripts_reproduced": true
+     },
+     "seconds": {
+      "verify": 0.0008451480000530864,
+      "solve": 6.333200008157291e-05,
+      "check": 0.0005583990000559425
+     }
+    },
+    "truth": {
+     "f_equal": true,
+     "s_equal": [
+      true,
+      true,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "sigma": 6.0,
+   "mode": "all",
+   "hiding_tv": 3.1529466537616457e-12,
+   "hiding_info": {
+    "mode": "all",
+    "sigma": 6.0,
+    "output_len": 1,
+    "marginal_tvs": [
+     3.1529466537616457e-12
+    ],
+    "tv": 3.1529466537616457e-12
+   },
+   "recovery_audit": {
+    "sigma": 6.0,
+    "mode": "all",
+    "sessions": 32,
+    "seed": 0,
+    "session_seed": 1,
+    "beta_original": 1,
+    "beta_used": 7,
+    "witness_norms": [
+     4,
+     7,
+     6
+    ],
+    "algebra_holds": true,
+    "accepted": 32,
+    "rejected": 0,
+    "rejected_reasons": {},
+    "accepted_under_original_beta": 0,
+    "recovery": {
+     "status": "recovered",
+     "layers": [
+      {
+       "j": 0,
+       "rank": 1,
+       "full_rank": 1,
+       "determined": true,
+       "first_full_at": 1,
+       "nullity_dim": 0,
+       "transcripts_used": 32
+      },
+      {
+       "j": 1,
+       "rank": 2,
+       "full_rank": 2,
+       "determined": true,
+       "first_full_at": 5,
+       "nullity_dim": 0,
+       "transcripts_used": 5
+      },
+      {
+       "j": 2,
+       "rank": 4,
+       "full_rank": 4,
+       "determined": true,
+       "first_full_at": 7,
+       "nullity_dim": 0,
+       "transcripts_used": 7
+      }
+     ],
+     "rejected": [],
+     "checks": {
+      "relation_holds": true,
+      "transcripts_reproduced": true
+     },
+     "seconds": {
+      "verify": 0.0008493009997891932,
+      "solve": 6.396499998118088e-05,
+      "check": 0.0005543300001136231
+     }
+    },
+    "truth": {
+     "f_equal": true,
+     "s_equal": [
+      true,
+      true,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "sigma": 6.0,
+   "mode": "top_only",
+   "hiding_tv": 0.0005205555047479282,
+   "hiding_info": {
+    "mode": "top_only",
+    "sigma": 6.0,
+    "output_len": 1,
+    "marginal_tvs": [
+     0.0005205555047479282
+    ],
+    "tv": 0.0005205555047479282
+   },
+   "recovery_audit": {
+    "sigma": 6.0,
+    "mode": "top_only",
+    "sessions": 32,
+    "seed": 0,
+    "session_seed": 1,
+    "beta_original": 1,
+    "beta_used": 6,
+    "witness_norms": [
+     2,
+     3,
+     6
+    ],
+    "algebra_holds": true,
+    "accepted": 32,
+    "rejected": 0,
+    "rejected_reasons": {},
+    "accepted_under_original_beta": 0,
+    "recovery": {
+     "status": "recovered",
+     "layers": [
+      {
+       "j": 0,
+       "rank": 1,
+       "full_rank": 1,
+       "determined": true,
+       "first_full_at": 1,
+       "nullity_dim": 0,
+       "transcripts_used": 32
+      },
+      {
+       "j": 1,
+       "rank": 2,
+       "full_rank": 2,
+       "determined": true,
+       "first_full_at": 5,
+       "nullity_dim": 0,
+       "transcripts_used": 5
+      },
+      {
+       "j": 2,
+       "rank": 4,
+       "full_rank": 4,
+       "determined": true,
+       "first_full_at": 7,
+       "nullity_dim": 0,
+       "transcripts_used": 7
+      }
+     ],
+     "rejected": [],
+     "checks": {
+      "relation_holds": true,
+      "transcripts_reproduced": true
+     },
+     "seconds": {
+      "verify": 0.0008887260000847164,
+      "solve": 6.229600012375158e-05,
+      "check": 0.0005560529998547281
+     }
+    },
+    "truth": {
+     "f_equal": true,
+     "s_equal": [
+      true,
+      true,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "sigma": 8.0,
+   "mode": "all",
+   "hiding_tv": 0.0,
+   "hiding_info": {
+    "mode": "all",
+    "sigma": 8.0,
+    "output_len": 1,
+    "marginal_tvs": [
+     0.0
+    ],
+    "tv": 0.0
+   },
+   "recovery_audit": {
+    "sigma": 8.0,
+    "mode": "all",
+    "sessions": 32,
+    "seed": 0,
+    "session_seed": 1,
+    "beta_original": 1,
+    "beta_used": 7,
+    "witness_norms": [
+     7,
+     4,
+     6
+    ],
+    "algebra_holds": true,
+    "accepted": 32,
+    "rejected": 0,
+    "rejected_reasons": {},
+    "accepted_under_original_beta": 0,
+    "recovery": {
+     "status": "recovered",
+     "layers": [
+      {
+       "j": 0,
+       "rank": 1,
+       "full_rank": 1,
+       "determined": true,
+       "first_full_at": 1,
+       "nullity_dim": 0,
+       "transcripts_used": 32
+      },
+      {
+       "j": 1,
+       "rank": 2,
+       "full_rank": 2,
+       "determined": true,
+       "first_full_at": 5,
+       "nullity_dim": 0,
+       "transcripts_used": 5
+      },
+      {
+       "j": 2,
+       "rank": 4,
+       "full_rank": 4,
+       "determined": true,
+       "first_full_at": 7,
+       "nullity_dim": 0,
+       "transcripts_used": 7
+      }
+     ],
+     "rejected": [],
+     "checks": {
+      "relation_holds": true,
+      "transcripts_reproduced": true
+     },
+     "seconds": {
+      "verify": 0.000996900000018286,
+      "solve": 9.090399998967769e-05,
+      "check": 0.0005723419999412727
+     }
+    },
+    "truth": {
+     "f_equal": true,
+     "s_equal": [
+      true,
+      true,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "sigma": 8.0,
+   "mode": "top_only",
+   "hiding_tv": 3.411838555267971e-05,
+   "hiding_info": {
+    "mode": "top_only",
+    "sigma": 8.0,
+    "output_len": 1,
+    "marginal_tvs": [
+     3.411838555267971e-05
+    ],
+    "tv": 3.411838555267971e-05
+   },
+   "recovery_audit": {
+    "sigma": 8.0,
+    "mode": "top_only",
+    "sessions": 32,
+    "seed": 0,
+    "session_seed": 1,
+    "beta_original": 1,
+    "beta_used": 6,
+    "witness_norms": [
+     3,
+     3,
+     6
+    ],
+    "algebra_holds": true,
+    "accepted": 32,
+    "rejected": 0,
+    "rejected_reasons": {},
+    "accepted_under_original_beta": 0,
+    "recovery": {
+     "status": "recovered",
+     "layers": [
+      {
+       "j": 0,
+       "rank": 1,
+       "full_rank": 1,
+       "determined": true,
+       "first_full_at": 1,
+       "nullity_dim": 0,
+       "transcripts_used": 32
+      },
+      {
+       "j": 1,
+       "rank": 2,
+       "full_rank": 2,
+       "determined": true,
+       "first_full_at": 5,
+       "nullity_dim": 0,
+       "transcripts_used": 5
+      },
+      {
+       "j": 2,
+       "rank": 4,
+       "full_rank": 4,
+       "determined": true,
+       "first_full_at": 7,
+       "nullity_dim": 0,
+       "transcripts_used": 7
+      }
+     ],
+     "rejected": [],
+     "checks": {
+      "relation_holds": true,
+      "transcripts_reproduced": true
+     },
+     "seconds": {
+      "verify": 0.0008239549999871087,
+      "solve": 6.255300013435772e-05,
+      "check": 0.0005652470001678012
+     }
+    },
+    "truth": {
+     "f_equal": true,
+     "s_equal": [
+      true,
+      true,
+      true
+     ]
+    }
+   }
+  }
+ ],
+ "runtime": {
+  "python": "3.11.15",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "elapsed_seconds": 0.87396
+ },
+ "scope": "CMNW24 §4 commitment の G^{-1} を G^{-1}_rand に置き換えた toy モデルの監査。exact TV は n=1, q^α が列挙可能な小規模に限る。§1.2 の mask/rejection sampling や ZK wrapper は実装していない。",
+ "caveats": [
+  "論文のパラメータ・安全性主張の検証ではない。toy の観測である。",
+  "G^{-1}_rand は ρ_σ(x)=exp(-π(x/σ)^2) の離散 Gaussian を Gy=u (mod q) で条件付けたもの。",
+  "exact TV は mod q の剰余分布を全列挙し、±12σ 程度の裾を打ち切って計算する。",
+  "乱数は再現用の random.Random で、暗号用ではない。",
+  "commitment t が hiding でも、base protocol の y_0=s_0 と折り畳み層から witness は復元されうる。",
+  "元のノルム上限 β0 のままでは randomized witness が拒否される場合がある。"
+ ]
+}
