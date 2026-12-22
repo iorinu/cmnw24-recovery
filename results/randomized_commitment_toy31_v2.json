@@ -1,0 +1,4314 @@
+{
+ "status": "toy_randomized_commitment_audit",
+ "params": {
+  "q": 31,
+  "n": 1,
+  "r": 2,
+  "kappa": 1,
+  "tau": 1,
+  "ell": 2,
+  "delta": 4,
+  "beta": 1,
+  "alpha": 3,
+  "L": 8,
+  "beta0": 1
+ },
+ "setup": {
+  "kind": "random_setup",
+  "seed": 0,
+  "A": [
+   [
+    27,
+    12,
+    24,
+    28,
+    13,
+    1
+   ]
+  ]
+ },
+ "messages": {
+  "f0": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "f1": [
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "f_recovery": [
+   27,
+   12,
+   24,
+   28,
+   13,
+   1,
+   8,
+   30
+  ]
+ },
+ "deterministic_baseline": {
+  "t0": [
+   0
+  ],
+  "t1": [
+   8
+  ],
+  "tv": 1.0,
+  "decoding": {
+   "tv": 1.0,
+   "random_guess_success": 0.5,
+   "optimal_success_probability": 1.0,
+   "advantage_over_random_guess": 0.5,
+   "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+  }
+ },
+ "message_pairs": [
+  {
+   "label": "unit_0",
+   "f1": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "unit_1",
+   "f1": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "unit_2",
+   "f1": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "unit_3",
+   "f1": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "unit_4",
+   "f1": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "unit_5",
+   "f1": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "unit_6",
+   "f1": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "label": "unit_7",
+   "f1": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "label": "random_0",
+   "f1": [
+    22,
+    6,
+    11,
+    23,
+    18,
+    5,
+    25,
+    19
+   ]
+  },
+  {
+   "label": "random_1",
+   "f1": [
+    18,
+    27,
+    11,
+    16,
+    24,
+    24,
+    7,
+    13
+   ]
+  },
+  {
+   "label": "random_2",
+   "f1": [
+    27,
+    20,
+    6,
+    2,
+    27,
+    3,
+    20,
+    9
+   ]
+  },
+  {
+   "label": "random_3",
+   "f1": [
+    28,
+    25,
+    19,
+    6,
+    15,
+    12,
+    7,
+    18
+   ]
+  }
+ ],
+ "binding_inheritance": {
+  "status": "found",
+  "t": [
+   8
+  ],
+  "beta_used": 3,
+  "f0": [
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "f1": [
+   4,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "base_open_accepted": [
+   true,
+   true
+  ],
+  "randomized_open_accepted": [
+   true,
+   true
+  ],
+  "inherits_base_collision": true,
+  "candidates_tried": 5,
+  "scope": "toy base canonical collision; hiding 化が作った衝突ではない"
+ },
+ "results": [
+  {
+   "sigma": 2.0,
+   "mode": "all",
+   "hiding_tv": 0.7092270800851436,
+   "hiding_info": {
+    "mode": "all",
+    "sigma": 2.0,
+    "output_len": 1,
+    "marginal_tvs": [
+     0.7092270800851436
+    ],
+    "tv": 0.7092270800851436
+   },
+   "optimal_binary_decoder_from_t": {
+    "tv": 0.7092270800851436,
+    "random_guess_success": 0.5,
+    "optimal_success_probability": 0.8546135400425718,
+    "advantage_over_random_guess": 0.3546135400425718,
+    "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+   },
+   "message_pair_hiding": {
+    "sigma": 2.0,
+    "mode": "all",
+    "pairs_tested": 12,
+    "max_tv": 0.7504356073361734,
+    "mean_tv": 0.6609903703631729,
+    "max_pair": "unit_4",
+    "results": [
+     {
+      "label": "unit_0",
+      "f1": [
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tv": 0.7092270800851436,
+      "marginal_tvs": [
+       0.7092270800851436
+      ],
+      "decoding": {
+       "tv": 0.7092270800851436,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.8546135400425718,
+       "advantage_over_random_guess": 0.3546135400425718,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_1",
+      "f1": [
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tv": 0.7226739232897025,
+      "marginal_tvs": [
+       0.7226739232897025
+      ],
+      "decoding": {
+       "tv": 0.7226739232897025,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.8613369616448512,
+       "advantage_over_random_guess": 0.36133696164485124,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_2",
+      "f1": [
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tv": 0.717682489274806,
+      "marginal_tvs": [
+       0.717682489274806
+      ],
+      "decoding": {
+       "tv": 0.717682489274806,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.858841244637403,
+       "advantage_over_random_guess": 0.358841244637403,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_3",
+      "f1": [
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tv": 0.7074884421141063,
+      "marginal_tvs": [
+       0.7074884421141063
+      ],
+      "decoding": {
+       "tv": 0.7074884421141063,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.8537442210570532,
+       "advantage_over_random_guess": 0.35374422105705317,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_4",
+      "f1": [
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      "tv": 0.7504356073361734,
+      "marginal_tvs": [
+       0.7504356073361734
+      ],
+      "decoding": {
+       "tv": 0.7504356073361734,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.8752178036680867,
+       "advantage_over_random_guess": 0.3752178036680867,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_5",
+      "f1": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0
+      ],
+      "tv": 0.6736581181867181,
+      "marginal_tvs": [
+       0.6736581181867181
+      ],
+      "decoding": {
+       "tv": 0.6736581181867181,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.836829059093359,
+       "advantage_over_random_guess": 0.33682905909335903,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_6",
+      "f1": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "tv": 0.6929581344977195,
+      "marginal_tvs": [
+       0.6929581344977195
+      ],
+      "decoding": {
+       "tv": 0.6929581344977195,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.8464790672488598,
+       "advantage_over_random_guess": 0.34647906724885974,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_7",
+      "f1": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1
+      ],
+      "tv": 0.7119995281180852,
+      "marginal_tvs": [
+       0.7119995281180852
+      ],
+      "decoding": {
+       "tv": 0.7119995281180852,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.8559997640590427,
+       "advantage_over_random_guess": 0.3559997640590426,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "random_0",
+      "f1": [
+       22,
+       6,
+       11,
+       23,
+       18,
+       5,
+       25,
+       19
+      ],
+      "tv": 0.5598943887538366,
+      "marginal_tvs": [
+       0.5598943887538366
+      ],
+      "decoding": {
+       "tv": 0.5598943887538366,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.7799471943769183,
+       "advantage_over_random_guess": 0.2799471943769183,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "random_1",
+      "f1": [
+       18,
+       27,
+       11,
+       16,
+       24,
+       24,
+       7,
+       13
+      ],
+      "tv": 0.5573845745671718,
+      "marginal_tvs": [
+       0.5573845745671718
+      ],
+      "decoding": {
+       "tv": 0.5573845745671718,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.778692287283586,
+       "advantage_over_random_guess": 0.2786922872835859,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "random_2",
+      "f1": [
+       27,
+       20,
+       6,
+       2,
+       27,
+       3,
+       20,
+       9
+      ],
+      "tv": 0.5650819687625077,
+      "marginal_tvs": [
+       0.5650819687625077
+      ],
+      "decoding": {
+       "tv": 0.5650819687625077,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.7825409843812539,
+       "advantage_over_random_guess": 0.28254098438125386,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "random_3",
+      "f1": [
+       28,
+       25,
+       19,
+       6,
+       15,
+       12,
+       7,
+       18
+      ],
+      "tv": 0.5634001893721037,
+      "marginal_tvs": [
+       0.5634001893721037
+      ],
+      "decoding": {
+       "tv": 0.5634001893721037,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.7817000946860518,
+       "advantage_over_random_guess": 0.28170009468605184,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     }
+    ],
+    "scope": "n=1 の toy で複数メッセージ対の t 分布 TV を厳密計算。最適識別確率は (1+TV)/2。ペアを網羅した証明ではない。"
+   },
+   "shift_attack": {
+    "sigma": 2.0,
+    "mode": "all",
+    "seed": 0,
+    "beta_used": 1,
+    "t": [
+     0
+    ],
+    "original_accepted": true,
+    "mixed_witness_accepted": false,
+    "bottom_relation_matches_f1": false,
+    "shift_attack_blocked": true
+   },
+   "recovery_audit": {
+    "sigma": 2.0,
+    "mode": "all",
+    "sessions": 32,
+    "seed": 0,
+    "session_seed": 1,
+    "beta_original": 1,
+    "beta_used": 3,
+    "witness_norms": [
+     2,
+     3,
+     2
+    ],
+    "algebra_holds": true,
+    "accepted": 32,
+    "rejected": 0,
+    "rejected_reasons": {},
+    "accepted_under_original_beta": 0,
+    "recovery": {
+     "status": "recovered",
+     "layers": [
+      {
+       "j": 0,
+       "rank": 1,
+       "full_rank": 1,
+       "determined": true,
+       "first_full_at": 1,
+       "nullity_dim": 0,
+       "transcripts_used": 32
+      },
+      {
+       "j": 1,
+       "rank": 2,
+       "full_rank": 2,
+       "determined": true,
+       "first_full_at": 5,
+       "nullity_dim": 0,
+       "transcripts_used": 5
+      },
+      {
+       "j": 2,
+       "rank": 4,
+       "full_rank": 4,
+       "determined": true,
+       "first_full_at": 7,
+       "nullity_dim": 0,
+       "transcripts_used": 7
+      }
+     ],
+     "rejected": [],
+     "checks": {
+      "relation_holds": true,
+      "transcripts_reproduced": true
+     },
+     "seconds": {
+      "verify": 0.0009049730001606804,
+      "solve": 8.521299992025888e-05,
+      "check": 0.0006367459998273262
+     }
+    },
+    "truth": {
+     "f_equal": true,
+     "s_equal": [
+      true,
+      true,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "sigma": 2.0,
+   "mode": "top_only",
+   "hiding_tv": 0.8865260134166943,
+   "hiding_info": {
+    "mode": "top_only",
+    "sigma": 2.0,
+    "output_len": 1,
+    "marginal_tvs": [
+     0.8865260134166943
+    ],
+    "tv": 0.8865260134166943
+   },
+   "optimal_binary_decoder_from_t": {
+    "tv": 0.8865260134166943,
+    "random_guess_success": 0.5,
+    "optimal_success_probability": 0.9432630067083472,
+    "advantage_over_random_guess": 0.4432630067083472,
+    "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+   },
+   "message_pair_hiding": {
+    "sigma": 2.0,
+    "mode": "top_only",
+    "pairs_tested": 12,
+    "max_tv": 0.9004161114777233,
+    "mean_tv": 0.817709279456558,
+    "max_pair": "unit_6",
+    "results": [
+     {
+      "label": "unit_0",
+      "f1": [
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tv": 0.8865260134166943,
+      "marginal_tvs": [
+       0.8865260134166943
+      ],
+      "decoding": {
+       "tv": 0.8865260134166943,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.9432630067083472,
+       "advantage_over_random_guess": 0.4432630067083472,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_1",
+      "f1": [
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tv": 0.7973052074212986,
+      "marginal_tvs": [
+       0.7973052074212986
+      ],
+      "decoding": {
+       "tv": 0.7973052074212986,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.8986526037106493,
+       "advantage_over_random_guess": 0.3986526037106493,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_2",
+      "f1": [
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tv": 0.8566976324003797,
+      "marginal_tvs": [
+       0.8566976324003797
+      ],
+      "decoding": {
+       "tv": 0.8566976324003797,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.9283488162001898,
+       "advantage_over_random_guess": 0.42834881620018983,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_3",
+      "f1": [
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tv": 0.8740382641695181,
+      "marginal_tvs": [
+       0.8740382641695181
+      ],
+      "decoding": {
+       "tv": 0.8740382641695181,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.9370191320847591,
+       "advantage_over_random_guess": 0.43701913208475907,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_4",
+      "f1": [
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      "tv": 0.8976819098881055,
+      "marginal_tvs": [
+       0.8976819098881055
+      ],
+      "decoding": {
+       "tv": 0.8976819098881055,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.9488409549440527,
+       "advantage_over_random_guess": 0.44884095494405274,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_5",
+      "f1": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0
+      ],
+      "tv": 0.8750182354262113,
+      "marginal_tvs": [
+       0.8750182354262113
+      ],
+      "decoding": {
+       "tv": 0.8750182354262113,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.9375091177131056,
+       "advantage_over_random_guess": 0.43750911771310563,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_6",
+      "f1": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "tv": 0.9004161114777233,
+      "marginal_tvs": [
+       0.9004161114777233
+      ],
+      "decoding": {
+       "tv": 0.9004161114777233,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.9502080557388617,
+       "advantage_over_random_guess": 0.45020805573886163,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_7",
+      "f1": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1
+      ],
+      "tv": 0.8489312606249692,
+      "marginal_tvs": [
+       0.8489312606249692
+      ],
+      "decoding": {
+       "tv": 0.8489312606249692,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.9244656303124845,
+       "advantage_over_random_guess": 0.4244656303124846,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "random_0",
+      "f1": [
+       22,
+       6,
+       11,
+       23,
+       18,
+       5,
+       25,
+       19
+      ],
+      "tv": 0.7095698700353964,
+      "marginal_tvs": [
+       0.7095698700353964
+      ],
+      "decoding": {
+       "tv": 0.7095698700353964,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.8547849350176981,
+       "advantage_over_random_guess": 0.3547849350176982,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "random_1",
+      "f1": [
+       18,
+       27,
+       11,
+       16,
+       24,
+       24,
+       7,
+       13
+      ],
+      "tv": 0.7161964110220536,
+      "marginal_tvs": [
+       0.7161964110220536
+      ],
+      "decoding": {
+       "tv": 0.7161964110220536,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.8580982055110268,
+       "advantage_over_random_guess": 0.3580982055110268,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "random_2",
+      "f1": [
+       27,
+       20,
+       6,
+       2,
+       27,
+       3,
+       20,
+       9
+      ],
+      "tv": 0.7468044167292418,
+      "marginal_tvs": [
+       0.7468044167292418
+      ],
+      "decoding": {
+       "tv": 0.7468044167292418,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.8734022083646209,
+       "advantage_over_random_guess": 0.3734022083646209,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "random_3",
+      "f1": [
+       28,
+       25,
+       19,
+       6,
+       15,
+       12,
+       7,
+       18
+      ],
+      "tv": 0.7033260208671034,
+      "marginal_tvs": [
+       0.7033260208671034
+      ],
+      "decoding": {
+       "tv": 0.7033260208671034,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.8516630104335516,
+       "advantage_over_random_guess": 0.3516630104335517,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     }
+    ],
+    "scope": "n=1 の toy で複数メッセージ対の t 分布 TV を厳密計算。最適識別確率は (1+TV)/2。ペアを網羅した証明ではない。"
+   },
+   "shift_attack": {
+    "sigma": 2.0,
+    "mode": "top_only",
+    "seed": 0,
+    "beta_used": 1,
+    "t": [
+     0
+    ],
+    "original_accepted": true,
+    "mixed_witness_accepted": false,
+    "bottom_relation_matches_f1": false,
+    "shift_attack_blocked": true
+   },
+   "recovery_audit": {
+    "sigma": 2.0,
+    "mode": "top_only",
+    "sessions": 32,
+    "seed": 0,
+    "session_seed": 1,
+    "beta_original": 1,
+    "beta_used": 3,
+    "witness_norms": [
+     3,
+     3,
+     2
+    ],
+    "algebra_holds": true,
+    "accepted": 32,
+    "rejected": 0,
+    "rejected_reasons": {},
+    "accepted_under_original_beta": 0,
+    "recovery": {
+     "status": "recovered",
+     "layers": [
+      {
+       "j": 0,
+       "rank": 1,
+       "full_rank": 1,
+       "determined": true,
+       "first_full_at": 1,
+       "nullity_dim": 0,
+       "transcripts_used": 32
+      },
+      {
+       "j": 1,
+       "rank": 2,
+       "full_rank": 2,
+       "determined": true,
+       "first_full_at": 5,
+       "nullity_dim": 0,
+       "transcripts_used": 5
+      },
+      {
+       "j": 2,
+       "rank": 4,
+       "full_rank": 4,
+       "determined": true,
+       "first_full_at": 7,
+       "nullity_dim": 0,
+       "transcripts_used": 7
+      }
+     ],
+     "rejected": [],
+     "checks": {
+      "relation_holds": true,
+      "transcripts_reproduced": true
+     },
+     "seconds": {
+      "verify": 0.0008969610000804096,
+      "solve": 6.796399998165725e-05,
+      "check": 0.0005871020000540739
+     }
+    },
+    "truth": {
+     "f_equal": true,
+     "s_equal": [
+      true,
+      true,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "sigma": 4.0,
+   "mode": "all",
+   "hiding_tv": 8.136693112108587e-05,
+   "hiding_info": {
+    "mode": "all",
+    "sigma": 4.0,
+    "output_len": 1,
+    "marginal_tvs": [
+     8.136693112108587e-05
+    ],
+    "tv": 8.136693112108587e-05
+   },
+   "optimal_binary_decoder_from_t": {
+    "tv": 8.136693112108587e-05,
+    "random_guess_success": 0.5,
+    "optimal_success_probability": 0.5000406834655605,
+    "advantage_over_random_guess": 4.0683465560542934e-05,
+    "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+   },
+   "message_pair_hiding": {
+    "sigma": 4.0,
+    "mode": "all",
+    "pairs_tested": 12,
+    "max_tv": 0.0001180200932753353,
+    "mean_tv": 7.894049242871948e-05,
+    "max_pair": "unit_4",
+    "results": [
+     {
+      "label": "unit_0",
+      "f1": [
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tv": 8.136693112108587e-05,
+      "marginal_tvs": [
+       8.136693112108587e-05
+      ],
+      "decoding": {
+       "tv": 8.136693112108587e-05,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5000406834655605,
+       "advantage_over_random_guess": 4.0683465560542934e-05,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_1",
+      "f1": [
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tv": 8.078421212111969e-05,
+      "marginal_tvs": [
+       8.078421212111969e-05
+      ],
+      "decoding": {
+       "tv": 8.078421212111969e-05,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5000403921060605,
+       "advantage_over_random_guess": 4.0392106060559846e-05,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_2",
+      "f1": [
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tv": 6.950152223186151e-05,
+      "marginal_tvs": [
+       6.950152223186151e-05
+      ],
+      "decoding": {
+       "tv": 6.950152223186151e-05,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5000347507611159,
+       "advantage_over_random_guess": 3.4750761115930756e-05,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_3",
+      "f1": [
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tv": 9.229615462484977e-05,
+      "marginal_tvs": [
+       9.229615462484977e-05
+      ],
+      "decoding": {
+       "tv": 9.229615462484977e-05,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5000461480773124,
+       "advantage_over_random_guess": 4.614807731242489e-05,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_4",
+      "f1": [
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      "tv": 0.0001180200932753353,
+      "marginal_tvs": [
+       0.0001180200932753353
+      ],
+      "decoding": {
+       "tv": 0.0001180200932753353,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5000590100466377,
+       "advantage_over_random_guess": 5.901004663766765e-05,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_5",
+      "f1": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0
+      ],
+      "tv": 8.101869901784922e-05,
+      "marginal_tvs": [
+       8.101869901784922e-05
+      ],
+      "decoding": {
+       "tv": 8.101869901784922e-05,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5000405093495089,
+       "advantage_over_random_guess": 4.050934950892461e-05,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_6",
+      "f1": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "tv": 3.570154779763621e-05,
+      "marginal_tvs": [
+       3.570154779763621e-05
+      ],
+      "decoding": {
+       "tv": 3.570154779763621e-05,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5000178507738988,
+       "advantage_over_random_guess": 1.7850773898818104e-05,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_7",
+      "f1": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1
+      ],
+      "tv": 9.408504720646513e-05,
+      "marginal_tvs": [
+       9.408504720646513e-05
+      ],
+      "decoding": {
+       "tv": 9.408504720646513e-05,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5000470425236032,
+       "advantage_over_random_guess": 4.7042523603232564e-05,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "random_0",
+      "f1": [
+       22,
+       6,
+       11,
+       23,
+       18,
+       5,
+       25,
+       19
+      ],
+      "tv": 7.451686066300284e-05,
+      "marginal_tvs": [
+       7.451686066300284e-05
+      ],
+      "decoding": {
+       "tv": 7.451686066300284e-05,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5000372584303315,
+       "advantage_over_random_guess": 3.725843033150142e-05,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "random_1",
+      "f1": [
+       18,
+       27,
+       11,
+       16,
+       24,
+       24,
+       7,
+       13
+      ],
+      "tv": 7.291704229435772e-05,
+      "marginal_tvs": [
+       7.291704229435772e-05
+      ],
+      "decoding": {
+       "tv": 7.291704229435772e-05,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5000364585211472,
+       "advantage_over_random_guess": 3.645852114717886e-05,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "random_2",
+      "f1": [
+       27,
+       20,
+       6,
+       2,
+       27,
+       3,
+       20,
+       9
+      ],
+      "tv": 7.259627517050907e-05,
+      "marginal_tvs": [
+       7.259627517050907e-05
+      ],
+      "decoding": {
+       "tv": 7.259627517050907e-05,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5000362981375852,
+       "advantage_over_random_guess": 3.6298137585254533e-05,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "random_3",
+      "f1": [
+       28,
+       25,
+       19,
+       6,
+       15,
+       12,
+       7,
+       18
+      ],
+      "tv": 7.448152362056135e-05,
+      "marginal_tvs": [
+       7.448152362056135e-05
+      ],
+      "decoding": {
+       "tv": 7.448152362056135e-05,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5000372407618103,
+       "advantage_over_random_guess": 3.724076181028067e-05,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     }
+    ],
+    "scope": "n=1 の toy で複数メッセージ対の t 分布 TV を厳密計算。最適識別確率は (1+TV)/2。ペアを網羅した証明ではない。"
+   },
+   "shift_attack": {
+    "sigma": 4.0,
+    "mode": "all",
+    "seed": 0,
+    "beta_used": 4,
+    "t": [
+     23
+    ],
+    "original_accepted": true,
+    "mixed_witness_accepted": false,
+    "bottom_relation_matches_f1": false,
+    "shift_attack_blocked": true
+   },
+   "recovery_audit": {
+    "sigma": 4.0,
+    "mode": "all",
+    "sessions": 32,
+    "seed": 0,
+    "session_seed": 1,
+    "beta_original": 1,
+    "beta_used": 4,
+    "witness_norms": [
+     2,
+     2,
+     4
+    ],
+    "algebra_holds": true,
+    "accepted": 32,
+    "rejected": 0,
+    "rejected_reasons": {},
+    "accepted_under_original_beta": 0,
+    "recovery": {
+     "status": "recovered",
+     "layers": [
+      {
+       "j": 0,
+       "rank": 1,
+       "full_rank": 1,
+       "determined": true,
+       "first_full_at": 1,
+       "nullity_dim": 0,
+       "transcripts_used": 32
+      },
+      {
+       "j": 1,
+       "rank": 2,
+       "full_rank": 2,
+       "determined": true,
+       "first_full_at": 5,
+       "nullity_dim": 0,
+       "transcripts_used": 5
+      },
+      {
+       "j": 2,
+       "rank": 4,
+       "full_rank": 4,
+       "determined": true,
+       "first_full_at": 7,
+       "nullity_dim": 0,
+       "transcripts_used": 7
+      }
+     ],
+     "rejected": [],
+     "checks": {
+      "relation_holds": true,
+      "transcripts_reproduced": true
+     },
+     "seconds": {
+      "verify": 0.0008883799998784525,
+      "solve": 6.856300001345517e-05,
+      "check": 0.000598820000050182
+     }
+    },
+    "truth": {
+     "f_equal": true,
+     "s_equal": [
+      true,
+      true,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "sigma": 4.0,
+   "mode": "top_only",
+   "hiding_tv": 0.013213101830718013,
+   "hiding_info": {
+    "mode": "top_only",
+    "sigma": 4.0,
+    "output_len": 1,
+    "marginal_tvs": [
+     0.013213101830718013
+    ],
+    "tv": 0.013213101830718013
+   },
+   "optimal_binary_decoder_from_t": {
+    "tv": 0.013213101830718013,
+    "random_guess_success": 0.5,
+    "optimal_success_probability": 0.506606550915359,
+    "advantage_over_random_guess": 0.006606550915359007,
+    "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+   },
+   "message_pair_hiding": {
+    "sigma": 4.0,
+    "mode": "top_only",
+    "pairs_tested": 12,
+    "max_tv": 0.04880890511226768,
+    "mean_tv": 0.027140061701657364,
+    "max_pair": "unit_7",
+    "results": [
+     {
+      "label": "unit_0",
+      "f1": [
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tv": 0.013213101830718013,
+      "marginal_tvs": [
+       0.013213101830718013
+      ],
+      "decoding": {
+       "tv": 0.013213101830718013,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.506606550915359,
+       "advantage_over_random_guess": 0.006606550915359007,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_1",
+      "f1": [
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tv": 0.008128781375279795,
+      "marginal_tvs": [
+       0.008128781375279795
+      ],
+      "decoding": {
+       "tv": 0.008128781375279795,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5040643906876399,
+       "advantage_over_random_guess": 0.0040643906876398975,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_2",
+      "f1": [
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tv": 0.011229187936667257,
+      "marginal_tvs": [
+       0.011229187936667257
+      ],
+      "decoding": {
+       "tv": 0.011229187936667257,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5056145939683336,
+       "advantage_over_random_guess": 0.005614593968333629,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_3",
+      "f1": [
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tv": 0.02510748078006915,
+      "marginal_tvs": [
+       0.02510748078006915
+      ],
+      "decoding": {
+       "tv": 0.02510748078006915,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5125537403900345,
+       "advantage_over_random_guess": 0.012553740390034575,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_4",
+      "f1": [
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      "tv": 0.038567726844521005,
+      "marginal_tvs": [
+       0.038567726844521005
+      ],
+      "decoding": {
+       "tv": 0.038567726844521005,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5192838634222605,
+       "advantage_over_random_guess": 0.019283863422260503,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_5",
+      "f1": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0
+      ],
+      "tv": 0.019263352563173092,
+      "marginal_tvs": [
+       0.019263352563173092
+      ],
+      "decoding": {
+       "tv": 0.019263352563173092,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5096316762815866,
+       "advantage_over_random_guess": 0.009631676281586546,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_6",
+      "f1": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "tv": 0.047084350502321515,
+      "marginal_tvs": [
+       0.047084350502321515
+      ],
+      "decoding": {
+       "tv": 0.047084350502321515,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5235421752511608,
+       "advantage_over_random_guess": 0.023542175251160757,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_7",
+      "f1": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1
+      ],
+      "tv": 0.04880890511226768,
+      "marginal_tvs": [
+       0.04880890511226768
+      ],
+      "decoding": {
+       "tv": 0.04880890511226768,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5244044525561339,
+       "advantage_over_random_guess": 0.02440445255613384,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "random_0",
+      "f1": [
+       22,
+       6,
+       11,
+       23,
+       18,
+       5,
+       25,
+       19
+      ],
+      "tv": 0.029881828189778675,
+      "marginal_tvs": [
+       0.029881828189778675
+      ],
+      "decoding": {
+       "tv": 0.029881828189778675,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5149409140948893,
+       "advantage_over_random_guess": 0.014940914094889337,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "random_1",
+      "f1": [
+       18,
+       27,
+       11,
+       16,
+       24,
+       24,
+       7,
+       13
+      ],
+      "tv": 0.028115079893768807,
+      "marginal_tvs": [
+       0.028115079893768807
+      ],
+      "decoding": {
+       "tv": 0.028115079893768807,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5140575399468844,
+       "advantage_over_random_guess": 0.014057539946884403,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "random_2",
+      "f1": [
+       27,
+       20,
+       6,
+       2,
+       27,
+       3,
+       20,
+       9
+      ],
+      "tv": 0.023435760208782394,
+      "marginal_tvs": [
+       0.023435760208782394
+      ],
+      "decoding": {
+       "tv": 0.023435760208782394,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5117178801043912,
+       "advantage_over_random_guess": 0.011717880104391197,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "random_3",
+      "f1": [
+       28,
+       25,
+       19,
+       6,
+       15,
+       12,
+       7,
+       18
+      ],
+      "tv": 0.03284518518254096,
+      "marginal_tvs": [
+       0.03284518518254096
+      ],
+      "decoding": {
+       "tv": 0.03284518518254096,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5164225925912704,
+       "advantage_over_random_guess": 0.01642259259127048,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     }
+    ],
+    "scope": "n=1 の toy で複数メッセージ対の t 分布 TV を厳密計算。最適識別確率は (1+TV)/2。ペアを網羅した証明ではない。"
+   },
+   "shift_attack": {
+    "sigma": 4.0,
+    "mode": "top_only",
+    "seed": 0,
+    "beta_used": 4,
+    "t": [
+     24
+    ],
+    "original_accepted": true,
+    "mixed_witness_accepted": false,
+    "bottom_relation_matches_f1": false,
+    "shift_attack_blocked": true
+   },
+   "recovery_audit": {
+    "sigma": 4.0,
+    "mode": "top_only",
+    "sessions": 32,
+    "seed": 0,
+    "session_seed": 1,
+    "beta_original": 1,
+    "beta_used": 4,
+    "witness_norms": [
+     3,
+     3,
+     4
+    ],
+    "algebra_holds": true,
+    "accepted": 32,
+    "rejected": 0,
+    "rejected_reasons": {},
+    "accepted_under_original_beta": 0,
+    "recovery": {
+     "status": "recovered",
+     "layers": [
+      {
+       "j": 0,
+       "rank": 1,
+       "full_rank": 1,
+       "determined": true,
+       "first_full_at": 1,
+       "nullity_dim": 0,
+       "transcripts_used": 32
+      },
+      {
+       "j": 1,
+       "rank": 2,
+       "full_rank": 2,
+       "determined": true,
+       "first_full_at": 5,
+       "nullity_dim": 0,
+       "transcripts_used": 5
+      },
+      {
+       "j": 2,
+       "rank": 4,
+       "full_rank": 4,
+       "determined": true,
+       "first_full_at": 7,
+       "nullity_dim": 0,
+       "transcripts_used": 7
+      }
+     ],
+     "rejected": [],
+     "checks": {
+      "relation_holds": true,
+      "transcripts_reproduced": true
+     },
+     "seconds": {
+      "verify": 0.0010550930001045344,
+      "solve": 7.286799996109039e-05,
+      "check": 0.0006315910000012082
+     }
+    },
+    "truth": {
+     "f_equal": true,
+     "s_equal": [
+      true,
+      true,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "sigma": 5.0,
+   "mode": "all",
+   "hiding_tv": 2.5853767987582543e-08,
+   "hiding_info": {
+    "mode": "all",
+    "sigma": 5.0,
+    "output_len": 1,
+    "marginal_tvs": [
+     2.5853767987582543e-08
+    ],
+    "tv": 2.5853767987582543e-08
+   },
+   "optimal_binary_decoder_from_t": {
+    "tv": 2.5853767987582543e-08,
+    "random_guess_success": 0.5,
+    "optimal_success_probability": 0.500000012926884,
+    "advantage_over_random_guess": 1.2926883993791272e-08,
+    "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+   },
+   "message_pair_hiding": {
+    "sigma": 5.0,
+    "mode": "all",
+    "pairs_tested": 12,
+    "max_tv": 6.016656868904069e-08,
+    "mean_tv": 3.325779584020805e-08,
+    "max_pair": "unit_4",
+    "results": [
+     {
+      "label": "unit_0",
+      "f1": [
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tv": 2.5853767987582543e-08,
+      "marginal_tvs": [
+       2.5853767987582543e-08
+      ],
+      "decoding": {
+       "tv": 2.5853767987582543e-08,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.500000012926884,
+       "advantage_over_random_guess": 1.2926883993791272e-08,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_1",
+      "f1": [
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tv": 2.2024821653976456e-08,
+      "marginal_tvs": [
+       2.2024821653976456e-08
+      ],
+      "decoding": {
+       "tv": 2.2024821653976456e-08,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5000000110124109,
+       "advantage_over_random_guess": 1.1012410826988228e-08,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_2",
+      "f1": [
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tv": 1.513315745979571e-08,
+      "marginal_tvs": [
+       1.513315745979571e-08
+      ],
+      "decoding": {
+       "tv": 1.513315745979571e-08,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5000000075665787,
+       "advantage_over_random_guess": 7.566578729897855e-09,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_3",
+      "f1": [
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tv": 2.362797529159577e-08,
+      "marginal_tvs": [
+       2.362797529159577e-08
+      ],
+      "decoding": {
+       "tv": 2.362797529159577e-08,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5000000118139877,
+       "advantage_over_random_guess": 1.1813987645797885e-08,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_4",
+      "f1": [
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      "tv": 6.016656868904069e-08,
+      "marginal_tvs": [
+       6.016656868904069e-08
+      ],
+      "decoding": {
+       "tv": 6.016656868904069e-08,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5000000300832843,
+       "advantage_over_random_guess": 3.0083284344520345e-08,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_5",
+      "f1": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0
+      ],
+      "tv": 4.2175905476393716e-08,
+      "marginal_tvs": [
+       4.2175905476393716e-08
+      ],
+      "decoding": {
+       "tv": 4.2175905476393716e-08,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5000000210879527,
+       "advantage_over_random_guess": 2.1087952738196858e-08,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_6",
+      "f1": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "tv": 1.7205677872028646e-08,
+      "marginal_tvs": [
+       1.7205677872028646e-08
+      ],
+      "decoding": {
+       "tv": 1.7205677872028646e-08,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5000000086028389,
+       "advantage_over_random_guess": 8.602838936014323e-09,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_7",
+      "f1": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1
+      ],
+      "tv": 4.873498475957416e-08,
+      "marginal_tvs": [
+       4.873498475957416e-08
+      ],
+      "decoding": {
+       "tv": 4.873498475957416e-08,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5000000243674924,
+       "advantage_over_random_guess": 2.436749237978708e-08,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "random_0",
+      "f1": [
+       22,
+       6,
+       11,
+       23,
+       18,
+       5,
+       25,
+       19
+      ],
+      "tv": 3.3671486300568265e-08,
+      "marginal_tvs": [
+       3.3671486300568265e-08
+      ],
+      "decoding": {
+       "tv": 3.3671486300568265e-08,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5000000168357431,
+       "advantage_over_random_guess": 1.6835743150284133e-08,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "random_1",
+      "f1": [
+       18,
+       27,
+       11,
+       16,
+       24,
+       24,
+       7,
+       13
+      ],
+      "tv": 3.7047724922578684e-08,
+      "marginal_tvs": [
+       3.7047724922578684e-08
+      ],
+      "decoding": {
+       "tv": 3.7047724922578684e-08,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5000000185238624,
+       "advantage_over_random_guess": 1.8523862461289342e-08,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "random_2",
+      "f1": [
+       27,
+       20,
+       6,
+       2,
+       27,
+       3,
+       20,
+       9
+      ],
+      "tv": 3.5452981189676436e-08,
+      "marginal_tvs": [
+       3.5452981189676436e-08
+      ],
+      "decoding": {
+       "tv": 3.5452981189676436e-08,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5000000177264906,
+       "advantage_over_random_guess": 1.7726490594838218e-08,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "random_3",
+      "f1": [
+       28,
+       25,
+       19,
+       6,
+       15,
+       12,
+       7,
+       18
+      ],
+      "tv": 3.7998498479685505e-08,
+      "marginal_tvs": [
+       3.7998498479685505e-08
+      ],
+      "decoding": {
+       "tv": 3.7998498479685505e-08,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5000000189992493,
+       "advantage_over_random_guess": 1.8999249239842753e-08,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     }
+    ],
+    "scope": "n=1 の toy で複数メッセージ対の t 分布 TV を厳密計算。最適識別確率は (1+TV)/2。ペアを網羅した証明ではない。"
+   },
+   "shift_attack": {
+    "sigma": 5.0,
+    "mode": "all",
+    "seed": 0,
+    "beta_used": 7,
+    "t": [
+     1
+    ],
+    "original_accepted": true,
+    "mixed_witness_accepted": false,
+    "bottom_relation_matches_f1": false,
+    "shift_attack_blocked": true
+   },
+   "recovery_audit": {
+    "sigma": 5.0,
+    "mode": "all",
+    "sessions": 32,
+    "seed": 0,
+    "session_seed": 1,
+    "beta_original": 1,
+    "beta_used": 8,
+    "witness_norms": [
+     4,
+     5,
+     8
+    ],
+    "algebra_holds": true,
+    "accepted": 32,
+    "rejected": 0,
+    "rejected_reasons": {},
+    "accepted_under_original_beta": 0,
+    "recovery": {
+     "status": "recovered",
+     "layers": [
+      {
+       "j": 0,
+       "rank": 1,
+       "full_rank": 1,
+       "determined": true,
+       "first_full_at": 1,
+       "nullity_dim": 0,
+       "transcripts_used": 32
+      },
+      {
+       "j": 1,
+       "rank": 2,
+       "full_rank": 2,
+       "determined": true,
+       "first_full_at": 5,
+       "nullity_dim": 0,
+       "transcripts_used": 5
+      },
+      {
+       "j": 2,
+       "rank": 4,
+       "full_rank": 4,
+       "determined": true,
+       "first_full_at": 7,
+       "nullity_dim": 0,
+       "transcripts_used": 7
+      }
+     ],
+     "rejected": [],
+     "checks": {
+      "relation_holds": true,
+      "transcripts_reproduced": true
+     },
+     "seconds": {
+      "verify": 0.00088126600007854,
+      "solve": 6.849500005046139e-05,
+      "check": 0.0005895539998164168
+     }
+    },
+    "truth": {
+     "f_equal": true,
+     "s_equal": [
+      true,
+      true,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "sigma": 5.0,
+   "mode": "top_only",
+   "hiding_tv": 0.002079667249624939,
+   "hiding_info": {
+    "mode": "top_only",
+    "sigma": 5.0,
+    "output_len": 1,
+    "marginal_tvs": [
+     0.002079667249624939
+    ],
+    "tv": 0.002079667249624939
+   },
+   "optimal_binary_decoder_from_t": {
+    "tv": 0.002079667249624939,
+    "random_guess_success": 0.5,
+    "optimal_success_probability": 0.5010398336248125,
+    "advantage_over_random_guess": 0.0010398336248124695,
+    "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+   },
+   "message_pair_hiding": {
+    "sigma": 5.0,
+    "mode": "top_only",
+    "pairs_tested": 12,
+    "max_tv": 0.009678703178513087,
+    "mean_tv": 0.00493902524200806,
+    "max_pair": "unit_7",
+    "results": [
+     {
+      "label": "unit_0",
+      "f1": [
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tv": 0.002079667249624939,
+      "marginal_tvs": [
+       0.002079667249624939
+      ],
+      "decoding": {
+       "tv": 0.002079667249624939,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5010398336248125,
+       "advantage_over_random_guess": 0.0010398336248124695,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_1",
+      "f1": [
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tv": 0.001772642747752096,
+      "marginal_tvs": [
+       0.001772642747752096
+      ],
+      "decoding": {
+       "tv": 0.001772642747752096,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.500886321373876,
+       "advantage_over_random_guess": 0.000886321373876048,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_2",
+      "f1": [
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tv": 0.0017928511633286664,
+      "marginal_tvs": [
+       0.0017928511633286664
+      ],
+      "decoding": {
+       "tv": 0.0017928511633286664,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5008964255816644,
+       "advantage_over_random_guess": 0.0008964255816643332,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_3",
+      "f1": [
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tv": 0.007244113780253069,
+      "marginal_tvs": [
+       0.007244113780253069
+      ],
+      "decoding": {
+       "tv": 0.007244113780253069,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5036220568901265,
+       "advantage_over_random_guess": 0.0036220568901265343,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_4",
+      "f1": [
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      "tv": 0.0032280943067398843,
+      "marginal_tvs": [
+       0.0032280943067398843
+      ],
+      "decoding": {
+       "tv": 0.0032280943067398843,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.50161404715337,
+       "advantage_over_random_guess": 0.0016140471533699421,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_5",
+      "f1": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0
+      ],
+      "tv": 0.0034448611971243156,
+      "marginal_tvs": [
+       0.0034448611971243156
+      ],
+      "decoding": {
+       "tv": 0.0034448611971243156,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5017224305985621,
+       "advantage_over_random_guess": 0.0017224305985621578,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_6",
+      "f1": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "tv": 0.0068783980643757694,
+      "marginal_tvs": [
+       0.0068783980643757694
+      ],
+      "decoding": {
+       "tv": 0.0068783980643757694,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5034391990321879,
+       "advantage_over_random_guess": 0.0034391990321878847,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_7",
+      "f1": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1
+      ],
+      "tv": 0.009678703178513087,
+      "marginal_tvs": [
+       0.009678703178513087
+      ],
+      "decoding": {
+       "tv": 0.009678703178513087,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5048393515892565,
+       "advantage_over_random_guess": 0.004839351589256543,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "random_0",
+      "f1": [
+       22,
+       6,
+       11,
+       23,
+       18,
+       5,
+       25,
+       19
+      ],
+      "tv": 0.006642208075765434,
+      "marginal_tvs": [
+       0.006642208075765434
+      ],
+      "decoding": {
+       "tv": 0.006642208075765434,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5033211040378828,
+       "advantage_over_random_guess": 0.003321104037882717,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "random_1",
+      "f1": [
+       18,
+       27,
+       11,
+       16,
+       24,
+       24,
+       7,
+       13
+      ],
+      "tv": 0.0044747571419242824,
+      "marginal_tvs": [
+       0.0044747571419242824
+      ],
+      "decoding": {
+       "tv": 0.0044747571419242824,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5022373785709622,
+       "advantage_over_random_guess": 0.0022373785709621412,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "random_2",
+      "f1": [
+       27,
+       20,
+       6,
+       2,
+       27,
+       3,
+       20,
+       9
+      ],
+      "tv": 0.005791672425867795,
+      "marginal_tvs": [
+       0.005791672425867795
+      ],
+      "decoding": {
+       "tv": 0.005791672425867795,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5028958362129339,
+       "advantage_over_random_guess": 0.0028958362129338977,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "random_3",
+      "f1": [
+       28,
+       25,
+       19,
+       6,
+       15,
+       12,
+       7,
+       18
+      ],
+      "tv": 0.006240333572827387,
+      "marginal_tvs": [
+       0.006240333572827387
+      ],
+      "decoding": {
+       "tv": 0.006240333572827387,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5031201667864137,
+       "advantage_over_random_guess": 0.0031201667864136935,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     }
+    ],
+    "scope": "n=1 の toy で複数メッセージ対の t 分布 TV を厳密計算。最適識別確率は (1+TV)/2。ペアを網羅した証明ではない。"
+   },
+   "shift_attack": {
+    "sigma": 5.0,
+    "mode": "top_only",
+    "seed": 0,
+    "beta_used": 7,
+    "t": [
+     14
+    ],
+    "original_accepted": true,
+    "mixed_witness_accepted": false,
+    "bottom_relation_matches_f1": false,
+    "shift_attack_blocked": true
+   },
+   "recovery_audit": {
+    "sigma": 5.0,
+    "mode": "top_only",
+    "sessions": 32,
+    "seed": 0,
+    "session_seed": 1,
+    "beta_original": 1,
+    "beta_used": 8,
+    "witness_norms": [
+     3,
+     3,
+     8
+    ],
+    "algebra_holds": true,
+    "accepted": 32,
+    "rejected": 0,
+    "rejected_reasons": {},
+    "accepted_under_original_beta": 0,
+    "recovery": {
+     "status": "recovered",
+     "layers": [
+      {
+       "j": 0,
+       "rank": 1,
+       "full_rank": 1,
+       "determined": true,
+       "first_full_at": 1,
+       "nullity_dim": 0,
+       "transcripts_used": 32
+      },
+      {
+       "j": 1,
+       "rank": 2,
+       "full_rank": 2,
+       "determined": true,
+       "first_full_at": 5,
+       "nullity_dim": 0,
+       "transcripts_used": 5
+      },
+      {
+       "j": 2,
+       "rank": 4,
+       "full_rank": 4,
+       "determined": true,
+       "first_full_at": 7,
+       "nullity_dim": 0,
+       "transcripts_used": 7
+      }
+     ],
+     "rejected": [],
+     "checks": {
+      "relation_holds": true,
+      "transcripts_reproduced": true
+     },
+     "seconds": {
+      "verify": 0.0008578970000598929,
+      "solve": 6.781299998692703e-05,
+      "check": 0.0005802249997941544
+     }
+    },
+    "truth": {
+     "f_equal": true,
+     "s_equal": [
+      true,
+      true,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "sigma": 6.0,
+   "mode": "all",
+   "hiding_tv": 3.1529466537616457e-12,
+   "hiding_info": {
+    "mode": "all",
+    "sigma": 6.0,
+    "output_len": 1,
+    "marginal_tvs": [
+     3.1529466537616457e-12
+    ],
+    "tv": 3.1529466537616457e-12
+   },
+   "optimal_binary_decoder_from_t": {
+    "tv": 3.1529466537616457e-12,
+    "random_guess_success": 0.5,
+    "optimal_success_probability": 0.5000000000015765,
+    "advantage_over_random_guess": 1.5764733268808229e-12,
+    "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+   },
+   "message_pair_hiding": {
+    "sigma": 6.0,
+    "mode": "all",
+    "pairs_tested": 12,
+    "max_tv": 1.040309852151644e-11,
+    "mean_tv": 5.333896808031498e-12,
+    "max_pair": "unit_4",
+    "results": [
+     {
+      "label": "unit_0",
+      "f1": [
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tv": 3.1529466537616457e-12,
+      "marginal_tvs": [
+       3.1529466537616457e-12
+      ],
+      "decoding": {
+       "tv": 3.1529466537616457e-12,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5000000000015765,
+       "advantage_over_random_guess": 1.5764733268808229e-12,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_1",
+      "f1": [
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tv": 2.82533371698257e-12,
+      "marginal_tvs": [
+       2.82533371698257e-12
+      ],
+      "decoding": {
+       "tv": 2.82533371698257e-12,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5000000000014126,
+       "advantage_over_random_guess": 1.412666858491285e-12,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_2",
+      "f1": [
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tv": 2.091878753551768e-12,
+      "marginal_tvs": [
+       2.091878753551768e-12
+      ],
+      "decoding": {
+       "tv": 2.091878753551768e-12,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5000000000010459,
+       "advantage_over_random_guess": 1.045939376775884e-12,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_3",
+      "f1": [
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tv": 3.125014136351467e-12,
+      "marginal_tvs": [
+       3.125014136351467e-12
+      ],
+      "decoding": {
+       "tv": 3.125014136351467e-12,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5000000000015625,
+       "advantage_over_random_guess": 1.5625070681757336e-12,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_4",
+      "f1": [
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      "tv": 1.040309852151644e-11,
+      "marginal_tvs": [
+       1.040309852151644e-11
+      ],
+      "decoding": {
+       "tv": 1.040309852151644e-11,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5000000000052015,
+       "advantage_over_random_guess": 5.20154926075822e-12,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_5",
+      "f1": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0
+      ],
+      "tv": 7.424706682801485e-12,
+      "marginal_tvs": [
+       7.424706682801485e-12
+      ],
+      "decoding": {
+       "tv": 7.424706682801485e-12,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5000000000037124,
+       "advantage_over_random_guess": 3.7123533414007426e-12,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_6",
+      "f1": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "tv": 3.334145459721327e-12,
+      "marginal_tvs": [
+       3.334145459721327e-12
+      ],
+      "decoding": {
+       "tv": 3.334145459721327e-12,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5000000000016671,
+       "advantage_over_random_guess": 1.6670727298606636e-12,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_7",
+      "f1": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1
+      ],
+      "tv": 8.361079190111198e-12,
+      "marginal_tvs": [
+       8.361079190111198e-12
+      ],
+      "decoding": {
+       "tv": 8.361079190111198e-12,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5000000000041805,
+       "advantage_over_random_guess": 4.180539595055599e-12,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "random_0",
+      "f1": [
+       22,
+       6,
+       11,
+       23,
+       18,
+       5,
+       25,
+       19
+      ],
+      "tv": 4.56357868161561e-12,
+      "marginal_tvs": [
+       4.56357868161561e-12
+      ],
+      "decoding": {
+       "tv": 4.56357868161561e-12,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5000000000022818,
+       "advantage_over_random_guess": 2.281789340807805e-12,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "random_1",
+      "f1": [
+       18,
+       27,
+       11,
+       16,
+       24,
+       24,
+       7,
+       13
+      ],
+      "tv": 6.361949161926006e-12,
+      "marginal_tvs": [
+       6.361949161926006e-12
+      ],
+      "decoding": {
+       "tv": 6.361949161926006e-12,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.500000000003181,
+       "advantage_over_random_guess": 3.180974580963003e-12,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "random_2",
+      "f1": [
+       27,
+       20,
+       6,
+       2,
+       27,
+       3,
+       20,
+       9
+      ],
+      "tv": 5.818734383211677e-12,
+      "marginal_tvs": [
+       5.818734383211677e-12
+      ],
+      "decoding": {
+       "tv": 5.818734383211677e-12,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5000000000029093,
+       "advantage_over_random_guess": 2.9093671916058383e-12,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "random_3",
+      "f1": [
+       28,
+       25,
+       19,
+       6,
+       15,
+       12,
+       7,
+       18
+      ],
+      "tv": 6.544296354826784e-12,
+      "marginal_tvs": [
+       6.544296354826784e-12
+      ],
+      "decoding": {
+       "tv": 6.544296354826784e-12,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5000000000032722,
+       "advantage_over_random_guess": 3.272148177413392e-12,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     }
+    ],
+    "scope": "n=1 の toy で複数メッセージ対の t 分布 TV を厳密計算。最適識別確率は (1+TV)/2。ペアを網羅した証明ではない。"
+   },
+   "shift_attack": {
+    "sigma": 6.0,
+    "mode": "all",
+    "seed": 0,
+    "beta_used": 5,
+    "t": [
+     26
+    ],
+    "original_accepted": true,
+    "mixed_witness_accepted": false,
+    "bottom_relation_matches_f1": false,
+    "shift_attack_blocked": true
+   },
+   "recovery_audit": {
+    "sigma": 6.0,
+    "mode": "all",
+    "sessions": 32,
+    "seed": 0,
+    "session_seed": 1,
+    "beta_original": 1,
+    "beta_used": 7,
+    "witness_norms": [
+     4,
+     7,
+     6
+    ],
+    "algebra_holds": true,
+    "accepted": 32,
+    "rejected": 0,
+    "rejected_reasons": {},
+    "accepted_under_original_beta": 0,
+    "recovery": {
+     "status": "recovered",
+     "layers": [
+      {
+       "j": 0,
+       "rank": 1,
+       "full_rank": 1,
+       "determined": true,
+       "first_full_at": 1,
+       "nullity_dim": 0,
+       "transcripts_used": 32
+      },
+      {
+       "j": 1,
+       "rank": 2,
+       "full_rank": 2,
+       "determined": true,
+       "first_full_at": 5,
+       "nullity_dim": 0,
+       "transcripts_used": 5
+      },
+      {
+       "j": 2,
+       "rank": 4,
+       "full_rank": 4,
+       "determined": true,
+       "first_full_at": 7,
+       "nullity_dim": 0,
+       "transcripts_used": 7
+      }
+     ],
+     "rejected": [],
+     "checks": {
+      "relation_holds": true,
+      "transcripts_reproduced": true
+     },
+     "seconds": {
+      "verify": 0.0008759899999404297,
+      "solve": 6.763900000805734e-05,
+      "check": 0.0006144110000150249
+     }
+    },
+    "truth": {
+     "f_equal": true,
+     "s_equal": [
+      true,
+      true,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "sigma": 6.0,
+   "mode": "top_only",
+   "hiding_tv": 0.0005205555047479282,
+   "hiding_info": {
+    "mode": "top_only",
+    "sigma": 6.0,
+    "output_len": 1,
+    "marginal_tvs": [
+     0.0005205555047479282
+    ],
+    "tv": 0.0005205555047479282
+   },
+   "optimal_binary_decoder_from_t": {
+    "tv": 0.0005205555047479282,
+    "random_guess_success": 0.5,
+    "optimal_success_probability": 0.5002602777523739,
+    "advantage_over_random_guess": 0.0002602777523739641,
+    "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+   },
+   "message_pair_hiding": {
+    "sigma": 6.0,
+    "mode": "top_only",
+    "pairs_tested": 12,
+    "max_tv": 0.0033178974411335813,
+    "mean_tv": 0.0016253767609441042,
+    "max_pair": "random_0",
+    "results": [
+     {
+      "label": "unit_0",
+      "f1": [
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tv": 0.0005205555047479282,
+      "marginal_tvs": [
+       0.0005205555047479282
+      ],
+      "decoding": {
+       "tv": 0.0005205555047479282,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5002602777523739,
+       "advantage_over_random_guess": 0.0002602777523739641,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_1",
+      "f1": [
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tv": 0.0006018578599724066,
+      "marginal_tvs": [
+       0.0006018578599724066
+      ],
+      "decoding": {
+       "tv": 0.0006018578599724066,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5003009289299862,
+       "advantage_over_random_guess": 0.0003009289299862033,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_2",
+      "f1": [
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tv": 0.00041785265784739095,
+      "marginal_tvs": [
+       0.00041785265784739095
+      ],
+      "decoding": {
+       "tv": 0.00041785265784739095,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5002089263289237,
+       "advantage_over_random_guess": 0.00020892632892369548,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_3",
+      "f1": [
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tv": 0.0021208876479782215,
+      "marginal_tvs": [
+       0.0021208876479782215
+      ],
+      "decoding": {
+       "tv": 0.0021208876479782215,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5010604438239891,
+       "advantage_over_random_guess": 0.0010604438239891108,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_4",
+      "f1": [
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      "tv": 0.0009717593680469566,
+      "marginal_tvs": [
+       0.0009717593680469566
+      ],
+      "decoding": {
+       "tv": 0.0009717593680469566,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5004858796840235,
+       "advantage_over_random_guess": 0.0004858796840234783,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_5",
+      "f1": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0
+      ],
+      "tv": 0.0016087237936454526,
+      "marginal_tvs": [
+       0.0016087237936454526
+      ],
+      "decoding": {
+       "tv": 0.0016087237936454526,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5008043618968228,
+       "advantage_over_random_guess": 0.0008043618968227263,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_6",
+      "f1": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "tv": 0.0018282364709649133,
+      "marginal_tvs": [
+       0.0018282364709649133
+      ],
+      "decoding": {
+       "tv": 0.0018282364709649133,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5009141182354825,
+       "advantage_over_random_guess": 0.0009141182354824567,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_7",
+      "f1": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1
+      ],
+      "tv": 0.002186822191398388,
+      "marginal_tvs": [
+       0.002186822191398388
+      ],
+      "decoding": {
+       "tv": 0.002186822191398388,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5010934110956992,
+       "advantage_over_random_guess": 0.001093411095699194,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "random_0",
+      "f1": [
+       22,
+       6,
+       11,
+       23,
+       18,
+       5,
+       25,
+       19
+      ],
+      "tv": 0.0033178974411335813,
+      "marginal_tvs": [
+       0.0033178974411335813
+      ],
+      "decoding": {
+       "tv": 0.0033178974411335813,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5016589487205668,
+       "advantage_over_random_guess": 0.0016589487205667906,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "random_1",
+      "f1": [
+       18,
+       27,
+       11,
+       16,
+       24,
+       24,
+       7,
+       13
+      ],
+      "tv": 0.001849601807948846,
+      "marginal_tvs": [
+       0.001849601807948846
+      ],
+      "decoding": {
+       "tv": 0.001849601807948846,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5009248009039744,
+       "advantage_over_random_guess": 0.000924800903974423,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "random_2",
+      "f1": [
+       27,
+       20,
+       6,
+       2,
+       27,
+       3,
+       20,
+       9
+      ],
+      "tv": 0.0023173419970642737,
+      "marginal_tvs": [
+       0.0023173419970642737
+      ],
+      "decoding": {
+       "tv": 0.0023173419970642737,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5011586709985322,
+       "advantage_over_random_guess": 0.0011586709985321368,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "random_3",
+      "f1": [
+       28,
+       25,
+       19,
+       6,
+       15,
+       12,
+       7,
+       18
+      ],
+      "tv": 0.0017629843905808875,
+      "marginal_tvs": [
+       0.0017629843905808875
+      ],
+      "decoding": {
+       "tv": 0.0017629843905808875,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5008814921952904,
+       "advantage_over_random_guess": 0.0008814921952904438,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     }
+    ],
+    "scope": "n=1 の toy で複数メッセージ対の t 分布 TV を厳密計算。最適識別確率は (1+TV)/2。ペアを網羅した証明ではない。"
+   },
+   "shift_attack": {
+    "sigma": 6.0,
+    "mode": "top_only",
+    "seed": 0,
+    "beta_used": 5,
+    "t": [
+     0
+    ],
+    "original_accepted": true,
+    "mixed_witness_accepted": false,
+    "bottom_relation_matches_f1": false,
+    "shift_attack_blocked": true
+   },
+   "recovery_audit": {
+    "sigma": 6.0,
+    "mode": "top_only",
+    "sessions": 32,
+    "seed": 0,
+    "session_seed": 1,
+    "beta_original": 1,
+    "beta_used": 6,
+    "witness_norms": [
+     2,
+     3,
+     6
+    ],
+    "algebra_holds": true,
+    "accepted": 32,
+    "rejected": 0,
+    "rejected_reasons": {},
+    "accepted_under_original_beta": 0,
+    "recovery": {
+     "status": "recovered",
+     "layers": [
+      {
+       "j": 0,
+       "rank": 1,
+       "full_rank": 1,
+       "determined": true,
+       "first_full_at": 1,
+       "nullity_dim": 0,
+       "transcripts_used": 32
+      },
+      {
+       "j": 1,
+       "rank": 2,
+       "full_rank": 2,
+       "determined": true,
+       "first_full_at": 5,
+       "nullity_dim": 0,
+       "transcripts_used": 5
+      },
+      {
+       "j": 2,
+       "rank": 4,
+       "full_rank": 4,
+       "determined": true,
+       "first_full_at": 7,
+       "nullity_dim": 0,
+       "transcripts_used": 7
+      }
+     ],
+     "rejected": [],
+     "checks": {
+      "relation_holds": true,
+      "transcripts_reproduced": true
+     },
+     "seconds": {
+      "verify": 0.0008709700000508747,
+      "solve": 6.862400005047675e-05,
+      "check": 0.0006278020000536344
+     }
+    },
+    "truth": {
+     "f_equal": true,
+     "s_equal": [
+      true,
+      true,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "sigma": 8.0,
+   "mode": "all",
+   "hiding_tv": 0.0,
+   "hiding_info": {
+    "mode": "all",
+    "sigma": 8.0,
+    "output_len": 1,
+    "marginal_tvs": [
+     0.0
+    ],
+    "tv": 0.0
+   },
+   "optimal_binary_decoder_from_t": {
+    "tv": 0.0,
+    "random_guess_success": 0.5,
+    "optimal_success_probability": 0.5,
+    "advantage_over_random_guess": 0.0,
+    "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+   },
+   "message_pair_hiding": {
+    "sigma": 8.0,
+    "mode": "all",
+    "pairs_tested": 12,
+    "max_tv": 1.0755285551056204e-16,
+    "mean_tv": 8.962737959213504e-18,
+    "max_pair": "random_1",
+    "results": [
+     {
+      "label": "unit_0",
+      "f1": [
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tv": 0.0,
+      "marginal_tvs": [
+       0.0
+      ],
+      "decoding": {
+       "tv": 0.0,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5,
+       "advantage_over_random_guess": 0.0,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_1",
+      "f1": [
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tv": 0.0,
+      "marginal_tvs": [
+       0.0
+      ],
+      "decoding": {
+       "tv": 0.0,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5,
+       "advantage_over_random_guess": 0.0,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_2",
+      "f1": [
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tv": 0.0,
+      "marginal_tvs": [
+       0.0
+      ],
+      "decoding": {
+       "tv": 0.0,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5,
+       "advantage_over_random_guess": 0.0,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_3",
+      "f1": [
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tv": 0.0,
+      "marginal_tvs": [
+       0.0
+      ],
+      "decoding": {
+       "tv": 0.0,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5,
+       "advantage_over_random_guess": 0.0,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_4",
+      "f1": [
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      "tv": 0.0,
+      "marginal_tvs": [
+       0.0
+      ],
+      "decoding": {
+       "tv": 0.0,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5,
+       "advantage_over_random_guess": 0.0,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_5",
+      "f1": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0
+      ],
+      "tv": 0.0,
+      "marginal_tvs": [
+       0.0
+      ],
+      "decoding": {
+       "tv": 0.0,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5,
+       "advantage_over_random_guess": 0.0,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_6",
+      "f1": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "tv": 0.0,
+      "marginal_tvs": [
+       0.0
+      ],
+      "decoding": {
+       "tv": 0.0,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5,
+       "advantage_over_random_guess": 0.0,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_7",
+      "f1": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1
+      ],
+      "tv": 0.0,
+      "marginal_tvs": [
+       0.0
+      ],
+      "decoding": {
+       "tv": 0.0,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5,
+       "advantage_over_random_guess": 0.0,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "random_0",
+      "f1": [
+       22,
+       6,
+       11,
+       23,
+       18,
+       5,
+       25,
+       19
+      ],
+      "tv": 0.0,
+      "marginal_tvs": [
+       0.0
+      ],
+      "decoding": {
+       "tv": 0.0,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5,
+       "advantage_over_random_guess": 0.0,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "random_1",
+      "f1": [
+       18,
+       27,
+       11,
+       16,
+       24,
+       24,
+       7,
+       13
+      ],
+      "tv": 1.0755285551056204e-16,
+      "marginal_tvs": [
+       1.0755285551056204e-16
+      ],
+      "decoding": {
+       "tv": 1.0755285551056204e-16,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5,
+       "advantage_over_random_guess": 5.377642775528102e-17,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "random_2",
+      "f1": [
+       27,
+       20,
+       6,
+       2,
+       27,
+       3,
+       20,
+       9
+      ],
+      "tv": 0.0,
+      "marginal_tvs": [
+       0.0
+      ],
+      "decoding": {
+       "tv": 0.0,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5,
+       "advantage_over_random_guess": 0.0,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "random_3",
+      "f1": [
+       28,
+       25,
+       19,
+       6,
+       15,
+       12,
+       7,
+       18
+      ],
+      "tv": 0.0,
+      "marginal_tvs": [
+       0.0
+      ],
+      "decoding": {
+       "tv": 0.0,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5,
+       "advantage_over_random_guess": 0.0,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     }
+    ],
+    "scope": "n=1 の toy で複数メッセージ対の t 分布 TV を厳密計算。最適識別確率は (1+TV)/2。ペアを網羅した証明ではない。"
+   },
+   "shift_attack": {
+    "sigma": 8.0,
+    "mode": "all",
+    "seed": 0,
+    "beta_used": 6,
+    "t": [
+     30
+    ],
+    "original_accepted": true,
+    "mixed_witness_accepted": false,
+    "bottom_relation_matches_f1": false,
+    "shift_attack_blocked": true
+   },
+   "recovery_audit": {
+    "sigma": 8.0,
+    "mode": "all",
+    "sessions": 32,
+    "seed": 0,
+    "session_seed": 1,
+    "beta_original": 1,
+    "beta_used": 7,
+    "witness_norms": [
+     7,
+     4,
+     6
+    ],
+    "algebra_holds": true,
+    "accepted": 32,
+    "rejected": 0,
+    "rejected_reasons": {},
+    "accepted_under_original_beta": 0,
+    "recovery": {
+     "status": "recovered",
+     "layers": [
+      {
+       "j": 0,
+       "rank": 1,
+       "full_rank": 1,
+       "determined": true,
+       "first_full_at": 1,
+       "nullity_dim": 0,
+       "transcripts_used": 32
+      },
+      {
+       "j": 1,
+       "rank": 2,
+       "full_rank": 2,
+       "determined": true,
+       "first_full_at": 5,
+       "nullity_dim": 0,
+       "transcripts_used": 5
+      },
+      {
+       "j": 2,
+       "rank": 4,
+       "full_rank": 4,
+       "determined": true,
+       "first_full_at": 7,
+       "nullity_dim": 0,
+       "transcripts_used": 7
+      }
+     ],
+     "rejected": [],
+     "checks": {
+      "relation_holds": true,
+      "transcripts_reproduced": true
+     },
+     "seconds": {
+      "verify": 0.0009108909998758463,
+      "solve": 6.784199990761408e-05,
+      "check": 0.0006034729999555566
+     }
+    },
+    "truth": {
+     "f_equal": true,
+     "s_equal": [
+      true,
+      true,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "sigma": 8.0,
+   "mode": "top_only",
+   "hiding_tv": 3.411838555267971e-05,
+   "hiding_info": {
+    "mode": "top_only",
+    "sigma": 8.0,
+    "output_len": 1,
+    "marginal_tvs": [
+     3.411838555267971e-05
+    ],
+    "tv": 3.411838555267971e-05
+   },
+   "optimal_binary_decoder_from_t": {
+    "tv": 3.411838555267971e-05,
+    "random_guess_success": 0.5,
+    "optimal_success_probability": 0.5000170591927764,
+    "advantage_over_random_guess": 1.7059192776339854e-05,
+    "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+   },
+   "message_pair_hiding": {
+    "sigma": 8.0,
+    "mode": "top_only",
+    "pairs_tested": 12,
+    "max_tv": 0.00030819833589434617,
+    "mean_tv": 0.00012976260945725534,
+    "max_pair": "random_0",
+    "results": [
+     {
+      "label": "unit_0",
+      "f1": [
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tv": 3.411838555267971e-05,
+      "marginal_tvs": [
+       3.411838555267971e-05
+      ],
+      "decoding": {
+       "tv": 3.411838555267971e-05,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5000170591927764,
+       "advantage_over_random_guess": 1.7059192776339854e-05,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_1",
+      "f1": [
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tv": 4.012985894710948e-05,
+      "marginal_tvs": [
+       4.012985894710948e-05
+      ],
+      "decoding": {
+       "tv": 4.012985894710948e-05,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5000200649294736,
+       "advantage_over_random_guess": 2.006492947355474e-05,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_2",
+      "f1": [
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tv": 4.088005998176443e-05,
+      "marginal_tvs": [
+       4.088005998176443e-05
+      ],
+      "decoding": {
+       "tv": 4.088005998176443e-05,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5000204400299909,
+       "advantage_over_random_guess": 2.0440029990882215e-05,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_3",
+      "f1": [
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tv": 0.00014240572638223037,
+      "marginal_tvs": [
+       0.00014240572638223037
+      ],
+      "decoding": {
+       "tv": 0.00014240572638223037,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5000712028631911,
+       "advantage_over_random_guess": 7.120286319111518e-05,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_4",
+      "f1": [
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      "tv": 9.594993524225312e-05,
+      "marginal_tvs": [
+       9.594993524225312e-05
+      ],
+      "decoding": {
+       "tv": 9.594993524225312e-05,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5000479749676211,
+       "advantage_over_random_guess": 4.797496762112656e-05,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_5",
+      "f1": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0
+      ],
+      "tv": 0.00012173895060075754,
+      "marginal_tvs": [
+       0.00012173895060075754
+      ],
+      "decoding": {
+       "tv": 0.00012173895060075754,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5000608694753004,
+       "advantage_over_random_guess": 6.086947530037877e-05,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_6",
+      "f1": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "tv": 0.00016372341238456677,
+      "marginal_tvs": [
+       0.00016372341238456677
+      ],
+      "decoding": {
+       "tv": 0.00016372341238456677,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5000818617061923,
+       "advantage_over_random_guess": 8.186170619228338e-05,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "unit_7",
+      "f1": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1
+      ],
+      "tv": 0.00013113133032635442,
+      "marginal_tvs": [
+       0.00013113133032635442
+      ],
+      "decoding": {
+       "tv": 0.00013113133032635442,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5000655656651631,
+       "advantage_over_random_guess": 6.556566516317721e-05,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "random_0",
+      "f1": [
+       22,
+       6,
+       11,
+       23,
+       18,
+       5,
+       25,
+       19
+      ],
+      "tv": 0.00030819833589434617,
+      "marginal_tvs": [
+       0.00030819833589434617
+      ],
+      "decoding": {
+       "tv": 0.00030819833589434617,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5001540991679472,
+       "advantage_over_random_guess": 0.00015409916794717309,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "random_1",
+      "f1": [
+       18,
+       27,
+       11,
+       16,
+       24,
+       24,
+       7,
+       13
+      ],
+      "tv": 0.00016251946036956177,
+      "marginal_tvs": [
+       0.00016251946036956177
+      ],
+      "decoding": {
+       "tv": 0.00016251946036956177,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5000812597301848,
+       "advantage_over_random_guess": 8.125973018478089e-05,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "random_2",
+      "f1": [
+       27,
+       20,
+       6,
+       2,
+       27,
+       3,
+       20,
+       9
+      ],
+      "tv": 0.00019653650196598503,
+      "marginal_tvs": [
+       0.00019653650196598503
+      ],
+      "decoding": {
+       "tv": 0.00019653650196598503,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.500098268250983,
+       "advantage_over_random_guess": 9.826825098299252e-05,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     },
+     {
+      "label": "random_3",
+      "f1": [
+       28,
+       25,
+       19,
+       6,
+       15,
+       12,
+       7,
+       18
+      ],
+      "tv": 0.0001198193558394553,
+      "marginal_tvs": [
+       0.0001198193558394553
+      ],
+      "decoding": {
+       "tv": 0.0001198193558394553,
+       "random_guess_success": 0.5,
+       "optimal_success_probability": 0.5000599096779197,
+       "advantage_over_random_guess": 5.990967791972765e-05,
+       "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。"
+      }
+     }
+    ],
+    "scope": "n=1 の toy で複数メッセージ対の t 分布 TV を厳密計算。最適識別確率は (1+TV)/2。ペアを網羅した証明ではない。"
+   },
+   "shift_attack": {
+    "sigma": 8.0,
+    "mode": "top_only",
+    "seed": 0,
+    "beta_used": 5,
+    "t": [
+     30
+    ],
+    "original_accepted": true,
+    "mixed_witness_accepted": false,
+    "bottom_relation_matches_f1": false,
+    "shift_attack_blocked": true
+   },
+   "recovery_audit": {
+    "sigma": 8.0,
+    "mode": "top_only",
+    "sessions": 32,
+    "seed": 0,
+    "session_seed": 1,
+    "beta_original": 1,
+    "beta_used": 6,
+    "witness_norms": [
+     3,
+     3,
+     6
+    ],
+    "algebra_holds": true,
+    "accepted": 32,
+    "rejected": 0,
+    "rejected_reasons": {},
+    "accepted_under_original_beta": 0,
+    "recovery": {
+     "status": "recovered",
+     "layers": [
+      {
+       "j": 0,
+       "rank": 1,
+       "full_rank": 1,
+       "determined": true,
+       "first_full_at": 1,
+       "nullity_dim": 0,
+       "transcripts_used": 32
+      },
+      {
+       "j": 1,
+       "rank": 2,
+       "full_rank": 2,
+       "determined": true,
+       "first_full_at": 5,
+       "nullity_dim": 0,
+       "transcripts_used": 5
+      },
+      {
+       "j": 2,
+       "rank": 4,
+       "full_rank": 4,
+       "determined": true,
+       "first_full_at": 7,
+       "nullity_dim": 0,
+       "transcripts_used": 7
+      }
+     ],
+     "rejected": [],
+     "checks": {
+      "relation_holds": true,
+      "transcripts_reproduced": true
+     },
+     "seconds": {
+      "verify": 0.0009247739999409532,
+      "solve": 6.735900001331174e-05,
+      "check": 0.0005858049999005743
+     }
+    },
+    "truth": {
+     "f_equal": true,
+     "s_equal": [
+      true,
+      true,
+      true
+     ]
+    }
+   }
+  }
+ ],
+ "runtime": {
+  "python": "3.11.15",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "elapsed_seconds": 8.625618
+ },
+ "scope": "CMNW24 §4 commitment の G^{-1} を G^{-1}_rand に置き換えた toy モデルの監査。exact TV は n=1, q^α が列挙可能な小規模に限る。§1.2 の mask/rejection sampling や ZK wrapper は実装していない。",
+ "caveats": [
+  "論文のパラメータ・安全性主張の検証ではない。toy の観測である。",
+  "G^{-1}_rand は ρ_σ(x)=exp(-π(x/σ)^2) の離散 Gaussian を Gy=u (mod q) で条件付けたもの。",
+  "exact TV は mod q の剰余分布を全列挙し、±12σ 程度の裾を打ち切って計算する。",
+  "乱数は再現用の random.Random で、暗号用ではない。",
+  "commitment t が hiding でも、base protocol の y_0=s_0 と折り畳み層から witness は復元されうる。",
+  "message_pair_hiding は toy の複数メッセージ対の exact TV と Bayes 識別確率 (1+TV)/2 の観測であり、全メッセージ・実パラメータの証明ではない。",
+  "元のノルム上限 β0 のままでは randomized witness が拒否される場合がある。",
+  "all-layer G^{-1}_rand は base relation の binding を継承する。toy の base collision は randomized 版でも受理され、hiding 化が新たに作った衝突ではない。",
+  "shift_attack は単一ベクトル mask 型の攻撃を all-layer 版の混合 witness に移植した検査であり、受理されないことを確認する。",
+  "§1.2 の一様 h/rejection sampling/ZK wrapper は未実装であり、transcript の ZK や論文パラメータでの hiding は確認していない。"
+ ]
+}

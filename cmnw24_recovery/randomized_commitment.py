@@ -44,9 +44,9 @@ import time
 from dataclasses import replace
 from pathlib import Path
 
-from .binding import random_setup, write_new_json
+from .binding import SearchConfig, canonical_collision_search, random_setup, write_new_json
 from .field import is_prime
-from .kron import apply_I_kron_M, gadget_inverse
+from .kron import apply_I_kron_M, gadget, gadget_inverse
 from .params import Params
 from .recovery import recover
 from .scheme import (
@@ -193,6 +193,9 @@ class BlockGaussianSampler:
                 cum_list.append(acc)
             cum_list[-1] = 1.0
             self.by_u.append((residues_list, cum_list))
+        # 各出力座標 u の条件付き分布の正規化定数 Z_u。
+        # 密度監査でガウス重みの分母に使う。
+        self.totals = list(totals)
         self.lifts = _lift_distributions(q, sigma)
 
     def sample_block(self, u: int, rng: random.Random) -> list[int]:
@@ -489,6 +492,59 @@ def deterministic_commitment_tv(p: Params, A, f0: list[int],
     return tv, {"t0": t0, "t1": t1, "tv": tv}
 
 
+def optimal_binary_decoder_from_t(tv: float) -> dict:
+    """commitment t だけを使う 2 メッセージ識別器の最適成功確率を TV から出す。
+
+    等確率の f0/f1 仮説では、最適識別成功確率は (1 + TV(D0, D1))/2、
+    ランダム推測 1/2 からの優位は TV/2。TV が小さいほど t から f を
+    「解読」しにくいことを表す。
+    """
+    if not math.isfinite(tv) or tv < -1e-9 or tv > 1.0 + 1e-9:
+        raise ValueError("TV は [0,1] の有限値")
+    tv_clamped = min(1.0, max(0.0, float(tv)))
+    return {
+        "tv": tv_clamped,
+        "random_guess_success": 0.5,
+        "optimal_success_probability": 0.5 * (1.0 + tv_clamped),
+        "advantage_over_random_guess": 0.5 * tv_clamped,
+        "scope": "t のみを与えた等確率 2 メッセージ仮説の Bayes 識別。TV の定義から算出。",
+    }
+
+
+def message_pair_hiding_audit(p: Params, A, f0: list[int],
+                              pairs: list[tuple[str, list[int]]],
+                              sigma: float, mode: str = "all") -> dict:
+    """複数メッセージ対の exact commitment TV と最適識別確率をまとめる。"""
+    if not pairs:
+        raise ValueError("メッセージ対が空")
+    rows = []
+    for label, f1 in pairs:
+        if len(f1) != len(f0):
+            raise ValueError("f1 の長さが f0 と違う")
+        tv, info = exact_commitment_tv(p, A, f0, f1, sigma, mode=mode)
+        rows.append({
+            "label": label,
+            "f1": list(f1),
+            "tv": tv,
+            "marginal_tvs": info["marginal_tvs"],
+            "decoding": optimal_binary_decoder_from_t(tv),
+        })
+    max_row = max(rows, key=lambda row: row["tv"])
+    return {
+        "sigma": float(sigma),
+        "mode": mode,
+        "pairs_tested": len(rows),
+        "max_tv": max_row["tv"],
+        "mean_tv": sum(row["tv"] for row in rows) / len(rows),
+        "max_pair": max_row["label"],
+        "results": rows,
+        "scope": (
+            "n=1 の toy で複数メッセージ対の t 分布 TV を厳密計算。"
+            "最適識別確率は (1+TV)/2。ペアを網羅した証明ではない。"
+        ),
+    }
+
+
 # ---- 反復 transcript からの復元監査 ----
 def transcript_recovery_audit(p: Params, A, f: list[int], sigma: float,
                               *, mode: str = "all", sessions: int = 32,
@@ -570,6 +626,83 @@ def transcript_recovery_audit(p: Params, A, f: list[int], sigma: float,
     }
 
 
+def shift_attack_audit(p: Params, A, f0: list[int], f1: list[int],
+                       sigma: float, *, mode: str = "all",
+                       seed: int = 0) -> dict:
+    """§8.4 の単一ベクトル mask shift を all-layer G^{-1}_rand に移植した場合の検査。
+
+    単一ベクトル mask 型 t' = (I⊗A)(s_0 + y) では、f_0 の witness に対して
+    y' = y + s_0(f_0) - s_0(f_1) とずらすと f_1 の二重 opening が作れるが、
+    all-layer 版は各層の関係 G s_j = (I⊗A)s_{j+1} も検査するため、最下層だけを
+    f_0 の randomized witness に差し替えた混合 witness は受理されない。
+    """
+    rng = random.Random(seed)
+    t, s = randomized_commit(p, A, f0, sigma, rng, mode=mode)
+    _, s1 = commit(p, A, f1)
+    norms = [_max_abs(layer) for layer in s]
+    beta = max(1, max(norms))
+    mixed = [list(s[0])] + [list(layer) for layer in s1[1:]]
+    original_ok = randomized_open_check(p, A, t, f0, s, beta0=beta)
+    mixed_ok = randomized_open_check(p, A, t, f1, mixed, beta0=beta)
+    g_bottom = gadget(s[0], p.n, p.alpha, p.delta, p.q, p.gadget_layout)
+    rhs = _IA(p, A, s1[1])
+    return {
+        "sigma": float(sigma),
+        "mode": mode,
+        "seed": seed,
+        "beta_used": beta,
+        "t": t,
+        "original_accepted": original_ok,
+        "mixed_witness_accepted": mixed_ok,
+        "bottom_relation_matches_f1": g_bottom == rhs,
+        "shift_attack_blocked": original_ok and not mixed_ok,
+    }
+
+
+def binding_inheritance_audit(p: Params, A, *,
+                              max_candidates: int = 20000,
+                              time_limit: float = 5.0) -> dict:
+    """all-layer G^{-1}_rand は base relation の binding を継承することを確認する。
+
+    randomized commitment の受理条件は、拡大した β の下での base relation
+    open_check と同じである。したがって base の canonical collision が toy に
+    存在すれば、randomized 版も同じ 2 opening を受理する（randomization が
+    新たに作った衝突ではない）。
+    """
+    cfg = SearchConfig(max_candidates=max_candidates, time_limit=time_limit,
+                       order="lex")
+    res = canonical_collision_search(p, A, cfg)
+    if res.get("status") != "found":
+        return {"status": res.get("status"), "candidates_tried": res.get("candidates_tried")}
+    claim = res["claim"]
+    t = claim["t"]
+    op0, op1 = claim["opening0"], claim["opening1"]
+    w0, w1 = op0.witness(), op1.witness()
+    norms = [_max_abs([x for layer in w.s for x in layer]) for w in (w0, w1)]
+    beta = max(1, max(norms))
+    p_beta = replace(p, beta=beta)
+    base_ok = [
+        open_check(p_beta, A, t, w0.f, w0.s),
+        open_check(p_beta, A, t, w1.f, w1.s),
+    ]
+    rand_ok = [
+        randomized_open_check(p, A, t, w0.f, w0.s, beta0=beta),
+        randomized_open_check(p, A, t, w1.f, w1.s, beta0=beta),
+    ]
+    return {
+        "status": "found",
+        "t": t,
+        "beta_used": beta,
+        "f0": w0.f,
+        "f1": w1.f,
+        "base_open_accepted": base_ok,
+        "randomized_open_accepted": rand_ok,
+        "inherits_base_collision": all(base_ok) and all(rand_ok),
+        "candidates_tried": res.get("candidates_tried"),
+        "scope": "toy base canonical collision; hiding 化が作った衝突ではない",
+    }
+
+
 def run_audit(p: Params, *, a_seed: int = 0,
               sigmas: list[float] | None = None,
               modes: tuple[str, ...] = ("all", "top_only"),
@@ -585,6 +718,19 @@ def run_audit(p: Params, *, a_seed: int = 0,
     f1[0] = 1
     mrng = random.Random(message_seed)
     f_rec = [mrng.randrange(p.q) for _ in range(p.L)]
+    pair_messages: list[tuple[str, list[int]]] = []
+    for j in range(min(p.L, 16)):
+        unit = [0] * p.L
+        unit[j] = 1
+        pair_messages.append((f"unit_{j}", unit))
+    pair_rng = random.Random(message_seed ^ 0x5A17)
+    for i in range(4):
+        rand_f1 = [pair_rng.randrange(p.q) for _ in range(p.L)]
+        if rand_f1 == f0:
+            rand_f1[0] = (rand_f1[0] + 1) % p.q
+        pair_messages.append((f"random_{i}", rand_f1))
+    det_tv, det_info = deterministic_commitment_tv(p, A, f0, f1)
+    binding_inheritance = binding_inheritance_audit(p, A)
     rows = []
     for sigma in sigmas:
         for mode in modes:
@@ -594,6 +740,13 @@ def run_audit(p: Params, *, a_seed: int = 0,
                 "mode": mode,
                 "hiding_tv": tv,
                 "hiding_info": info,
+                "optimal_binary_decoder_from_t": optimal_binary_decoder_from_t(tv),
+                "message_pair_hiding": message_pair_hiding_audit(
+                    p, A, f0, pair_messages, sigma, mode=mode,
+                ),
+                "shift_attack": shift_attack_audit(
+                    p, A, f0, f1, sigma, mode=mode, seed=recovery_seed,
+                ),
             }
             if include_recovery:
                 row["recovery_audit"] = transcript_recovery_audit(
@@ -606,6 +759,14 @@ def run_audit(p: Params, *, a_seed: int = 0,
         "params": _params_dict(p),
         "setup": {"kind": "random_setup", "seed": a_seed, "A": A},
         "messages": {"f0": f0, "f1": f1, "f_recovery": f_rec},
+        "deterministic_baseline": {
+            **det_info,
+            "decoding": optimal_binary_decoder_from_t(det_tv),
+        },
+        "message_pairs": [
+            {"label": label, "f1": f1} for label, f1 in pair_messages
+        ],
+        "binding_inheritance": binding_inheritance,
         "results": rows,
         "runtime": {
             "python": sys.version.split()[0],
@@ -623,7 +784,11 @@ def run_audit(p: Params, *, a_seed: int = 0,
             "exact TV は mod q の剰余分布を全列挙し、±12σ 程度の裾を打ち切って計算する。",
             "乱数は再現用の random.Random で、暗号用ではない。",
             "commitment t が hiding でも、base protocol の y_0=s_0 と折り畳み層から witness は復元されうる。",
+            "message_pair_hiding は toy の複数メッセージ対の exact TV と Bayes 識別確率 (1+TV)/2 の観測であり、全メッセージ・実パラメータの証明ではない。",
             "元のノルム上限 β0 のままでは randomized witness が拒否される場合がある。",
+            "all-layer G^{-1}_rand は base relation の binding を継承する。toy の base collision は randomized 版でも受理され、hiding 化が新たに作った衝突ではない。",
+            "shift_attack は単一ベクトル mask 型の攻撃を all-layer 版の混合 witness に移植した検査であり、受理されないことを確認する。",
+            "§1.2 の一様 h/rejection sampling/ZK wrapper は未実装であり、transcript の ZK や論文パラメータでの hiding は確認していない。",
         ],
     }
 

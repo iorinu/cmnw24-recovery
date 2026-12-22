@@ -8,12 +8,16 @@ from cmnw24_recovery.kron import apply_I_kron_M, gadget
 from cmnw24_recovery.params import Params
 from cmnw24_recovery.randomized_commitment import (
     BlockGaussianSampler,
+    binding_inheritance_audit,
     deterministic_commitment_tv,
     exact_commitment_tv,
     exact_t_distribution,
+    message_pair_hiding_audit,
+    optimal_binary_decoder_from_t,
     randomized_commit,
     randomized_open_check,
     run_audit,
+    shift_attack_audit,
     transcript_recovery_audit,
 )
 
@@ -149,6 +153,79 @@ class TestRandomizedCommitment(unittest.TestCase):
         self.assertIn("recovery_audit", result["results"][0])
         self.assertIn("toy", result["scope"])
         self.assertTrue(any("base protocol" in c for c in result["caveats"]))
+
+
+    def test_shift_attack_is_blocked_in_all_layer_candidate(self):
+        p = toy31_params()
+        A = random_setup(p, 0).A_list()
+        f0 = [0] * p.L
+        f1 = [0] * p.L
+        f1[0] = 1
+        res = shift_attack_audit(p, A, f0, f1, 6.0, mode="all", seed=0)
+        self.assertTrue(res["original_accepted"])
+        self.assertFalse(res["mixed_witness_accepted"])
+        self.assertFalse(res["bottom_relation_matches_f1"])
+        self.assertTrue(res["shift_attack_blocked"])
+
+    def test_binding_is_inherited_from_base_collision(self):
+        p = toy_params()
+        A = random_setup(p, 0).A_list()
+        res = binding_inheritance_audit(p, A)
+        self.assertEqual(res["status"], "found")
+        self.assertTrue(all(res["base_open_accepted"]))
+        self.assertTrue(all(res["randomized_open_accepted"]))
+        self.assertTrue(res["inherits_base_collision"])
+        self.assertNotEqual(res["f0"], res["f1"])
+
+    def test_run_audit_includes_shift_and_binding_audits(self):
+        result = run_audit(
+            self.p, sigmas=[2.0], modes=("all",), sessions=4,
+            include_recovery=False)
+        row = result["results"][0]
+        self.assertIn("shift_attack", row)
+        self.assertIn("binding_inheritance", result)
+        self.assertTrue(result["binding_inheritance"]["inherits_base_collision"])
+        self.assertIn("optimal_binary_decoder_from_t", row)
+        self.assertIn("message_pair_hiding", row)
+        self.assertIn("deterministic_baseline", result)
+
+    def test_optimal_binary_decoder_probability_from_tv(self):
+        self.assertEqual(
+            optimal_binary_decoder_from_t(0.0)["optimal_success_probability"],
+            0.5,
+        )
+        self.assertEqual(
+            optimal_binary_decoder_from_t(1.0)["optimal_success_probability"],
+            1.0,
+        )
+        with self.assertRaises(ValueError):
+            optimal_binary_decoder_from_t(-0.1)
+
+    def test_message_pair_hiding_sweep_contains_unit_and_random_pairs(self):
+        pairs = [("e0", self.f1)]
+        f_rand = [0] * self.p.L
+        f_rand[0] = 3
+        f_rand[-1] = 2
+        pairs.append(("rand", f_rand))
+        res = message_pair_hiding_audit(
+            self.p, self.A, self.f0, pairs, 3.0, mode="all")
+        self.assertEqual(res["pairs_tested"], 2)
+        self.assertIn(res["max_pair"], {"e0", "rand"})
+        self.assertAlmostEqual(
+            res["results"][0]["tv"],
+            exact_commitment_tv(
+                self.p, self.A, self.f0, self.f1, 3.0, mode="all")[0],
+        )
+        self.assertGreaterEqual(res["max_tv"], res["mean_tv"])
+        row = run_audit(
+            toy31_params(), sigmas=[6.0], modes=("all",), sessions=2,
+            include_recovery=False,
+        )["results"][0]
+        labels = {
+            pair["label"] for pair in row["message_pair_hiding"]["results"]
+        }
+        self.assertIn("unit_0", labels)
+        self.assertTrue(any(label.startswith("random_") for label in labels))
 
 
 if __name__ == "__main__":
