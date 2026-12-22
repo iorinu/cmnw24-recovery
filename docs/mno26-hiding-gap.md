@@ -89,6 +89,28 @@ w       := (I_κ ⊗ A) · y_0
 - §1.2 の HVZK evaluation protocol が PCS の commitment hiding をどのように
   導くのか、あるいは別の randomized commitment が存在するのかの構成・証明。
 
+この mask chain 自体を explicit `z_j` 送信・scalar bit challenge・単純な
+norm-bound abort の toy 候補として実装すると、`c=0` は TV=0 だが `c=1` は
+σ=4〜8 で full transcript TV が約 0.90〜1.00 となり、単純な abort では leak が
+減らなかった（`docs/mno26-zk-mask.md`）。非 toy の基本方式 `L9-r8-a3` と
+環方式 `mid-d32` では exact TV は列挙不能なので sampled 監査だけを行い、
+`c=1` の honest 層平均が simulator より約 0.5δ 正にずれることを観測した。
+ただし [BTT22] 本体・opening proof との結合・full version のパラメータは未確認である。
+
+その後、[BTT22] Lemma 6 と同じ形の受理確率 `min(1, ρ(z)/(Mρ(y)))` と
+Fiat–Shamir-with-aborts、`z_j` を送らず `(w,W,u)` を送る compressed proof の
+toy 候補を `cmnw24_recovery/mno26_zk_fs.py` に実装した。`tiny0`（`q=7, ℓ=0, α=1`）
+300 sessions では全 proof と simulator が受理され、1 block exact TV は
+`M=10` で 0.1120、`M=100` で 0.0012（受理率 0.0883 / 0.0100）、
+`tiny_alpha1`（`ℓ=2, α=1`）では compressed proof 19.61 bits 対 explicit z
+61 bits（比 3.11）。honest vs simulator の feature TV は 300 標本の permutation
+帰無分布と同程度だった。ただし challenge は 1-bit scalar で soundness は弱く、
+`M` は toy 調整値、inner proof は `z_0` の preimage 知識のみで CMNW24 の
+compressed opening proof ではない。toy の decoding では randomized `t` から
+`f` 候補が 7 個（top 0.1436）で一意復号できなかったが、これも full version の
+安全性証明ではない（詳細 `docs/mno26-zk-mask.md`、結果
+`results/mno26_zk_fs_tiny0_v3.json` / `results/mno26_zk_fs_tiny_alpha1_v3.json`）。
+
 ### 2.4 full version への先送り
 
 公開 chapter には "full version" への参照が少なくとも 3 箇所ある。
@@ -161,6 +183,19 @@ rejection sampling の棄却確率、統計的距離の上界、full version の
 したがって「statistically hiding」がどのパラメータ領域で、どの commitment
 分布に対して成立するのかを公開情報から確認できない。
 
+公開 chapter の `G^{-1}_rand` を commitment 自体に流用した toy 候補（全層を
+`G^{-1}_rand` にするモデル）では、`q=31, n=1, r=2, κ=1, τ=1, ℓ=2, δ=4` の
+`toy31` で 2 メッセージ間の exact TV が σ=4 で 8.14e-5、σ=6 で 3.15e-12、
+σ=8 で浮動小数点では 0 になった（σ=4〜6 では非ゼロ）。t のみから 2 メッセージを
+識別する最適 Bayes 成功確率は σ=6 で 0.500000000002 で、σ=4 の top-only
+（主対 TV 1.32e-2、最大 12 対 4.88e-2）や決定的 commitment（TV=1、成功確率 1）
+より小さい。一方、base protocol transcript からは witness 用に `β` を広げると
+32/32 受理で全 witness を復元でき、元の `β0=1` では 0/32 受理だった。
+これは `G^{-1}_rand` 流用候補の toy の観測であり、パラメータ条件・統計的距離の
+上界・full version の randomized commitment の証明ではない（結果
+`results/randomized_commitment_toy31_v2.json`、詳細
+`docs/randomized-commitment.md`）。
+
 ## 4. 現時点の full version 探索状況（2026-12-15）
 
 以下の場所を確認したが、full version の PDF や randomized commitment の詳細は
@@ -199,6 +234,29 @@ rejection sampling の棄却確率、統計的距離の上界、full version の
   - 一様 mask の TV=0 は平行移動不変性
     `t'(f_0, y) = t'(f_1, y + s_0(f_0) - s_0(f_1))` を有限 sample で確認。
   - ペア型は hiding せず、shift 攻撃は不成立。
+- §1.2 の mask chain transcript の toy 候補
+  （`q=31, n=1, r=2, κ=1, τ=1, ℓ=2, δ=4, β=1`、setup seed 0、
+  `message_seed=0` の `f=[27,12,24,28,13,1,8,30]`、train=500, test=1000）:
+  - `c=0` は TV=0。`c=1` の全 transcript Monte Carlo TV は σ=4 で 1.000、
+    σ=6 で 0.975、σ=8 で 0.903。
+  - 最上位層 block 0 の box 内 exact TV は σ=4 で 0.75514、σ=6 で 0.56506、
+    σ=8 で 0.44202。
+  - `B=σ` の単純な norm-bound abort でも TV は 1.000 / 0.976 / 0.898 のまま。
+    honest 対 simulator の受理率は σ=4 で 0.090 対 0.840、σ=8 で 0.452 対 0.726
+    と非対称。
+  - これは [BTT22] の厳密な実装や opening proof との結合ではなく、公開
+    chapter §1.2 の式だけから作った toy 候補モデルの性質である。
+- §1.2 mask chain の `[BTT22]`/FSwA toy 候補（`mno26_zk_fs.py`、sessions=300）:
+  - `tiny0` は全 proof と simulator が受理。1 block exact TV は `M=10` で
+    0.1120、`M=100` で 0.0012（受理率 0.0883 / 0.0100）。
+  - `tiny_alpha1` は compressed 19.61 bits 対 explicit 61 bits（比 3.11）。
+  - honest vs simulator の feature TV は 300 標本の permutation 帰無分布と
+    同程度。toy の decoding では randomized `t` から `f` の候補が 7 個で
+    一意復号できなかった。
+  - ただし challenge は 1-bit scalar、`M` は toy 調整値、inner proof は
+    `z_0` の preimage 知識のみで、CMNW24 compressed opening proof ではない
+    （結果 `results/mno26_zk_fs_tiny0_v3.json` /
+    `results/mno26_zk_fs_tiny_alpha1_v3.json`、詳細 `docs/mno26-zk-mask.md`）。
 
 関連ファイル:
 
@@ -207,6 +265,9 @@ rejection sampling の棄却確率、統計的距離の上界、full version の
 - 結果: `results/mno26_hiding_variant_v1.json`,
   `results/mno26_hiding_variant_assumed_q2p61m1_v1.json`
 - 詳細: `docs/mno26-attack-plan.md` §8.4
+- mask transcript の toy 候補: `cmnw24_recovery/mno26_zk_mask.py`,
+  `tests/test_mno26_zk_mask.py`, `results/mno26_zk_mask_toy31_v1.json`,
+  `docs/mno26-zk-mask.md`, `docs/mno26-attack-plan.md` §8.5
 
 ## 6. 何が得られれば解決するか
 

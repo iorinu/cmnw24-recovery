@@ -1,0 +1,159 @@
+{
+  "status": "natural_mask_dichotomy",
+  "params": {
+    "q": 7,
+    "n": 1,
+    "r": 2,
+    "kappa": 1,
+    "tau": 1,
+    "ell": 2,
+    "delta": 2,
+    "beta": 1,
+    "alpha": 3,
+    "L": 8,
+    "beta0": 1
+  },
+  "messages": {
+    "f0": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "f1": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "mask_bound": 1,
+  "single_vector": {
+    "formula": "t' = (I⊗A)(s_0 + y)",
+    "hiding_uniform_mask": true,
+    "hiding_uniform_mask_tv": 0.0,
+    "hiding_uniform_mask_info": {
+      "total_masks": 117649,
+      "support0": 7,
+      "support1": 7
+    },
+    "hiding_box_mask_tv": 0.008230452674897137,
+    "hiding_box_mask_info": {
+      "total_masks": 729,
+      "support0": 7,
+      "support1": 7
+    },
+    "binding_broken": true,
+    "binding_attack": {
+      "f0": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "f1": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "y0_norm": 0,
+      "y1_norm": 1,
+      "delta_norm": 1,
+      "mask_bound": 1,
+      "t_prime0": [
+        0
+      ],
+      "t_prime1": [
+        0
+      ],
+      "t_equal": true,
+      "open0_accepted": true,
+      "open1_accepted": true,
+      "binding_broken": true
+    }
+  },
+  "pair": {
+    "formula": "(t, w) = ((I⊗A)s_0, (I⊗A)y)",
+    "hiding": false,
+    "distinguishing": true,
+    "t0": [
+      0
+    ],
+    "t1": [
+      3
+    ],
+    "shift_attack": {
+      "f0": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "f1": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "y0_norm": 0,
+      "y1_norm": 1,
+      "delta_norm": 1,
+      "mask_bound": 1,
+      "pair0_t": [
+        0
+      ],
+      "pair0_w": [
+        0
+      ],
+      "pair1_t": [
+        3
+      ],
+      "pair1_w": [
+        4
+      ],
+      "t_equal": false,
+      "w_equal": false,
+      "open0_accepted": true,
+      "open1_accepted": false,
+      "binding_broken": false
+    }
+  },
+  "caveats": [
+    "これは chapter の ZK mask から素直に作れる toy モデルであり、full version の randomized commitment そのものではない。",
+    "単一ベクトル型の binding 破りは、mask のノルム上限が s_0 の差を許す場合に成立する。",
+    "ペア型は t が決定的なので、異なる f の t が異なれば hiding でない。",
+    "full version が hash/CRS/lossy key などで mask を bind している場合、この攻撃はそのまま適用できない。",
+    "random.Random ではなく全列挙で TV を計算しているが、パラメータは toy のみ。"
+  ],
+  "runtime": {
+    "python": "3.11.15",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "elapsed_seconds": 0.345298,
+    "setup_seed": 0
+  }
+}

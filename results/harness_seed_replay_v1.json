@@ -1,0 +1,123 @@
+{
+ "label": "experiment_harness_public_seed_replay",
+ "paper_context": {
+  "note": "CMNW24/MNO26 のプロトコル攻撃ではなく、実験ハーネスの漏洩監査。",
+  "source_json_is_not_a_secret": true
+ },
+ "source_path": "results/scale_L9-r8-a3.json",
+ "source_sha256": "1949b7297ab9897d24162043c2c91feb6cb220954ac13666bba73dd4a2d8aaaa",
+ "preset": "L9-r8-a3",
+ "basic_replay": {
+  "source_path": "results/scale_L9-r8-a3.json",
+  "source_sha256": "1949b7297ab9897d24162043c2c91feb6cb220954ac13666bba73dd4a2d8aaaa",
+  "source_completed": true,
+  "params": {
+   "q_bits": 60,
+   "n": 1,
+   "r": 8,
+   "kappa": 1,
+   "tau": 1,
+   "ell": 2,
+   "delta": 1048576,
+   "alpha": 3,
+   "L": 512,
+   "log2_L": 9.0
+  },
+  "seed": 0,
+  "sessions": 128,
+  "regenerated_transcripts": 128,
+  "source_recovery_status": "recovered",
+  "replayed_recovery_status": "recovered",
+  "layers_match": true,
+  "layer_mismatches": [],
+  "truth_match": true,
+  "truth_mismatches": [],
+  "checks_match": true,
+  "check_mismatches": [],
+  "witness_matches_recovered": true,
+  "public_relation_holds": true,
+  "transcripts_reproduced": true,
+  "recovered_witness": {
+   "f_length": 512,
+   "f_sha256": "f68cdd30b827779aef8056b1a8179e2a2f894cf892ddea05d6f92159c5da1183",
+   "s_lengths": [
+    24,
+    192,
+    1536
+   ],
+   "s_sha256": "7890caed39b323be789ee7d540d1a5a2b018e46f3d1e8cf693dd1452a6f24881",
+   "f_norm": 1151891528450025230,
+   "s_norms": [
+    1022977,
+    1044679,
+    1048421
+   ]
+  },
+  "truth": {
+   "status": "recovered",
+   "f_equal": true,
+   "s_equal": [
+    true,
+    true,
+    true
+   ]
+  },
+  "layers": [
+   {
+    "j": 0,
+    "rank": 1,
+    "full_rank": 1,
+    "determined": true,
+    "first_full_at": 1,
+    "nullity_dim": 0,
+    "transcripts_used": 128
+   },
+   {
+    "j": 1,
+    "rank": 8,
+    "full_rank": 8,
+    "determined": true,
+    "first_full_at": 8,
+    "nullity_dim": 0,
+    "transcripts_used": 8
+   },
+   {
+    "j": 2,
+    "rank": 64,
+    "full_rank": 64,
+    "determined": true,
+    "first_full_at": 64,
+    "nullity_dim": 0,
+    "transcripts_used": 64
+   }
+  ],
+  "conclusion": "replayed_public_seed_to_witness",
+  "seconds": 0.06378278600004705,
+  "uses_source_transcripts": false,
+  "lattice_solver_used": false
+ },
+ "cuda_seed_metadata": null,
+ "leak": {
+  "public_seed_replays_witness": true,
+  "cuda_challenges_predictable_from_public_metadata": false
+ },
+ "caveats": [
+  "結果 JSON は再現性のために seed を公開しており、秘密として設計されていない。",
+  "復元器 recover() に seed は渡していない。監査側が公開 seed から観測を作り直している。",
+  "これは実験ハーネスの漏洩で、CMNW24/MNO26 の暗号学的 hiding の破りではない。",
+  "CUDA 側はメタデータのみで、CuPy/CUDA kernel の再実行や packed challenge の再計算はしていない。",
+  "seed は暗号学的乱数ではない。random.Random / NumPy PCG64 の再現性を利用している。"
+ ],
+ "run_info": {
+  "argv": [
+   "--source",
+   "results/scale_L9-r8-a3.json",
+   "--out",
+   "results/harness_seed_replay_v1.json"
+  ],
+  "python": "3.11.15",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "wall_seconds": 0.06609937799976251,
+  "note": "CPU の seed replay 監査。ベンチマークではない。"
+ }
+}

@@ -1,0 +1,427 @@
+{
+ "status": "toy_mno26_zk_mask_audit",
+ "params": {
+  "q": 31,
+  "n": 1,
+  "r": 2,
+  "kappa": 1,
+  "tau": 1,
+  "ell": 2,
+  "delta": 4,
+  "beta": 1,
+  "alpha": 3,
+  "L": 8
+ },
+ "setup": {
+  "kind": "random_setup",
+  "seed": 0,
+  "A": [
+   [
+    27,
+    12,
+    24,
+    28,
+    13,
+    1
+   ]
+  ]
+ },
+ "message": {
+  "f": [
+   27,
+   12,
+   24,
+   28,
+   13,
+   1,
+   8,
+   30
+  ],
+  "seed": 0
+ },
+ "model": {
+  "challenge": "scalar bit c in {0,1} (toy assumption; chapter does not fix challenge space)",
+  "response": "explicit z_j; CMNW24 compressed opening proof not implemented",
+  "rejection_sampling": "only simple norm-bound abort candidate; exact [BTT22] not implemented",
+  "density": "block layout n=1; conditional Gaussian weights with sampler lift truncation"
+ },
+ "rows": [
+  {
+   "sigma": 4.0,
+   "transcript_checks": {
+    "0": {
+     "honest_accepted": true,
+     "honest_reason": "accepted",
+     "simulator_accepted": true,
+     "simulator_reason": "accepted",
+     "honest_attempts": 1,
+     "simulator_attempts": 1
+    },
+    "1": {
+     "honest_accepted": true,
+     "honest_reason": "accepted",
+     "simulator_accepted": true,
+     "simulator_reason": "accepted",
+     "honest_attempts": 1,
+     "simulator_attempts": 1
+    }
+   },
+   "exact_top_block_tv": {
+    "sigma": 4.0,
+    "block_index": 0,
+    "vector": [
+     3,
+     2,
+     1
+    ],
+    "bound": 12,
+    "bound_factor": 3.0,
+    "states_enumerated": 15625,
+    "alpha": 3,
+    "target_box_mass": 0.9999999999999862,
+    "shifted_box_mass": 0.9999999992241421,
+    "tv_box_conditioned": 0.7551412933248866,
+    "scope": "最上位層 1 ブロックの box 条件付き exact TV。全 transcript の TV ではない。"
+   },
+   "full_chain_tv_audits": [
+    {
+     "sigma": 4.0,
+     "c": 0,
+     "max_norm": null,
+     "seed": 0,
+     "samples_train": 500,
+     "samples_test": 1000,
+     "threshold": -1.0,
+     "train_youden_j": 0.0,
+     "test_tpr": 1.0,
+     "test_fpr": 1.0,
+     "tv_estimate": 0.0,
+     "tv_estimate_clamped": 0.0,
+     "standard_error_approx": 0.0,
+     "honest_attempts": 1500,
+     "target_attempts": 1500,
+     "honest_acceptance_rate": 1.0,
+     "target_acceptance_rate": 1.0,
+     "scope": "Monte Carlo 推定。厳密 TV ではない。"
+    },
+    {
+     "sigma": 4.0,
+     "c": 0,
+     "max_norm": 4,
+     "seed": 0,
+     "samples_train": 500,
+     "samples_test": 1000,
+     "threshold": -1.0,
+     "train_youden_j": 0.0,
+     "test_tpr": 1.0,
+     "test_fpr": 1.0,
+     "tv_estimate": 0.0,
+     "tv_estimate_clamped": 0.0,
+     "standard_error_approx": 0.0,
+     "honest_attempts": 1799,
+     "target_attempts": 1785,
+     "honest_acceptance_rate": 0.8337965536409117,
+     "target_acceptance_rate": 0.8403361344537815,
+     "scope": "Monte Carlo 推定。厳密 TV ではない。"
+    },
+    {
+     "sigma": 4.0,
+     "c": 1,
+     "max_norm": null,
+     "seed": 0,
+     "samples_train": 500,
+     "samples_test": 1000,
+     "threshold": -1.2737349013959793,
+     "train_youden_j": 1.0,
+     "test_tpr": 1.0,
+     "test_fpr": 0.0,
+     "tv_estimate": 1.0,
+     "tv_estimate_clamped": 1.0,
+     "standard_error_approx": 0.0,
+     "honest_attempts": 1500,
+     "target_attempts": 1500,
+     "honest_acceptance_rate": 1.0,
+     "target_acceptance_rate": 1.0,
+     "scope": "Monte Carlo 推定。厳密 TV ではない。"
+    },
+    {
+     "sigma": 4.0,
+     "c": 1,
+     "max_norm": 4,
+     "seed": 0,
+     "samples_train": 500,
+     "samples_test": 1000,
+     "threshold": -1.3764690567961075,
+     "train_youden_j": 1.0,
+     "test_tpr": 1.0,
+     "test_fpr": 0.0,
+     "tv_estimate": 1.0,
+     "tv_estimate_clamped": 1.0,
+     "standard_error_approx": 0.0,
+     "honest_attempts": 16690,
+     "target_attempts": 1785,
+     "honest_acceptance_rate": 0.08987417615338526,
+     "target_acceptance_rate": 0.8403361344537815,
+     "scope": "Monte Carlo 推定。厳密 TV ではない。"
+    }
+   ]
+  },
+  {
+   "sigma": 6.0,
+   "transcript_checks": {
+    "0": {
+     "honest_accepted": true,
+     "honest_reason": "accepted",
+     "simulator_accepted": true,
+     "simulator_reason": "accepted",
+     "honest_attempts": 1,
+     "simulator_attempts": 1
+    },
+    "1": {
+     "honest_accepted": true,
+     "honest_reason": "accepted",
+     "simulator_accepted": true,
+     "simulator_reason": "accepted",
+     "honest_attempts": 1,
+     "simulator_attempts": 1
+    }
+   },
+   "exact_top_block_tv": {
+    "sigma": 6.0,
+    "block_index": 0,
+    "vector": [
+     3,
+     2,
+     1
+    ],
+    "bound": 18,
+    "bound_factor": 3.0,
+    "states_enumerated": 50653,
+    "alpha": 3,
+    "target_box_mass": 0.9999999999999637,
+    "shifted_box_mass": 0.999999999962913,
+    "tv_box_conditioned": 0.5650649699458347,
+    "scope": "最上位層 1 ブロックの box 条件付き exact TV。全 transcript の TV ではない。"
+   },
+   "full_chain_tv_audits": [
+    {
+     "sigma": 6.0,
+     "c": 0,
+     "max_norm": null,
+     "seed": 0,
+     "samples_train": 500,
+     "samples_test": 1000,
+     "threshold": -1.0,
+     "train_youden_j": 0.0,
+     "test_tpr": 1.0,
+     "test_fpr": 1.0,
+     "tv_estimate": 0.0,
+     "tv_estimate_clamped": 0.0,
+     "standard_error_approx": 0.0,
+     "honest_attempts": 1500,
+     "target_attempts": 1500,
+     "honest_acceptance_rate": 1.0,
+     "target_acceptance_rate": 1.0,
+     "scope": "Monte Carlo 推定。厳密 TV ではない。"
+    },
+    {
+     "sigma": 6.0,
+     "c": 0,
+     "max_norm": 6,
+     "seed": 0,
+     "samples_train": 500,
+     "samples_test": 1000,
+     "threshold": -1.0,
+     "train_youden_j": 0.0,
+     "test_tpr": 1.0,
+     "test_fpr": 1.0,
+     "tv_estimate": 0.0,
+     "tv_estimate_clamped": 0.0,
+     "standard_error_approx": 0.0,
+     "honest_attempts": 1926,
+     "target_attempts": 1946,
+     "honest_acceptance_rate": 0.778816199376947,
+     "target_acceptance_rate": 0.7708119218910586,
+     "scope": "Monte Carlo 推定。厳密 TV ではない。"
+    },
+    {
+     "sigma": 6.0,
+     "c": 1,
+     "max_norm": null,
+     "seed": 0,
+     "samples_train": 500,
+     "samples_test": 1000,
+     "threshold": -1.3956451311927722,
+     "train_youden_j": 0.984,
+     "test_tpr": 0.996,
+     "test_fpr": 0.021,
+     "tv_estimate": 0.975,
+     "tv_estimate_clamped": 0.975,
+     "standard_error_approx": 0.004954089220028239,
+     "honest_attempts": 1500,
+     "target_attempts": 1500,
+     "honest_acceptance_rate": 1.0,
+     "target_acceptance_rate": 1.0,
+     "scope": "Monte Carlo 推定。厳密 TV ではない。"
+    },
+    {
+     "sigma": 6.0,
+     "c": 1,
+     "max_norm": 6,
+     "seed": 0,
+     "samples_train": 500,
+     "samples_test": 1000,
+     "threshold": -1.8315157276584273,
+     "train_youden_j": 0.982,
+     "test_tpr": 0.994,
+     "test_fpr": 0.018,
+     "tv_estimate": 0.976,
+     "tv_estimate_clamped": 0.976,
+     "standard_error_approx": 0.004862098312457288,
+     "honest_attempts": 4692,
+     "target_attempts": 1946,
+     "honest_acceptance_rate": 0.319693094629156,
+     "target_acceptance_rate": 0.7708119218910586,
+     "scope": "Monte Carlo 推定。厳密 TV ではない。"
+    }
+   ]
+  },
+  {
+   "sigma": 8.0,
+   "transcript_checks": {
+    "0": {
+     "honest_accepted": true,
+     "honest_reason": "accepted",
+     "simulator_accepted": true,
+     "simulator_reason": "accepted",
+     "honest_attempts": 1,
+     "simulator_attempts": 1
+    },
+    "1": {
+     "honest_accepted": true,
+     "honest_reason": "accepted",
+     "simulator_accepted": true,
+     "simulator_reason": "accepted",
+     "honest_attempts": 1,
+     "simulator_attempts": 1
+    }
+   },
+   "exact_top_block_tv": {
+    "sigma": 8.0,
+    "block_index": 0,
+    "vector": [
+     3,
+     2,
+     1
+    ],
+    "bound": 24,
+    "bound_factor": 3.0,
+    "states_enumerated": 117649,
+    "alpha": 3,
+    "target_box_mass": 0.9999999999999302,
+    "shifted_box_mass": 0.9999999999924255,
+    "tv_box_conditioned": 0.4420179070305136,
+    "scope": "最上位層 1 ブロックの box 条件付き exact TV。全 transcript の TV ではない。"
+   },
+   "full_chain_tv_audits": [
+    {
+     "sigma": 8.0,
+     "c": 0,
+     "max_norm": null,
+     "seed": 0,
+     "samples_train": 500,
+     "samples_test": 1000,
+     "threshold": -1.0,
+     "train_youden_j": 0.0,
+     "test_tpr": 1.0,
+     "test_fpr": 1.0,
+     "tv_estimate": 0.0,
+     "tv_estimate_clamped": 0.0,
+     "standard_error_approx": 0.0,
+     "honest_attempts": 1500,
+     "target_attempts": 1500,
+     "honest_acceptance_rate": 1.0,
+     "target_acceptance_rate": 1.0,
+     "scope": "Monte Carlo 推定。厳密 TV ではない。"
+    },
+    {
+     "sigma": 8.0,
+     "c": 0,
+     "max_norm": 8,
+     "seed": 0,
+     "samples_train": 500,
+     "samples_test": 1000,
+     "threshold": -1.0,
+     "train_youden_j": 0.0,
+     "test_tpr": 1.0,
+     "test_fpr": 1.0,
+     "tv_estimate": 0.0,
+     "tv_estimate_clamped": 0.0,
+     "standard_error_approx": 0.0,
+     "honest_attempts": 2018,
+     "target_attempts": 2065,
+     "honest_acceptance_rate": 0.7433102081268583,
+     "target_acceptance_rate": 0.7263922518159807,
+     "scope": "Monte Carlo 推定。厳密 TV ではない。"
+    },
+    {
+     "sigma": 8.0,
+     "c": 1,
+     "max_norm": null,
+     "seed": 0,
+     "samples_train": 500,
+     "samples_test": 1000,
+     "threshold": 0.638139941565889,
+     "train_youden_j": 0.9299999999999999,
+     "test_tpr": 0.931,
+     "test_fpr": 0.028,
+     "tv_estimate": 0.903,
+     "tv_estimate_clamped": 0.903,
+     "standard_error_approx": 0.009563210757899251,
+     "honest_attempts": 1500,
+     "target_attempts": 1500,
+     "honest_acceptance_rate": 1.0,
+     "target_acceptance_rate": 1.0,
+     "scope": "Monte Carlo 推定。厳密 TV ではない。"
+    },
+    {
+     "sigma": 8.0,
+     "c": 1,
+     "max_norm": 8,
+     "seed": 0,
+     "samples_train": 500,
+     "samples_test": 1000,
+     "threshold": -0.09817541632217797,
+     "train_youden_j": 0.892,
+     "test_tpr": 0.938,
+     "test_fpr": 0.04,
+     "tv_estimate": 0.8979999999999999,
+     "tv_estimate_clamped": 0.8979999999999999,
+     "standard_error_approx": 0.00982629126374748,
+     "honest_attempts": 3322,
+     "target_attempts": 2065,
+     "honest_acceptance_rate": 0.4515352197471403,
+     "target_acceptance_rate": 0.7263922518159807,
+     "scope": "Monte Carlo 推定。厳密 TV ではない。"
+    }
+   ]
+  }
+ ],
+ "runtime": {
+  "python": "3.11.15",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "elapsed_seconds": 4.765724
+ },
+ "scope": "MNO26 §1.2 §Zero-Knowledge paragraph の toy 候補モデル監査。full version の challenge 空間・[BTT22] generalized rejection sampling・compressed opening proof との結合・論文パラメータは未実装/未検証。",
+ "caveats": [
+  "公開 chapter の §1.2 は main idea の sketch であり、full version の構成ではない。",
+  "challenge をスカラー bit c∈{0,1} と仮定した toy モデル。",
+  "z_j を明示的に送るモデルで、CMNW24 opening proof による簡潔化は実装していない。",
+  "rejection sampling は単純な max-norm abort の比較のみ。厳密な [BTT22] generalized rejection sampling ではない。",
+  "exact TV は最上位層 1 ブロックの box 条件付きで、全 transcript の TV ではない。",
+  "full-chain TV は Monte Carlo 推定で、train/test split と標準誤差付きの数値。",
+  "密度は block layout n=1、sampler の ±12σ 程度の lift 打ち切りに依存する。",
+  "乱数は再現用の random.Random で暗号用ではない。",
+  "論文パラメータ・安全性証明・MSIS 困難性・HVZK の証明を検証したものではない。"
+ ]
+}

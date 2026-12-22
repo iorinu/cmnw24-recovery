@@ -1,0 +1,552 @@
+{
+ "status": "toy_btt22_fs_audit",
+ "params": {
+  "q": 7,
+  "n": 1,
+  "r": 2,
+  "kappa": 1,
+  "tau": 1,
+  "ell": 0,
+  "delta": 8,
+  "beta": 1,
+  "alpha": 1,
+  "L": 2,
+  "gadget_layout": "block"
+ },
+ "setup": {
+  "a_seed": 0,
+  "A": [
+   [
+    6,
+    3
+   ]
+  ]
+ },
+ "messages": {
+  "f0": [
+   6,
+   3
+  ],
+  "f1": [
+   0,
+   3
+  ],
+  "x": 12345,
+  "message_seed": 0
+ },
+ "config": {
+  "sigma_outer": 10.0,
+  "sigma_inner": 100.0,
+  "M_outer": 10.0,
+  "M_inner": 2.0,
+  "challenge_bits": 1,
+  "sessions": 16,
+  "inner_norm_bound": 400,
+  "decoding_norm_bound": 15,
+  "hash": "sha256"
+ },
+ "proofs": {
+  "verify_f0": [
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   }
+  ],
+  "verify_f1": [
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   }
+  ],
+  "all_verified": true,
+  "compressed_bits": [
+   22,
+   20,
+   18,
+   18,
+   18,
+   22,
+   16,
+   20,
+   14,
+   22,
+   16,
+   20,
+   20,
+   20,
+   22,
+   20
+  ],
+  "compressed_bits_mean": 19.25,
+  "explicit_z_bits": 11,
+  "succinct_ratio_explicit_over_compressed": 0.5714285714285714,
+  "outer_attempts_mean": 11.1875,
+  "inner_attempts_mean": 1.5625
+ },
+ "hiding": {
+  "honest_f0_vs_f1_feature_tv": {
+   "tv_max": 0.75,
+   "projections": {
+    "coord_0": 0.5625,
+    "coord_1": 0.75,
+    "coord_2": 0.625,
+    "max_abs": 0.625,
+    "mean_diff_projection": 0.75
+   }
+  },
+  "simulator_f0_vs_f1_feature_tv": {
+   "tv_max": 0.8125,
+   "projections": {
+    "coord_0": 0.375,
+    "coord_1": 0.5625,
+    "coord_2": 0.5,
+    "max_abs": 0.8125,
+    "mean_diff_projection": 0.8125
+   }
+  },
+  "honest_vs_simulator_feature_tv": {
+   "tv_max": 0.9375,
+   "projections": {
+    "coord_0": 0.75,
+    "coord_1": 0.9375,
+    "coord_2": 0.6875,
+    "max_abs": 0.6875,
+    "mean_diff_projection": 0.5625
+   }
+  },
+  "simulator_verified": true
+ },
+ "exact_block_acceptance": [
+  {
+   "u": 1,
+   "u_target": 0,
+   "shift": [
+    6
+   ],
+   "sigma": 10.0,
+   "M": 1.0,
+   "states": 41,
+   "target_states": 41,
+   "target_mass_enumerated": 1.0000000000000002,
+   "acceptance_rate": 0.38004477551602833,
+   "tv_accepted_vs_target": 0.24655997380167793,
+   "scope": "1 block, lift truncation 付き exact TV。target は shift 後の coset Gaussian とし、coset 正規化定数を含む。全層 joint ではない。",
+   "layer": 0,
+   "block_index": 0,
+   "c": 1
+  },
+  {
+   "u": 1,
+   "u_target": 0,
+   "shift": [
+    6
+   ],
+   "sigma": 10.0,
+   "M": 2.0,
+   "states": 41,
+   "target_states": 41,
+   "target_mass_enumerated": 1.0000000000000002,
+   "acceptance_rate": 0.30447171298341386,
+   "tv_accepted_vs_target": 0.13979150786300595,
+   "scope": "1 block, lift truncation 付き exact TV。target は shift 後の coset Gaussian とし、coset 正規化定数を含む。全層 joint ではない。",
+   "layer": 0,
+   "block_index": 0,
+   "c": 1
+  },
+  {
+   "u": 1,
+   "u_target": 0,
+   "shift": [
+    6
+   ],
+   "sigma": 10.0,
+   "M": 10.0,
+   "states": 41,
+   "target_states": 41,
+   "target_mass_enumerated": 1.0000000000000002,
+   "acceptance_rate": 0.08834254724330891,
+   "tv_accepted_vs_target": 0.11201254948119857,
+   "scope": "1 block, lift truncation 付き exact TV。target は shift 後の coset Gaussian とし、coset 正規化定数を含む。全層 joint ではない。",
+   "layer": 0,
+   "block_index": 0,
+   "c": 1
+  },
+  {
+   "u": 1,
+   "u_target": 0,
+   "shift": [
+    6
+   ],
+   "sigma": 10.0,
+   "M": 25.0,
+   "states": 41,
+   "target_states": 41,
+   "target_mass_enumerated": 1.0000000000000002,
+   "acceptance_rate": 0.03741131474722264,
+   "tv_accepted_vs_target": 0.05873665554535691,
+   "scope": "1 block, lift truncation 付き exact TV。target は shift 後の coset Gaussian とし、coset 正規化定数を含む。全層 joint ではない。",
+   "layer": 0,
+   "block_index": 0,
+   "c": 1
+  },
+  {
+   "u": 1,
+   "u_target": 0,
+   "shift": [
+    6
+   ],
+   "sigma": 10.0,
+   "M": 100.0,
+   "states": 41,
+   "target_states": 41,
+   "target_mass_enumerated": 1.0000000000000002,
+   "acceptance_rate": 0.009987655592405938,
+   "tv_accepted_vs_target": 0.001234139649733137,
+   "scope": "1 block, lift truncation 付き exact TV。target は shift 後の coset Gaussian とし、coset 正規化定数を含む。全層 joint ではない。",
+   "layer": 0,
+   "block_index": 0,
+   "c": 1
+  }
+ ],
+ "decoding": {
+  "deterministic_f_enumeration": {
+   "states_enumerated": 49,
+   "matches": 7,
+   "true_f_found": true,
+   "unique": false,
+   "candidate_top": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     6,
+     3
+    ]
+   ],
+   "scope": "決定的 G^{-1} commitment の t から f を全列挙で復号する toy 検査。"
+  },
+  "deterministic_t_short_preimage": {
+   "sigma": 10.0,
+   "norm_bound": 15,
+   "states_enumerated": 961,
+   "candidates": 138,
+   "top": [
+    {
+     "y": [
+      0,
+      1
+     ],
+     "weight": 0.9690724263048106
+    },
+    {
+     "y": [
+      1,
+      -1
+     ],
+     "weight": 0.9391013674242926
+    },
+    {
+     "y": [
+      -2,
+      -2
+     ],
+     "weight": 0.777767679171789
+    },
+    {
+     "y": [
+      -3,
+      0
+     ],
+     "weight": 0.7537132119564671
+    },
+    {
+     "y": [
+      -1,
+      3
+     ],
+     "weight": 0.7304026910486456
+    },
+    {
+     "y": [
+      2,
+      -3
+     ],
+     "weight": 0.6647082575980734
+    },
+    {
+     "y": [
+      3,
+      2
+     ],
+     "weight": 0.6647082575980734
+    },
+    {
+     "y": [
+      4,
+      0
+     ],
+     "weight": 0.6049225627642709
+    },
+    {
+     "y": [
+      -1,
+      -4
+     ],
+     "weight": 0.5862137756244961
+    },
+    {
+     "y": [
+      -4,
+      2
+     ],
+     "weight": 0.5334880910911033
+    }
+   ],
+   "top_probability": 0.06784835837291847,
+   "true_witness_probability": 0.017029964727298508,
+   "true_witness_found": true,
+   "scope": "決定的 G^{-1} witness の t を、構造を使わず短い s_0 全列挙で復号した posterior。構造を使うと別途 deterministic_f が全復号する。"
+  },
+  "randomized_t_short_preimage": {
+   "sigma": 10.0,
+   "norm_bound": 15,
+   "states_enumerated": 961,
+   "candidates": 138,
+   "top": [
+    {
+     "y": [
+      0,
+      1
+     ],
+     "weight": 0.9690724263048106
+    },
+    {
+     "y": [
+      1,
+      -1
+     ],
+     "weight": 0.9391013674242926
+    },
+    {
+     "y": [
+      -2,
+      -2
+     ],
+     "weight": 0.777767679171789
+    },
+    {
+     "y": [
+      -3,
+      0
+     ],
+     "weight": 0.7537132119564671
+    },
+    {
+     "y": [
+      -1,
+      3
+     ],
+     "weight": 0.7304026910486456
+    },
+    {
+     "y": [
+      2,
+      -3
+     ],
+     "weight": 0.6647082575980734
+    },
+    {
+     "y": [
+      3,
+      2
+     ],
+     "weight": 0.6647082575980734
+    },
+    {
+     "y": [
+      4,
+      0
+     ],
+     "weight": 0.6049225627642709
+    },
+    {
+     "y": [
+      -1,
+      -4
+     ],
+     "weight": 0.5862137756244961
+    },
+    {
+     "y": [
+      -4,
+      2
+     ],
+     "weight": 0.5334880910911033
+    }
+   ],
+   "top_probability": 0.06784835837291847,
+   "true_witness_probability": 0.04104300282629452,
+   "true_witness_found": true,
+   "scope": "randomized G^{-1}_rand commitment の t を、短い s_0 の全列挙で復号できるかを toy で数える。実パラメータの復号攻撃ではない。",
+   "s0_max_abs": 4,
+   "target": [
+    3
+   ]
+  }
+ },
+ "runtime": {
+  "python": "3.11.15",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "elapsed_seconds": 0.329357
+ },
+ "scope": "公開 chapter §1.2 の式(2)から作った toy 候補。[BTT22] の RejSamp と同じ形の受理確率と FSwA を実装したが、論文の M・パラメータ・challenge 空間・CMNW24 compressed opening proof そのものではない。",
+ "caveats": [
+  "challenge は scalar bit（challenge_bits=1）を既定にした toy 仮定。",
+  "outer の M は論文のパラメータ導出ではなく調整値。",
+  "inner proof は (I⊗A)z=t' の短い preimage の知識を示す toy で、CMNW24 の compressed opening proof そのものではない。",
+  "z_j は送らないが、inner proof の W,u を送るため proof size はゼロではない。",
+  "統計的距離は toy の Monte Carlo / 1 block exact であり、証明ではない。",
+  "乱数は random.Random で暗号用ではない。"
+ ]
+}

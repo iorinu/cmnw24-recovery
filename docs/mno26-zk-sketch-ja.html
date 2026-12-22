@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MNO26 §1.2 Zero-Knowledge（p.419）日本語訳</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #ffffff;
+    --fg: #1f2328;
+    --muted: #57606a;
+    --border: #d0d7de;
+    --accent: #0969da;
+    --box: #f6f8fa;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1117;
+      --fg: #e6edf3;
+      --muted: #8d96a0;
+      --border: #30363d;
+      --accent: #58a6ff;
+      --box: #161b22;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 2rem 1rem;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans",
+      "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
+    line-height: 1.9;
+  }
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  header {
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1.8rem;
+    padding-bottom: 1rem;
+  }
+  h1 {
+    font-size: 1.55rem;
+    line-height: 1.4;
+    margin: 0 0 .4rem;
+  }
+  .meta {
+    color: var(--muted);
+    font-size: .9rem;
+    margin: 0;
+  }
+  .meta a { color: var(--accent); }
+  h2 {
+    font-size: 1.15rem;
+    margin: 1.8rem 0 .8rem;
+  }
+  p { margin: .85rem 0; }
+  .lead {
+    font-weight: 700;
+    margin-right: .4em;
+  }
+  .math {
+    font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math",
+      "Times New Roman", serif;
+    white-space: nowrap;
+  }
+  .ginv sup { font-size: .72em; vertical-align: super; }
+  .ginv sub { font-size: .72em; vertical-align: sub; }
+  .formula-wrap {
+    position: relative;
+    background: var(--box);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 3.5rem 1rem 1.2rem;
+    margin: 1.2rem 0;
+    overflow-x: auto;
+  }
+  .formula {
+    font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math",
+      "Times New Roman", serif;
+    font-size: 1.05rem;
+    line-height: 1.8;
+  }
+  .formula .row { white-space: nowrap; }
+  .formula .vdots { padding-left: 2.2em; }
+  .eq-no {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+  }
+  .note {
+    border-left: 3px solid var(--accent);
+    padding: .4rem 0 .4rem 1rem;
+    color: var(--muted);
+    font-size: .92rem;
+  }
+  details {
+    margin-top: 2rem;
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+  }
+  summary { cursor: pointer; color: var(--muted); }
+  .original {
+    background: var(--box);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    margin-top: .8rem;
+    font-size: .94rem;
+    line-height: 1.75;
+  }
+  .original p { margin: .6rem 0; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .92em;
+    background: var(--box);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: .05em .3em;
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>MNO26 §1.2 Zero-Knowledge（p.419）日本語訳</h1>
+    <p class="meta">
+      原文: Varun Maram, Ngoc Khanh Nguyen, George O'Rourke,
+      “Succinct Lattice-Based Polynomial Commitments with Straight-Line Extractability”,
+      ASIACRYPT 2026, LNCS 17324, pp. 414–444, p.419 の “Zero-Knowledge” 段落。
+    </p>
+  </header>
+
+  <section aria-label="日本語訳">
+    <h2>ゼロ知識（Zero-Knowledge）</h2>
+
+    <p>
+      <span class="lead">ゼロ知識（Zero-Knowledge）</span>
+      我々は、[CMNW24] の構成に対する最初の（正直検証者に対する）ゼロ知識多項式評価プロトコルを与える。
+      我々の手法は、まず、コミットされた多項式の知識を証明するための
+      Fiat–Shamir-with-aborts [Lyu12] の Σプロトコルを設計することから始まる。
+      次に、これを [CMNW24] の圧縮された opening proof と組み合わせる。
+      そこでは、第3の prover メッセージを明示的に公開する代わりに、
+      prover が対応する検証式を満たす値の知識を証明する。
+      主要なアイデアを説明するため（詳細は論文の full version を参照）、
+      commitment の opening の知識を証明する場合に限定する。
+      <span class="math"><i>y</i> ← <span class="ginv"><i>G</i><sup>−1</sup><sub>rand</sub></span>(<i>u</i>)</span>
+      を、<span class="math"><i>Gy</i> = <i>u</i></span> で条件付けられたパラメータ
+      <span class="math"><i>σ</i> &gt; 0</span> の離散 Gaussian 分布から
+      <span class="math"><i>y</i></span> をサンプリングすることを表すものとする
+      （これは [MP12] により効率的に実装できる）。
+      手短に言うと、prover は一様ランダムな masking vector
+      <span class="math"><i>h</i> ← <b>Z</b><sub><i>q</i></sub><sup><i>L</i></sup></span>
+      をサンプルし、補助的な openings
+      <span class="math">(<i>y<sub>j</sub></i>)<sub><i>j</i></sub></span>
+      を次のように計算する。
+    </p>
+
+    <div class="formula-wrap" role="math" aria-label="式 (2)">
+      <div class="formula">
+        <div class="row"><i>y</i><sub>ℓ</sub> ← <span class="ginv"><i>G</i><sup>−1</sup><sub>rand</sub></span>(<i>h</i>)</div>
+        <div class="row"><i>y</i><sub>ℓ−1</sub> ← <span class="ginv"><i>G</i><sup>−1</sup><sub>rand</sub></span>((<i>I</i><sub><i>r</i><sup>ℓ</sup><i>κ</i></sub> ⊗ <i>A</i>) · <i>y</i><sub>ℓ</sub>)</div>
+        <div class="row vdots">⋮</div>
+        <div class="row"><i>y</i><sub>0</sub> ← <span class="ginv"><i>G</i><sup>−1</sup><sub>rand</sub></span>((<i>I</i><sub><i>r</i><i>κ</i></sub> ⊗ <i>A</i>) · <i>y</i><sub>1</sub>)</div>
+        <div class="row"><i>w</i> := (<i>I</i><sub><i>κ</i></sub> ⊗ <i>A</i>)<i>y</i><sub>0</sub>.</div>
+      </div>
+      <div class="eq-no">(2)</div>
+    </div>
+
+    <p>
+      prover は <span class="math"><i>w</i></span> を検証者に送る。
+      短い challenge <span class="math"><i>c</i></span> を受け取ると、
+      prover は <span class="math">0 ≤ <i>j</i> ≤ ℓ</span> に対する masked openings
+      <span class="math"><i>z<sub>j</sub></i> := <i>y<sub>j</sub></i> + <i>c</i> · <i>s<sub>j</sub></i></span>
+      を返す。これは commitment
+      <span class="math"><i>w</i> + <i>c</i> · <i>t</i></span> に対応する。
+      witness に関する情報が漏れないことを保証するため、
+      Boschini ら [BTT22] の generalized rejection sampling 法を用いる。
+      最後に、<span class="math">(<i>z<sub>j</sub></i>)<sub><i>j</i></sub></span>
+      を明示的に送信する代わりに、prover は [CMNW24] の opening proof を実行し、
+      これにより succinctness を達成する。
+    </p>
+
+    <p class="note">
+      補足: ここで <span class="math"><i>y</i><sub>⋆</sub></span> は評価プロトコル側の
+      補助的な opening を表し、<span class="math"><i>s<sub>j</sub></i></span> は
+      commitment opening の各層、<span class="math"><i>t</i></span> は commitment を表す。
+      この段落は HVZK evaluation protocol の main idea の説明であり、
+      PCS の commitment を hiding 化する具体的構成・パラメータ・証明は
+      full version を参照するよう書かれている。
+    </p>
+  </section>
+
+  <details>
+    <summary>原文（英語）を表示</summary>
+    <div class="original" lang="en">
+      <p>
+        <b>Zero-Knowledge</b> We present the first (honest-verifier) zero-knowledge
+        polynomial evaluation protocol for the construction of [CMNW24]. Our approach
+        proceeds by first designing a Fiat–Shamir-with-aborts [Lyu12] Σ-protocol for
+        proving knowledge of the committed polynomial. We then combine this with the
+        compressed opening proof of [CMNW24], where, instead of revealing the third
+        prover message explicitly, the prover demonstrates knowledge of a value
+        satisfying the corresponding verification equation. To illustrate the main idea
+        (see the full version of the paper for more details), we restrict attention to
+        proving knowledge of a commitment opening. Let
+        <span class="math"><i>y</i> ← <span class="ginv"><i>G</i><sup>−1</sup><sub>rand</sub></span>(<i>u</i>)</span>
+        denote sampling <span class="math"><i>y</i></span> from a discrete Gaussian
+        distribution with parameter <span class="math"><i>σ</i> &gt; 0</span>,
+        conditioned on <span class="math"><i>Gy</i> = <i>u</i></span> (this can be
+        implemented efficiently [MP12]). In brief, the prover samples a uniformly
+        random masking vector
+        <span class="math"><i>h</i> ← <b>Z</b><sub><i>q</i></sub><sup><i>L</i></sup></span>,
+        and computes auxiliary openings
+        <span class="math">(<i>y<sub>j</sub></i>)<sub><i>j</i></sub></span>
+        as follows:
+      </p>
+      <p style="margin-left: 2em;">
+        <i>y</i><sub>ℓ</sub> ← <span class="ginv"><i>G</i><sup>−1</sup><sub>rand</sub></span>(<i>h</i>)<br>
+        <i>y</i><sub>ℓ−1</sub> ← <span class="ginv"><i>G</i><sup>−1</sup><sub>rand</sub></span>((<i>I</i><sub><i>r</i><sup>ℓ</sup><i>κ</i></sub> ⊗ <i>A</i>) · <i>y</i><sub>ℓ</sub>)<br>
+        ⋮<br>
+        <i>y</i><sub>0</sub> ← <span class="ginv"><i>G</i><sup>−1</sup><sub>rand</sub></span>((<i>I</i><sub><i>r</i><i>κ</i></sub> ⊗ <i>A</i>) · <i>y</i><sub>1</sub>)<br>
+        <i>w</i> := (<i>I</i><sub><i>κ</i></sub> ⊗ <i>A</i>)<i>y</i><sub>0</sub>. &nbsp;&nbsp;&nbsp;(2)
+      </p>
+      <p>
+        The prover sends <span class="math"><i>w</i></span> to the verifier. Upon
+        receiving a short challenge <span class="math"><i>c</i></span>, the prover
+        responds with masked openings
+        <span class="math"><i>z<sub>j</sub></i> := <i>y<sub>j</sub></i> + <i>c</i> · <i>s<sub>j</sub></i></span>
+        for <span class="math">0 ≤ <i>j</i> ≤ ℓ</span>, corresponding to the
+        commitment <span class="math"><i>w</i> + <i>c</i> · <i>t</i></span>. To ensure
+        that no information about the witness is leaked, we invoke the generalized
+        rejection sampling technique of Boschini et al. [BTT22]. Finally, rather than
+        transmitting <span class="math">(<i>z<sub>j</sub></i>)<sub><i>j</i></sub></span>
+        explicitly, the prover executes the opening proof of [CMNW24], thereby
+        achieving succinctness.
+      </p>
+    </div>
+  </details>
+</main>
+</body>
+</html>

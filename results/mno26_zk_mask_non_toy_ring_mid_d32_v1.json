@@ -1,0 +1,261 @@
+{
+ "status": "sampled_mno26_zk_mask_ring_audit",
+ "params": {
+  "label": "mid-d32",
+  "q": 1152921504606846869,
+  "q_bits": 60,
+  "q_mod_8": 5,
+  "d": 32,
+  "n": 2,
+  "delta": 1048576,
+  "alpha": 3,
+  "kappa": 8,
+  "lambda": 128,
+  "l": 3,
+  "r0": 3,
+  "r1": 2,
+  "r2": 2,
+  "L": 24,
+  "capacity": 24,
+  "padding": 0,
+  "beta": 1048575,
+  "beta1": 805305600,
+  "beta2": 412316467200,
+  "beta_p": 309237350400,
+  "checks": {
+   "q_prime_5mod8": true,
+   "kappa_lt_sqrt_q_over_8": true,
+   "beta1_lt_q_half": true,
+   "beta2_lt_q_half": true,
+   "beta_p_lt_q_half": true,
+   "capacity_ge_L": true
+  },
+  "dims": {
+   "A1": [
+    2,
+    12
+   ],
+   "A2": [
+    2,
+    12
+   ],
+   "t": 6,
+   "s1": 36,
+   "s2": 72,
+   "f": 24,
+   "x0": 3,
+   "x1": 2,
+   "x2": 4,
+   "v0": 3,
+   "y1": 12,
+   "e": 24,
+   "v1": 2,
+   "P": [
+    128,
+    384
+   ],
+   "p": 256,
+   "B": [
+    3,
+    128
+   ],
+   "gamma": 6,
+   "y2": 12
+  },
+  "commitment_bytes": 1440,
+  "proof_bytes_lemma5_bounds": 7328,
+  "soundness_error_log2": -118.19148860249742
+ },
+ "provenance": {
+  "kind": "mid",
+  "preset": "mid-d32",
+  "label": "mid-d32",
+  "is_table4_value": false,
+  "is_table4_value_scope": "table4_listed_params_only"
+ },
+ "setup": {
+  "kind": "make_instance",
+  "a_seed": 0,
+  "message_seed": 0,
+  "rng": "random.Random"
+ },
+ "model": {
+  "challenge": "scalar bit c in {0,1} (toy assumption; chapter does not fix challenge space)",
+  "structure": "ring analog with two mask layers y2,y1 for s2,s1; not literally MNO26 §1.2",
+  "response": "explicit z1,z2; CMNW24 compressed opening proof not implemented",
+  "rejection_sampling": "only simple max-norm abort candidate; exact [BTT22] not implemented",
+  "sampling": "exact scalar coset enumeration per R_q coefficient with radius cutoff max(3.5σ, nearest+3.5σ)",
+  "density_tv": "not computed; exact enumeration/TV infeasible at non-toy q"
+ },
+ "rows": [
+  {
+   "sigma_factor": 1.0,
+   "sigma": 1048576.0,
+   "max_norm": null,
+   "transcript_checks": {
+    "0": {
+     "honest_accepted": true,
+     "honest_reason": "accepted",
+     "simulator_accepted": true,
+     "simulator_reason": "accepted",
+     "honest_attempts": 1,
+     "simulator_attempts": 1,
+     "honest_layer_max_abs": {
+      "z1": 1407899,
+      "z2": 1587547
+     },
+     "simulator_layer_max_abs": {
+      "z1": 1627879,
+      "z2": 1562212
+     }
+    },
+    "1": {
+     "honest_accepted": true,
+     "honest_reason": "accepted",
+     "simulator_accepted": true,
+     "simulator_reason": "accepted",
+     "honest_attempts": 1,
+     "simulator_attempts": 1,
+     "honest_layer_max_abs": {
+      "z1": 2086996,
+      "z2": 2584915
+     },
+     "simulator_layer_max_abs": {
+      "z1": 1329803,
+      "z2": 1493410
+     }
+    }
+   },
+   "leak_diagnostics": [
+    {
+     "c": 0,
+     "sessions": 2,
+     "max_norm": null,
+     "layer_order": [
+      "z1",
+      "z2"
+     ],
+     "honest_layer_signed_mean": [
+      2517.0295138888887,
+      -2542.9437934027774
+     ],
+     "honest_layer_signed_std": [
+      990.8385416666667,
+      5902.654730902777
+     ],
+     "honest_layer_max_abs_mean": [
+      1602754.5,
+      1606257.5
+     ],
+     "honest_layer_max_abs_max": [
+      1797610,
+      1624968
+     ],
+     "honest_attempts": [
+      1,
+      1
+     ],
+     "honest_mean_attempts": 1,
+     "simulator_layer_signed_mean": [
+      1569.9014756944443,
+      7171.405164930556
+     ],
+     "simulator_layer_signed_std": [
+      12965.54904513889,
+      17717.032769097223
+     ],
+     "simulator_layer_max_abs_mean": [
+      1582105.5,
+      1552167
+     ],
+     "simulator_layer_max_abs_max": [
+      1682513,
+      1704639
+     ],
+     "simulator_attempts": [
+      1,
+      1
+     ],
+     "simulator_mean_attempts": 1,
+     "scope": "生の z1,z2 の全係数平均・最大絶対値の比較であり、TV や分布距離の推定ではない。"
+    },
+    {
+     "c": 1,
+     "sessions": 2,
+     "max_norm": null,
+     "layer_order": [
+      "z1",
+      "z2"
+     ],
+     "honest_layer_signed_mean": [
+      497391.4279513889,
+      517306.0718315972
+     ],
+     "honest_layer_signed_std": [
+      6889.788194444438,
+      11519.241536458314
+     ],
+     "honest_layer_max_abs_mean": [
+      2028089,
+      2260380.5
+     ],
+     "honest_layer_max_abs_max": [
+      2040383,
+      2327473
+     ],
+     "honest_attempts": [
+      1,
+      1
+     ],
+     "honest_mean_attempts": 1,
+     "simulator_layer_signed_mean": [
+      -7294.823350694444,
+      272.9876302083335
+     ],
+     "simulator_layer_signed_std": [
+      4597.173177083333,
+      5192.925130208334
+     ],
+     "simulator_layer_max_abs_mean": [
+      1320681.5,
+      1628319.5
+     ],
+     "simulator_layer_max_abs_max": [
+      1339611,
+      1651190
+     ],
+     "simulator_attempts": [
+      1,
+      1
+     ],
+     "simulator_mean_attempts": 1,
+     "scope": "生の z1,z2 の全係数平均・最大絶対値の比較であり、TV や分布距離の推定ではない。"
+    }
+   ],
+   "sampler_stats": {
+    "enumeration_calls": 13824,
+    "enumeration_points_total": 3653118,
+    "enumeration_points_max": 360,
+    "average_points_per_block": 264.2591145833333
+   }
+  }
+ ],
+ "all_relation_checks_accepted": true,
+ "runtime": {
+  "python": "3.11.15",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "elapsed_seconds": 11.676499
+ },
+ "scope": "環方式 (cmnw24_ring) の MNO26 §1.2 型候補モデルの sampled 監査。環方式のコミットメントに合わせた2層 mask の候補であり、MNO26 full version・exact TV・[BTT22] rejection・安全性証明は対象外。",
+ "caveats": [
+  "公開 chapter の §1.2 は main idea の sketch であり full version ではない。",
+  "環方式は基本方式とコミットメント形が異なるため、MNO26 §1.2 の直接の同型ではない候補モデルである。",
+  "challenge はスカラー bit c∈{0,1} と仮定した候補モデル。",
+  "z1,z2 を明示的に送るモデルで、CMNW24 opening proof による簡潔化は未実装。",
+  "rejection は単純な max-norm abort 候補のみで、[BTT22] generalized rejection sampling ではない。",
+  "離散 Gaussian sampler は半径 max(3.5σ, nearest+3.5σ) の列挙打ち切りを使う厳密候補であり、exact 密度・TV を計算していない。",
+  "leak_diagnostics は生の z1,z2 の平均・最大絶対値の比較で、TV 推定ではない。",
+  "乱数は再現用の random.Random で暗号用ではない。",
+  "論文パラメータ・安全性証明・MSIS 困難性・HVZK の証明を検証したものではない。"
+ ]
+}

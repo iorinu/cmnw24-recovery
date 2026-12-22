@@ -1,0 +1,3189 @@
+{
+ "status": "toy_btt22_fs_audit",
+ "params": {
+  "q": 7,
+  "n": 1,
+  "r": 2,
+  "kappa": 1,
+  "tau": 1,
+  "ell": 2,
+  "delta": 8,
+  "beta": 1,
+  "alpha": 1,
+  "L": 8,
+  "gadget_layout": "block"
+ },
+ "setup": {
+  "a_seed": 0,
+  "A": [
+   [
+    6,
+    3
+   ]
+  ]
+ },
+ "messages": {
+  "f0": [
+   6,
+   3,
+   6,
+   3,
+   0,
+   2,
+   4,
+   3
+  ],
+  "f1": [
+   3,
+   6,
+   6,
+   2,
+   3,
+   2,
+   4,
+   1
+  ],
+  "x": 12345,
+  "message_seed": 0
+ },
+ "config": {
+  "sigma_outer": 10.0,
+  "sigma_inner": 100.0,
+  "M_outer": 10.0,
+  "M_inner": 2.0,
+  "challenge_bits": 1,
+  "sessions": 300,
+  "inner_norm_bound": 400,
+  "decoding_norm_bound": 15,
+  "hash": "sha256"
+ },
+ "proofs": {
+  "verify_f0": [
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   }
+  ],
+  "verify_f1": [
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   },
+   {
+    "ok": true,
+    "reason": "accepted"
+   }
+  ],
+  "all_verified": true,
+  "compressed_bits": [
+   20,
+   18,
+   22,
+   22,
+   18,
+   22,
+   10,
+   20,
+   20,
+   18,
+   16,
+   20,
+   20,
+   22,
+   24,
+   18,
+   20,
+   22,
+   20,
+   20,
+   22,
+   20,
+   18,
+   20,
+   20,
+   16,
+   22,
+   14,
+   20,
+   20,
+   18,
+   22,
+   18,
+   20,
+   18,
+   20,
+   20,
+   18,
+   18,
+   18,
+   20,
+   16,
+   20,
+   18,
+   22,
+   20,
+   22,
+   20,
+   22,
+   18,
+   14,
+   18,
+   16,
+   18,
+   20,
+   18,
+   20,
+   20,
+   18,
+   20,
+   20,
+   22,
+   22,
+   20,
+   20,
+   10,
+   20,
+   22,
+   18,
+   20,
+   12,
+   16,
+   20,
+   20,
+   22,
+   20,
+   20,
+   20,
+   18,
+   20,
+   18,
+   20,
+   18,
+   20,
+   14,
+   20,
+   18,
+   20,
+   20,
+   16,
+   20,
+   18,
+   18,
+   22,
+   20,
+   18,
+   20,
+   22,
+   20,
+   22,
+   22,
+   22,
+   20,
+   16,
+   20,
+   22,
+   20,
+   20,
+   20,
+   20,
+   18,
+   20,
+   20,
+   22,
+   22,
+   20,
+   20,
+   20,
+   22,
+   18,
+   20,
+   20,
+   18,
+   14,
+   20,
+   18,
+   20,
+   18,
+   20,
+   20,
+   18,
+   22,
+   20,
+   22,
+   20,
+   22,
+   22,
+   20,
+   20,
+   18,
+   16,
+   20,
+   18,
+   20,
+   22,
+   20,
+   20,
+   22,
+   20,
+   18,
+   20,
+   20,
+   20,
+   18,
+   20,
+   20,
+   20,
+   22,
+   22,
+   20,
+   20,
+   22,
+   22,
+   22,
+   18,
+   20,
+   18,
+   20,
+   20,
+   20,
+   20,
+   22,
+   18,
+   22,
+   22,
+   20,
+   20,
+   16,
+   20,
+   20,
+   20,
+   18,
+   22,
+   20,
+   22,
+   20,
+   20,
+   18,
+   22,
+   16,
+   18,
+   20,
+   18,
+   22,
+   20,
+   20,
+   20,
+   22,
+   18,
+   22,
+   18,
+   20,
+   18,
+   16,
+   20,
+   18,
+   22,
+   20,
+   20,
+   16,
+   20,
+   18,
+   20,
+   20,
+   20,
+   20,
+   20,
+   22,
+   20,
+   18,
+   20,
+   20,
+   18,
+   20,
+   20,
+   24,
+   20,
+   22,
+   22,
+   18,
+   20,
+   18,
+   20,
+   20,
+   22,
+   18,
+   16,
+   22,
+   20,
+   22,
+   20,
+   18,
+   18,
+   18,
+   20,
+   20,
+   16,
+   20,
+   18,
+   20,
+   22,
+   22,
+   20,
+   18,
+   20,
+   20,
+   20,
+   20,
+   20,
+   20,
+   22,
+   20,
+   20,
+   18,
+   20,
+   20,
+   20,
+   22,
+   20,
+   20,
+   18,
+   22,
+   18,
+   18,
+   20,
+   20,
+   20,
+   18,
+   14,
+   18,
+   20,
+   20,
+   22,
+   22,
+   20,
+   22,
+   18,
+   22,
+   20,
+   20,
+   20,
+   18,
+   20,
+   18,
+   18,
+   20,
+   20,
+   22,
+   20,
+   20
+  ],
+  "compressed_bits_mean": 19.606666666666666,
+  "explicit_z_bits": 61,
+  "succinct_ratio_explicit_over_compressed": 3.1111866712002723,
+  "outer_attempts_mean": 10.466666666666667,
+  "inner_attempts_mean": 2.1
+ },
+ "hiding": {
+  "honest_vs_simulator_f0_feature_tv": {
+   "tv_max": 0.42000000000000015,
+   "projections": {
+    "coord_0": 0.05,
+    "coord_1": 0.40333333333333343,
+    "coord_2": 0.42000000000000015,
+    "max_abs": 0.31333333333333313,
+    "mean_diff_projection": 0.22000000000000008
+   },
+   "permutation_null_tv_max_mean": 0.42120000000000024,
+   "permutation_null_tv_max_p95": 0.44333333333333375,
+   "excess_over_null_mean": -0.0012000000000000899,
+   "permutation_reps": 50
+  },
+  "honest_vs_simulator_f1_feature_tv": {
+   "tv_max": 0.44000000000000045,
+   "projections": {
+    "coord_0": 0.0933333333333333,
+    "coord_1": 0.44000000000000045,
+    "coord_2": 0.39666666666666683,
+    "max_abs": 0.34333333333333305,
+    "mean_diff_projection": 0.2266666666666667
+   },
+   "permutation_null_tv_max_mean": 0.4195333333333336,
+   "permutation_null_tv_max_p95": 0.4533333333333336,
+   "excess_over_null_mean": 0.020466666666666855,
+   "permutation_reps": 50
+  },
+  "honest_f0_vs_f1_feature_tv_reference": {
+   "tv_max": 0.43666666666666715,
+   "projections": {
+    "coord_0": 0.07666666666666666,
+    "coord_1": 0.43666666666666715,
+    "coord_2": 0.4333333333333337,
+    "max_abs": 0.3433333333333331,
+    "mean_diff_projection": 0.13666666666666671
+   },
+   "permutation_null_tv_max_mean": 0.42586666666666695,
+   "permutation_null_tv_max_p95": 0.4600000000000003,
+   "excess_over_null_mean": 0.010800000000000198,
+   "permutation_reps": 50
+  },
+  "simulator_verified": true,
+  "note": "ZK 診断は同一 statement 上の honest vs simulator。f0 vs f1 は statement が違うため参考値であり、commitment の統計的隠蔽は randomized_commitment の exact TV を見る。"
+ },
+ "exact_block_acceptance": [
+  {
+   "u": 1,
+   "u_target": 0,
+   "shift": [
+    6
+   ],
+   "sigma": 10.0,
+   "M": 1.0,
+   "states": 41,
+   "target_states": 41,
+   "target_mass_enumerated": 1.0000000000000002,
+   "acceptance_rate": 0.38004477551602833,
+   "tv_accepted_vs_target": 0.24655997380167793,
+   "scope": "1 block, lift truncation 付き exact TV。target は shift 後の coset Gaussian とし、coset 正規化定数を含む。全層 joint ではない。",
+   "layer": 0,
+   "block_index": 0,
+   "c": 1
+  },
+  {
+   "u": 1,
+   "u_target": 0,
+   "shift": [
+    6
+   ],
+   "sigma": 10.0,
+   "M": 1.0,
+   "states": 41,
+   "target_states": 41,
+   "target_mass_enumerated": 1.0000000000000002,
+   "acceptance_rate": 0.38004477551602833,
+   "tv_accepted_vs_target": 0.24655997380167793,
+   "scope": "1 block, lift truncation 付き exact TV。target は shift 後の coset Gaussian とし、coset 正規化定数を含む。全層 joint ではない。",
+   "layer": 2,
+   "block_index": 0,
+   "c": 1
+  },
+  {
+   "u": 1,
+   "u_target": 0,
+   "shift": [
+    6
+   ],
+   "sigma": 10.0,
+   "M": 2.0,
+   "states": 41,
+   "target_states": 41,
+   "target_mass_enumerated": 1.0000000000000002,
+   "acceptance_rate": 0.30447171298341386,
+   "tv_accepted_vs_target": 0.13979150786300595,
+   "scope": "1 block, lift truncation 付き exact TV。target は shift 後の coset Gaussian とし、coset 正規化定数を含む。全層 joint ではない。",
+   "layer": 0,
+   "block_index": 0,
+   "c": 1
+  },
+  {
+   "u": 1,
+   "u_target": 0,
+   "shift": [
+    6
+   ],
+   "sigma": 10.0,
+   "M": 2.0,
+   "states": 41,
+   "target_states": 41,
+   "target_mass_enumerated": 1.0000000000000002,
+   "acceptance_rate": 0.30447171298341386,
+   "tv_accepted_vs_target": 0.13979150786300595,
+   "scope": "1 block, lift truncation 付き exact TV。target は shift 後の coset Gaussian とし、coset 正規化定数を含む。全層 joint ではない。",
+   "layer": 2,
+   "block_index": 0,
+   "c": 1
+  },
+  {
+   "u": 1,
+   "u_target": 0,
+   "shift": [
+    6
+   ],
+   "sigma": 10.0,
+   "M": 10.0,
+   "states": 41,
+   "target_states": 41,
+   "target_mass_enumerated": 1.0000000000000002,
+   "acceptance_rate": 0.08834254724330891,
+   "tv_accepted_vs_target": 0.11201254948119857,
+   "scope": "1 block, lift truncation 付き exact TV。target は shift 後の coset Gaussian とし、coset 正規化定数を含む。全層 joint ではない。",
+   "layer": 0,
+   "block_index": 0,
+   "c": 1
+  },
+  {
+   "u": 1,
+   "u_target": 0,
+   "shift": [
+    6
+   ],
+   "sigma": 10.0,
+   "M": 10.0,
+   "states": 41,
+   "target_states": 41,
+   "target_mass_enumerated": 1.0000000000000002,
+   "acceptance_rate": 0.08834254724330891,
+   "tv_accepted_vs_target": 0.11201254948119857,
+   "scope": "1 block, lift truncation 付き exact TV。target は shift 後の coset Gaussian とし、coset 正規化定数を含む。全層 joint ではない。",
+   "layer": 2,
+   "block_index": 0,
+   "c": 1
+  },
+  {
+   "u": 1,
+   "u_target": 0,
+   "shift": [
+    6
+   ],
+   "sigma": 10.0,
+   "M": 25.0,
+   "states": 41,
+   "target_states": 41,
+   "target_mass_enumerated": 1.0000000000000002,
+   "acceptance_rate": 0.03741131474722264,
+   "tv_accepted_vs_target": 0.05873665554535691,
+   "scope": "1 block, lift truncation 付き exact TV。target は shift 後の coset Gaussian とし、coset 正規化定数を含む。全層 joint ではない。",
+   "layer": 0,
+   "block_index": 0,
+   "c": 1
+  },
+  {
+   "u": 1,
+   "u_target": 0,
+   "shift": [
+    6
+   ],
+   "sigma": 10.0,
+   "M": 25.0,
+   "states": 41,
+   "target_states": 41,
+   "target_mass_enumerated": 1.0000000000000002,
+   "acceptance_rate": 0.03741131474722264,
+   "tv_accepted_vs_target": 0.05873665554535691,
+   "scope": "1 block, lift truncation 付き exact TV。target は shift 後の coset Gaussian とし、coset 正規化定数を含む。全層 joint ではない。",
+   "layer": 2,
+   "block_index": 0,
+   "c": 1
+  },
+  {
+   "u": 1,
+   "u_target": 0,
+   "shift": [
+    6
+   ],
+   "sigma": 10.0,
+   "M": 100.0,
+   "states": 41,
+   "target_states": 41,
+   "target_mass_enumerated": 1.0000000000000002,
+   "acceptance_rate": 0.009987655592405938,
+   "tv_accepted_vs_target": 0.001234139649733137,
+   "scope": "1 block, lift truncation 付き exact TV。target は shift 後の coset Gaussian とし、coset 正規化定数を含む。全層 joint ではない。",
+   "layer": 0,
+   "block_index": 0,
+   "c": 1
+  },
+  {
+   "u": 1,
+   "u_target": 0,
+   "shift": [
+    6
+   ],
+   "sigma": 10.0,
+   "M": 100.0,
+   "states": 41,
+   "target_states": 41,
+   "target_mass_enumerated": 1.0000000000000002,
+   "acceptance_rate": 0.009987655592405938,
+   "tv_accepted_vs_target": 0.001234139649733137,
+   "scope": "1 block, lift truncation 付き exact TV。target は shift 後の coset Gaussian とし、coset 正規化定数を含む。全層 joint ではない。",
+   "layer": 2,
+   "block_index": 0,
+   "c": 1
+  }
+ ],
+ "decoding": {
+  "deterministic_f_enumeration": {
+   "error": "q^L = 5764801 が上限 2000000 を超える"
+  },
+  "deterministic_t_short_preimage": {
+   "sigma": 10.0,
+   "norm_bound": 15,
+   "states_enumerated": 961,
+   "candidates": 137,
+   "top": [
+    {
+     "y": [
+      0,
+      0
+     ],
+     "weight": 1.0
+    },
+    {
+     "y": [
+      -1,
+      2
+     ],
+     "weight": 0.8546359991532334
+    },
+    {
+     "y": [
+      1,
+      -2
+     ],
+     "weight": 0.8546359991532334
+    },
+    {
+     "y": [
+      -3,
+      -1
+     ],
+     "weight": 0.7304026910486456
+    },
+    {
+     "y": [
+      3,
+      1
+     ],
+     "weight": 0.7304026910486456
+    },
+    {
+     "y": [
+      -2,
+      -3
+     ],
+     "weight": 0.6647082575980734
+    },
+    {
+     "y": [
+      2,
+      3
+     ],
+     "weight": 0.6647082575980734
+    },
+    {
+     "y": [
+      -4,
+      1
+     ],
+     "weight": 0.5862137756244961
+    },
+    {
+     "y": [
+      4,
+      -1
+     ],
+     "weight": 0.5862137756244961
+    },
+    {
+     "y": [
+      -2,
+      4
+     ],
+     "weight": 0.5334880910911033
+    }
+   ],
+   "top_probability": 0.07001372461720617,
+   "true_witness_probability": 0.019926574190557562,
+   "true_witness_found": true,
+   "scope": "決定的 G^{-1} witness の t を、構造を使わず短い s_0 全列挙で復号した posterior。構造を使うと別途 deterministic_f が全復号する。"
+  },
+  "randomized_t_short_preimage": {
+   "sigma": 10.0,
+   "norm_bound": 15,
+   "states_enumerated": 961,
+   "candidates": 137,
+   "top": [
+    {
+     "y": [
+      0,
+      0
+     ],
+     "weight": 1.0
+    },
+    {
+     "y": [
+      -1,
+      2
+     ],
+     "weight": 0.8546359991532334
+    },
+    {
+     "y": [
+      1,
+      -2
+     ],
+     "weight": 0.8546359991532334
+    },
+    {
+     "y": [
+      -3,
+      -1
+     ],
+     "weight": 0.7304026910486456
+    },
+    {
+     "y": [
+      3,
+      1
+     ],
+     "weight": 0.7304026910486456
+    },
+    {
+     "y": [
+      -2,
+      -3
+     ],
+     "weight": 0.6647082575980734
+    },
+    {
+     "y": [
+      2,
+      3
+     ],
+     "weight": 0.6647082575980734
+    },
+    {
+     "y": [
+      -4,
+      1
+     ],
+     "weight": 0.5862137756244961
+    },
+    {
+     "y": [
+      4,
+      -1
+     ],
+     "weight": 0.5862137756244961
+    },
+    {
+     "y": [
+      -2,
+      4
+     ],
+     "weight": 0.5334880910911033
+    }
+   ],
+   "top_probability": 0.07001372461720617,
+   "true_witness_probability": 0.010301811670425326,
+   "true_witness_found": true,
+   "scope": "randomized G^{-1}_rand commitment の t を、短い s_0 の全列挙で復号できるかを toy で数える。実パラメータの復号攻撃ではない。",
+   "s0_max_abs": 6,
+   "target": [
+    0
+   ]
+  }
+ },
+ "runtime": {
+  "python": "3.11.15",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "elapsed_seconds": 6.377368
+ },
+ "scope": "公開 chapter §1.2 の式(2)から作った toy 候補。[BTT22] の RejSamp と同じ形の受理確率と FSwA を実装したが、論文の M・パラメータ・challenge 空間・CMNW24 compressed opening proof そのものではない。",
+ "caveats": [
+  "challenge は scalar bit（challenge_bits=1）を既定にした toy 仮定。",
+  "outer の M は論文のパラメータ導出ではなく調整値。",
+  "inner proof は (I⊗A)z=t' の短い preimage の知識を示す toy で、CMNW24 の compressed opening proof そのものではない。",
+  "z_j は送らないが、inner proof の W,u を送るため proof size はゼロではない。",
+  "統計的距離は toy の Monte Carlo / 1 block exact であり、証明ではない。",
+  "乱数は random.Random で暗号用ではない。"
+ ]
+}
